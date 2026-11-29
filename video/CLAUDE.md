@@ -44,6 +44,6 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
 - **Ikan bakar** (`ikan-bakar.ts`, 1 video memasak + 1 quote): **pes ikan bakar saja** (permintaan pengguna: resipi simple);
   alas foil + daun pisang, sapu pes kedua-dua belah, balut foil, bakar dalam Food Engine Cooven. Lagu: dua muat naik
   "Kampung Malam" (memasak dari 1s, quote `kampungMalam2` dari 84s). Grade `premium`.
-- **One pot creamy pasta** (`creamy-pasta.ts`, **satu video sahaja**): susun spageti, ayam + bawang putih, cendawan, air,
+- **One pot creamy pasta** (`creamy-pasta.ts`, **satu video sahaja**): susun spageti, ayam + bawang putih, cendawan, **sikit minyak**, air,
   tutup & masak, gaul, cooking cream, gaul sampai creamy, hidang. **Tiada taburan**, **tak sebut mode Cooven**.
   Klip anak-anak makan: **tunjuk tangan/pinggan sahaja, jangan tunjuk muka** (`HANDS` framing, 12.5-16.5 s).

@@ -3,11 +3,11 @@ import type {Episode, Overlay} from '../lib/types';
 
 /**
  * One pot creamy pasta dalam Food Engine Cooven (one video only, cook's request).
- * From the cook: bawang putih, ayam, air, cooking cream; no topping; no Cooven mode/time; the kids clip shows HANDS ONLY.
+ * From the cook: bawang putih, ayam, sikit minyak, air, cooking cream; no topping; no Cooven mode/time; the kids clip shows HANDS ONLY.
  * No speech in either clip: text + music + SFX only.
  *
  * L  p193741 (23.8 min, 4K, fixed camera over the Cooven pot; 1080x1920 proxy):
- *    10-15 susun spageti, 22-40 ayam + bawang putih, 112-124 cendawan, 176-196 tuang air,
+ *    10-15 susun spageti, 22-40 ayam + bawang putih, 112-124 cendawan, 147 sikit minyak, 176-196 tuang air,
  *    300-505 tudung tertutup, 506-545 gaul (penyepit), 745-765 tuang cooking cream, 766-832 gaul,
  *    880-1040 tutup lagi, 1140-1225 gaul, sos creamy (1209-1219 angkat spageti), 1246-1310 hidang ke pinggan.
  * K  p194200 (25 s, 4K proxy): anak-anak makan. 12.5-16.5 frames the plate + fork without faces (checked every 0.5 s).
@@ -29,7 +29,8 @@ const RECAP: Overlay = {
   items: [
     {qty: 'SUSUN', name: 'spageti'},
     {qty: 'MASUK', name: 'ayam & bawang putih'},
-    {qty: 'MASUK', name: 'cendawan & air'},
+    {qty: 'MASUK', name: 'cendawan & minyak'},
+    {qty: 'MASUK', name: 'air'},
     {qty: 'TUTUP', name: 'masak, gaul'},
     {qty: 'GAUL', name: 'cooking cream'},
   ],
@@ -86,12 +87,22 @@ export const creamyPasta: Episode = {
     {src: L, from: 112, to: 124, rate: 3, enter: 'zoom', zoom: POT, overlays: step(3, 'Masuk cendawan', '3x')},
     {
       src: L,
+      from: 145,
+      to: 157,
+      rate: 3,
+      enter: 'zoom',
+      zoom: POT,
+      overlays: step(4, 'Masuk sikit minyak', '3x'),
+      sfx: [{src: 'pop-bubble', at: 0.7, vol: 0.3}],
+    },
+    {
+      src: L,
       from: 176,
       to: 196,
       rate: 5,
       enter: 'zoom',
       zoom: POT,
-      overlays: step(4, 'Masuk air', '5x'),
+      overlays: step(5, 'Masuk air', '5x'),
       sfx: [{src: 'pop-bubble', at: 0.8, vol: 0.3}],
     },
     {
@@ -101,10 +112,10 @@ export const creamyPasta: Episode = {
       rate: 60,
       enter: 'zoom',
       zoom: POT,
-      overlays: step(5, 'Tutup, masak', '60x'),
+      overlays: step(6, 'Tutup, masak', '60x'),
       sfx: [{src: 'clock-fast', at: 0, vol: 0.2}],
     },
-    {src: L, from: 506, to: 545, rate: 10, enter: 'zoom', zoom: POT, overlays: step(6, 'Gaul', '10x')},
+    {src: L, from: 506, to: 545, rate: 10, enter: 'zoom', zoom: POT, overlays: step(7, 'Gaul', '10x')},
     {
       src: L,
       from: 745,
@@ -112,11 +123,11 @@ export const creamyPasta: Episode = {
       rate: 5,
       enter: 'zoom',
       zoom: POT,
-      overlays: step(7, 'Masuk cooking cream', '5x'),
+      overlays: step(8, 'Masuk cooking cream', '5x'),
       sfx: [{src: 'pop-bubble', at: 0.8, vol: 0.3}],
     },
-    {src: L, from: 1140, to: 1206, rate: 16, enter: 'zoom', zoom: POT, overlays: step(8, 'Gaul sampai creamy', '16x')},
-    {src: L, from: 1246, to: 1310, rate: 16, enter: 'zoom', zoom: COUNTER, overlays: step(9, 'Hidang', '16x')},
+    {src: L, from: 1140, to: 1206, rate: 16, enter: 'zoom', zoom: POT, overlays: step(9, 'Gaul sampai creamy', '16x')},
+    {src: L, from: 1246, to: 1310, rate: 16, enter: 'zoom', zoom: COUNTER, overlays: step(10, 'Hidang', '16x')},
     // the kids eating: hands + plate only (cook's request)
     {
       src: K,
