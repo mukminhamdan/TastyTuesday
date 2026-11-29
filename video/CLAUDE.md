@@ -46,4 +46,4 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
   "Kampung Malam" (memasak dari 1s, quote `kampungMalam2` dari 84s). Grade `premium`.
 - **One pot creamy pasta** (`creamy-pasta.ts`, **satu video sahaja**): susun spageti, ayam + bawang putih, cendawan, **sikit minyak, chicken stock, garam** (satu langkah, 147 s), air,
   tutup & masak, gaul, cooking cream, gaul sampai creamy, hidang. **Tiada taburan**, **tak sebut mode Cooven**. CTA: **"Follow saya!"** sahaja.
-  Klip anak-anak makan: **tunjuk tangan/pinggan sahaja, jangan tunjuk muka** (`HANDS` framing, 12.5-16.5 s).
+  Klip anak-anak makan: mula-mula pengguna minta tangan sahaja, kemudian **benarkan muka**; letak 2-3 shot **tengah suap pasta**.

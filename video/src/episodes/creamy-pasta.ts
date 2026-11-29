@@ -3,14 +3,16 @@ import type {Episode, Overlay} from '../lib/types';
 
 /**
  * One pot creamy pasta dalam Food Engine Cooven (one video only, cook's request).
- * From the cook: bawang putih, ayam, sikit minyak, chicken stock, garam, air, cooking cream; no topping; no Cooven mode/time; the kids clip shows HANDS ONLY.
+ * From the cook: bawang putih, ayam, sikit minyak, chicken stock, garam, air, cooking cream; no topping; no Cooven mode/time;
+ * kids eating: 2-3 shots of them taking a bite, faces OK.
  * No speech in either clip: text + music + SFX only.
  *
  * L  p193741 (23.8 min, 4K, fixed camera over the Cooven pot; 1080x1920 proxy):
  *    10-15 susun spageti, 22-40 ayam + bawang putih, 112-124 cendawan, 147 minyak/chicken stock/garam (one seasoning moment, not separable on camera), 176-196 tuang air,
  *    300-505 tudung tertutup, 506-545 gaul (penyepit), 745-765 tuang cooking cream, 766-832 gaul,
  *    880-1040 tutup lagi, 1140-1225 gaul, sos creamy (1209-1219 angkat spageti), 1246-1310 hidang ke pinggan.
- * K  p194200 (25 s, 4K proxy): anak-anak makan. 12.5-16.5 frames the plate + fork without faces (checked every 0.5 s).
+ * K  p194200 (25 s, 4K proxy): anak-anak makan. 12.5-15 pinggan + garfu, 6-9.5 anak perempuan suap pasta,
+ *    21-23.4 close-up anak lelaki hirup spageti (cook later allowed faces).
  */
 const L = 'p193741.mp4';
 const K = 'p194200.mp4';
@@ -129,15 +131,32 @@ export const creamyPasta: Episode = {
     },
     {src: L, from: 1140, to: 1206, rate: 16, enter: 'zoom', zoom: POT, overlays: step(9, 'Gaul sampai creamy', '16x')},
     {src: L, from: 1246, to: 1310, rate: 16, enter: 'zoom', zoom: COUNTER, overlays: step(10, 'Hidang', '16x')},
-    // the kids eating: hands + plate only (cook's request)
+    // the kids eating (cook: faces are fine now): plate close-up, then two "suap" moments
     {
       src: K,
       from: 12.5,
-      to: 16.5,
+      to: 15,
       enter: 'cut',
       zoom: HANDS,
-      overlays: [{type: 'label', text: 'jom makan!', x: 520, y: 470, rotate: -4, size: 72, at: 0.6}],
-      sfx: [{src: 'ding-sparkle', at: 0.6, vol: 0.35}],
+      overlays: [{type: 'label', text: 'jom makan!', x: 520, y: 470, rotate: -4, size: 72, at: 0.4}],
+      sfx: [{src: 'ding-sparkle', at: 0.4, vol: 0.35}],
+    },
+    {
+      src: K,
+      from: 6,
+      to: 9.5,
+      enter: 'cut',
+      zoom: {from: {s: 1.3, x: 0.3, y: 0.35}, to: {s: 1.38, x: 0.3, y: 0.35}},
+      sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}],
+    },
+    {
+      src: K,
+      from: 21,
+      to: 23.4,
+      enter: 'cut',
+      zoom: {from: {s: 1.04, x: 0.5, y: 0.4}, to: {s: 1.1, x: 0.5, y: 0.4}},
+      overlays: [{type: 'label', text: 'slurrp!', x: 520, y: 1180, rotate: -4, size: 76, at: 0.5}],
+      sfx: [{src: 'pop-bubble', at: 0.5, vol: 0.35}],
     },
     {
       src: L,
