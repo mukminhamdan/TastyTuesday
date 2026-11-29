@@ -55,6 +55,11 @@ const BAKAR_THUMBS = [
   {id: 'Thumb-IkanBakar-Quote', props: {bg: 'thumbs/bakar-macro.jpg', kicker: 'Resipi', title: 'SIMPLE\nTAPI SEDAP', titleSize: 130, sticker: 'IKAN BAKAR', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: IKAN_FILTER}},
 ];
 
+/** one pot creamy pasta */
+const PASTA_THUMBS = [
+  {id: 'Thumb-CreamyPasta', props: {bg: 'thumbs/pasta-pot.jpg', kicker: 'Satu periuk je', title: 'CREAMY\nPASTA', sticker: 'ONE POT!', chips: ['Food Engine Cooven'], zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, chipsTop: 1360, filter: IKAN_FILTER}},
+];
+
 export const EPISODES = [pizzaEp1, pizzaEp2, meeGoreng, telurDadar, resepiDohPizza, ...ROTI_MANIS, ...AYAM_PERCIK, ...IKAN_BAWAL, ...PES_GULAI, ...IKAN_BAKAR, ...CREAMY_PASTA];
 
 const PIZZA_SERIES = [pizzaEp1, pizzaEp2];
@@ -84,7 +89,7 @@ export const RemotionRoot: React.FC = () => (
       />
     ))}
     {/* thumbnails / covers */}
-    {[...ROTI_THUMBS, ...AYAM_THUMBS, ...IKAN_THUMBS, ...GULAI_THUMBS, ...BAKAR_THUMBS].map((t) => (
+    {[...ROTI_THUMBS, ...AYAM_THUMBS, ...IKAN_THUMBS, ...GULAI_THUMBS, ...BAKAR_THUMBS, ...PASTA_THUMBS].map((t) => (
       <Still key={t.id} id={t.id} component={Thumbnail} width={W} height={H} defaultProps={{...t.props, brand: BRAND}} />
     ))}
     <Still
