@@ -11,7 +11,7 @@ import type {Episode, Overlay} from '../lib/types';
  *    10-15 susun spageti, 22-40 ayam + bawang putih, 112-124 cendawan, 147 minyak/chicken stock/garam (one seasoning moment, not separable on camera), 176-196 tuang air,
  *    300-505 tudung tertutup, 506-545 gaul (penyepit), 745-765 tuang cooking cream, 766-832 gaul,
  *    880-1040 tutup lagi, 1140-1225 gaul, sos creamy (1209-1219 angkat spageti), 1246-1310 hidang ke pinggan.
- * K  p194200 (25 s, 4K proxy): anak-anak makan. 12.5-15 pinggan + garfu, 6-9.5 anak perempuan suap pasta,
+ * K  p194200 (25 s, 4K proxy): anak-anak makan. 12.5-15 pinggan + garfu, 8.9-9.65 anak perempuan suap pasta (before: cups in frame, after: camera pans away),
  *    21-23.4 close-up anak lelaki hirup spageti (cook later allowed faces).
  */
 const L = 'p193741.mp4';
@@ -23,7 +23,7 @@ const POT = {from: {s: 1.25, x: 0.5, y: 0.42}, to: {s: 1.3, x: 0.5, y: 0.42}};
 const POT_CLOSE = {from: {s: 1.5, x: 0.5, y: 0.42}, to: {s: 1.6, x: 0.5, y: 0.4}};
 const COUNTER = {from: {s: 1.2, x: 0.5, y: 0.62}, to: {s: 1.26, x: 0.5, y: 0.62}};
 /** kids clip: plate, fork and hands only - faces stay above the frame */
-const HANDS = {from: {s: 2.6, x: 0.57, y: 0.7}, to: {s: 2.7, x: 0.57, y: 0.7}}; // visible y >= 0.43 (below the chin), plate centred
+const HANDS = {from: {s: 3.0, x: 0.56, y: 0.63}, to: {s: 3.1, x: 0.56, y: 0.63}}; // tight on the plate: no cups / plastic bag
 
 const RECAP: Overlay = {
   type: 'recipe',
@@ -143,10 +143,11 @@ export const creamyPasta: Episode = {
     },
     {
       src: K,
-      from: 6,
-      to: 9.5,
+      from: 8.9,
+      to: 9.65,
+      rate: 0.5, // the camera pans away after 9.7 s; slow-mo on the bite
       enter: 'cut',
-      zoom: {from: {s: 1.3, x: 0.3, y: 0.35}, to: {s: 1.38, x: 0.3, y: 0.35}},
+      zoom: {from: {s: 2.1, x: 0.32, y: 0.26}, to: {s: 2.2, x: 0.32, y: 0.26}}, // girl + her plate only (cook: hide the messy table)
       sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}],
     },
     {
@@ -154,8 +155,8 @@ export const creamyPasta: Episode = {
       from: 21,
       to: 23.4,
       enter: 'cut',
-      zoom: {from: {s: 1.04, x: 0.5, y: 0.4}, to: {s: 1.1, x: 0.5, y: 0.4}},
-      overlays: [{type: 'label', text: 'slurrp!', x: 520, y: 1180, rotate: -4, size: 76, at: 0.5}],
+      zoom: {from: {s: 1.8, x: 0.5, y: 0.1}, to: {s: 1.88, x: 0.5, y: 0.1}}, // face + plate, cups out
+      overlays: [{type: 'label', text: 'slurrp!', x: 700, y: 470, rotate: -4, size: 76, at: 0.5}],
       sfx: [{src: 'pop-bubble', at: 0.5, vol: 0.35}],
     },
     {
