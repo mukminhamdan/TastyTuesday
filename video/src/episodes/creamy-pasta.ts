@@ -3,11 +3,11 @@ import type {Episode, Overlay} from '../lib/types';
 
 /**
  * One pot creamy pasta dalam Food Engine Cooven (one video only, cook's request).
- * From the cook: bawang putih, ayam, sikit minyak, air, cooking cream; no topping; no Cooven mode/time; the kids clip shows HANDS ONLY.
+ * From the cook: bawang putih, ayam, sikit minyak, chicken stock, garam, air, cooking cream; no topping; no Cooven mode/time; the kids clip shows HANDS ONLY.
  * No speech in either clip: text + music + SFX only.
  *
  * L  p193741 (23.8 min, 4K, fixed camera over the Cooven pot; 1080x1920 proxy):
- *    10-15 susun spageti, 22-40 ayam + bawang putih, 112-124 cendawan, 147 sikit minyak, 176-196 tuang air,
+ *    10-15 susun spageti, 22-40 ayam + bawang putih, 112-124 cendawan, 147 minyak/chicken stock/garam (one seasoning moment, not separable on camera), 176-196 tuang air,
  *    300-505 tudung tertutup, 506-545 gaul (penyepit), 745-765 tuang cooking cream, 766-832 gaul,
  *    880-1040 tutup lagi, 1140-1225 gaul, sos creamy (1209-1219 angkat spageti), 1246-1310 hidang ke pinggan.
  * K  p194200 (25 s, 4K proxy): anak-anak makan. 12.5-16.5 frames the plate + fork without faces (checked every 0.5 s).
@@ -15,7 +15,7 @@ import type {Episode, Overlay} from '../lib/types';
 const L = 'p193741.mp4';
 const K = 'p194200.mp4';
 
-const CTA = 'Nak resipi?\nFollow & komen "RESIPI"';
+const CTA = 'Follow saya!'; // cook: CTA is just follow
 
 const POT = {from: {s: 1.25, x: 0.5, y: 0.42}, to: {s: 1.3, x: 0.5, y: 0.42}};
 const POT_CLOSE = {from: {s: 1.5, x: 0.5, y: 0.42}, to: {s: 1.6, x: 0.5, y: 0.4}};
@@ -29,7 +29,8 @@ const RECAP: Overlay = {
   items: [
     {qty: 'SUSUN', name: 'spageti'},
     {qty: 'MASUK', name: 'ayam & bawang putih'},
-    {qty: 'MASUK', name: 'cendawan & minyak'},
+    {qty: 'MASUK', name: 'cendawan'},
+    {qty: 'MASUK', name: 'minyak, stock, garam'},
     {qty: 'MASUK', name: 'air'},
     {qty: 'TUTUP', name: 'masak, gaul'},
     {qty: 'GAUL', name: 'cooking cream'},
@@ -92,7 +93,7 @@ export const creamyPasta: Episode = {
       rate: 3,
       enter: 'zoom',
       zoom: POT,
-      overlays: step(4, 'Masuk sikit minyak', '3x'),
+      overlays: step(4, 'Minyak, chicken stock & garam', '3x'),
       sfx: [{src: 'pop-bubble', at: 0.7, vol: 0.3}],
     },
     {
