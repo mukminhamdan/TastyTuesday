@@ -3,11 +3,12 @@ import type {Episode, Overlay} from '../lib/types';
 
 /**
  * Siew mai frozen (meal prep), one video only. From the cook: ayam; kisar lobak merah, bawang putih, bawang merah,
- * cendawan; telur, tepung jagung, lada hitam, minyak bijan. No cooking/steaming shown or mentioned (cook's request).
+ * cendawan; telur, tepung ubi, lada hitam, minyak bijan.
+ * Cook: no need to write the ingredients on screen (recap card = method only). No cooking/steaming shown or mentioned (cook's request).
  * No speech: text + music ("Kampung Malam") + SFX only.
  *
  * L  n210703 (15 min, 4K, fixed camera over a wooden board; 1080x1920 proxy):
- *    10-95 kisar sayur (pengisar kecil), 100-226 masuk ke ayam + gaul, 240-346 telur, tepung jagung, perasa + gaul,
+ *    10-95 kisar sayur (pengisar kecil), 100-226 masuk ke ayam + gaul, 240-346 telur, tepung ubi, perasa + gaul,
  *    365-445 masuk inti dalam plastik, 505-680 alas kulit dalam acuan ais, 700-835 picit inti, 840-896 acuan penuh.
  * S  n224513 (2.3 min, 4K): 0-15 acuan beku, 15-65 keluarkan siew mai beku, 70-135 susun dalam bekas + tutup.
  * IMG img225649: the cook's photo of the trays + boxes (9:16).
@@ -33,11 +34,8 @@ const RECAP: Overlay = {
   type: 'recipe',
   title: 'SIEW MAI FROZEN',
   items: [
-    {qty: 'KISAR', name: 'lobak, bawang, cendawan'},
-    {qty: 'GAUL', name: 'ayam'},
-    {qty: 'MASUK', name: 'telur & tepung jagung'},
-    {qty: 'MASUK', name: 'lada hitam'},
-    {qty: 'MASUK', name: 'minyak bijan'},
+    {qty: 'KISAR', name: 'sayur'},
+    {qty: 'GAUL', name: 'inti ayam'},
     {qty: 'ISI', name: 'kulit wonton'},
     {qty: 'BEKU', name: 'simpan dalam bekas'},
   ],
@@ -48,12 +46,6 @@ const step = (n: number, text: string, speed?: string, at?: number): Overlay[] =
   {type: 'step', n, text, at},
   ...(speed ? [{type: 'speed' as const, label: speed}] : []),
 ];
-const list = (lines: string[]): Overlay => ({
-  type: 'title',
-  pos: 'top',
-  at: 0.3,
-  lines: lines.map((t) => ({t, marker: true, size: 60})),
-});
 
 export const siewMai: Episode = {
   id: 'SiewMai',
@@ -86,7 +78,7 @@ export const siewMai: Episode = {
       rate: 22,
       enter: 'glitch',
       zoom: CHOP,
-      overlays: [...step(1, 'Kisar sayur', '22x'), list(['lobak merah', 'bawang putih', 'bawang merah', 'cendawan'])],
+      overlays: step(1, 'Kisar sayur', '22x'),
     },
     {src: L, from: 100, to: 226, rate: 32, enter: 'zoom', zoom: BOWL, overlays: step(2, 'Gaul dengan ayam', '32x')},
     {
@@ -96,7 +88,7 @@ export const siewMai: Episode = {
       rate: 27,
       enter: 'zoom',
       zoom: BOWL,
-      overlays: [...step(3, 'Masuk bahan lain, gaul', '27x'), list(['telur', 'tepung jagung', 'lada hitam', 'minyak bijan'])],
+      overlays: step(3, 'Masuk bahan lain, gaul', '27x'),
       sfx: [{src: 'pop-bubble', at: 0.6, vol: 0.3}],
     },
     {src: L, from: 365, to: 445, rate: 20, enter: 'zoom', zoom: BOWL, overlays: step(4, 'Masuk inti dalam plastik', '20x')},

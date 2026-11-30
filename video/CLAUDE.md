@@ -48,5 +48,6 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
   tutup & masak, gaul, cooking cream, gaul sampai creamy, hidang. **Tiada taburan**, **tak sebut mode Cooven**. CTA: **"Follow saya!"** sahaja.
   Klip anak-anak makan: mula-mula pengguna minta tangan sahaja, kemudian **benarkan muka**; letak 2-3 shot **tengah suap pasta**.
 - **Siew mai frozen** (`siew-mai.ts`, satu video): ayam; kisar lobak merah, bawang putih, bawang merah, cendawan; telur,
-  tepung jagung, lada hitam, minyak bijan; isi kulit wonton dalam acuan ais, bekukan, simpan dalam bekas.
+  **tepung ubi**, lada hitam, minyak bijan; isi kulit wonton dalam acuan ais, bekukan, simpan dalam bekas.
+  **Bahan tak perlu ditulis atas skrin** (kad recap langkah sahaja).
   **Jangan sebut cara masak** (tiada footage kukus). Lagu Kampung Malam, CTA "Follow saya!".
