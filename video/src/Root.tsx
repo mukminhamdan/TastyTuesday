@@ -10,6 +10,7 @@ import {IKAN_BAWAL} from './episodes/ikan-bawal';
 import {PES_GULAI} from './episodes/pes-gulai';
 import {IKAN_BAKAR} from './episodes/ikan-bakar';
 import {CREAMY_PASTA} from './episodes/creamy-pasta';
+import {SIEW_MAI} from './episodes/siew-mai';
 import {pizzaEp1} from './episodes/pizza-ep1';
 import {pizzaEp2} from './episodes/pizza-ep2';
 import {meeGoreng} from './episodes/mee-goreng';
@@ -60,7 +61,7 @@ const PASTA_THUMBS = [
   {id: 'Thumb-CreamyPasta', props: {bg: 'thumbs/pasta-pot.jpg', kicker: 'Satu periuk je', title: 'CREAMY\nPASTA', sticker: 'ONE POT!', chips: ['Food Engine Cooven'], zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, chipsTop: 1360, filter: IKAN_FILTER}},
 ];
 
-export const EPISODES = [pizzaEp1, pizzaEp2, meeGoreng, telurDadar, resepiDohPizza, ...ROTI_MANIS, ...AYAM_PERCIK, ...IKAN_BAWAL, ...PES_GULAI, ...IKAN_BAKAR, ...CREAMY_PASTA];
+export const EPISODES = [pizzaEp1, pizzaEp2, meeGoreng, telurDadar, resepiDohPizza, ...ROTI_MANIS, ...AYAM_PERCIK, ...IKAN_BAWAL, ...PES_GULAI, ...IKAN_BAKAR, ...CREAMY_PASTA, ...SIEW_MAI];
 
 const PIZZA_SERIES = [pizzaEp1, pizzaEp2];
 
