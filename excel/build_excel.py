@@ -445,6 +445,8 @@ def build(example=False):
         ('TermaSH1', 'Terma sebut harga baris 1', 'Sebut harga ini sah sehingga tarikh yang dinyatakan.'),
         ('TermaSH2', 'Terma sebut harga baris 2', 'Tempahan hanya disahkan selepas bayaran deposit 50% diterima.'),
         ('TermaSH3', 'Terma sebut harga baris 3', 'Deposit tidak akan dipulangkan sekiranya pihak tuan/puan membatalkan tempahan.'),
+        ('PautanBayaran', 'Pautan bayaran FPX / kad (pilihan)', ''),
+        ('PautanQR', 'Pautan Google Drive gambar QR DuitNow (pilihan)', ''),
     ]
     tet.column_dimensions['A'].width = 30
     tet.column_dimensions['B'].width = 62
@@ -459,6 +461,9 @@ def build(example=False):
         tet[f'B{r}'].border = B_ALL
         if nm == 'DepositPeratus':
             tet[f'B{r}'].number_format = '0%'
+        if nm in ('PautanBayaran', 'PautanQR'):
+            tet[f'C{r}'] = 'Untuk Google Form'
+            tet[f'C{r}'].font = F_NOTE
         book.name(nm, f'Tetapan!$B${r}')
     r0 = 4 + len(settings) + 1
     tet[f'A{r0}'] = 'PENOMBORAN DOKUMEN'
@@ -530,10 +535,13 @@ def build(example=False):
     # ---------------- defined names for table columns
     prefixes = {P: 'P', S: 'SV', T: 'T', Q: 'SH', I: 'INV', IT: 'IT', B: 'BY'}
     names = {
-        P: {'nama': 'Nama', 'syarikat': 'Syarikat', 'hubungi': 'Hubungi', 'tel': 'Tel', 'emel': 'Emel', 'alamat': 'Alamat'},
-        S: {'nama': 'Nama', 'unit': 'Unit', 'harga': 'Harga'},
+        P: {'nama': 'Nama', 'syarikat': 'Syarikat', 'hubungi': 'Hubungi', 'tel': 'Tel', 'emel': 'Emel', 'alamat': 'Alamat',
+            'lokasi': 'Lokasi', 'kategori': 'Kategori', 'catatan': 'Catatan'},
+        S: {'nama': 'Nama', 'ket': 'Ket', 'unit': 'Unit', 'harga': 'Harga'},
         T: {'no': 'No', 'pelanggan': 'Pelanggan', 'acara': 'Acara', 'tarikh': 'Tarikh', 'mula': 'Mula', 'tamat': 'Tamat', 'tempat': 'Tempat',
-            'alamat': 'Alamat', 'status': 'Status', 'kunci_datang': 'KunciDatang', 'kunci_tarikh': 'KunciTarikh', 'jenis': 'Jenis'},
+            'alamat': 'Alamat', 'status': 'Status', 'kunci_datang': 'KunciDatang', 'kunci_tarikh': 'KunciTarikh', 'jenis': 'Jenis',
+            'rekod': 'Rekod', 'pakej': 'Pakej', 'pax': 'Pax', 'khas': 'Khas', 'dalaman': 'Dalaman', 'tindakan': 'Tindakan',
+            'invois': 'Nilai', 'bayar': 'Dibayar', 'baki': 'Baki', 'amaran': 'Amaran'},
         Q: {'no': 'No', 'tarikh': 'Tarikh', 'tempahan': 'Tempahan', 'pelanggan': 'Pelanggan', 'sah': 'Sah', 'acara': 'Acara',
             'tarikh_acara': 'TarikhAcara', 'tempat': 'Tempat', 'diskaun': 'Diskaun', 'caj': 'Caj', 'label': 'Label', 'cukai': 'Cukai',
             'nilai_cukai': 'NilaiCukai', 'kecil': 'Kecil', 'jumlah': 'Jumlah', 'status': 'Status'},
@@ -1221,6 +1229,9 @@ def write_guide(ws):
         ('p', '6. BAYARAN: pilih No. Invois dan masukkan amaun. No. Resit, jenis (Deposit / Baki Akhir) dan baki dikira sendiri.'),
         ('p', '7. Status invois bertukar sendiri: Belum Dibayar → Dibayar Separa → Dibayar (atau Tertunggak jika lewat). Tempahan: Deposit Dibayar → Dibayar Penuh.'),
         ('p', '8. Selepas majlis: Tempahan → Tindakan = Selesai.'),
+        ('h2', 'BORANG TEMPAHAN (GOOGLE FORM) & GOOGLE CALENDAR'),
+        ('p', 'Jika fail ini dibuka di Google Sheets: Sambungan → Apps Script → tampal kod BorangTempahan.gs → jalankan "sediakanBorang".'),
+        ('p', 'Tempahan dari borang masuk terus ke helaian Pelanggan & Tempahan, dan ke Google Calendar. Lihat panduan PANDUAN-GOOGLE-FORM.'),
         ('h2', 'CETAK / PDF'),
         ('p', 'Buka helaian CETAK INVOIS, CETAK SEBUT HARGA atau CETAK RESIT → pilih nombor dokumen di sel kuning → Fail → Cetak (atau Simpan sebagai PDF / Kongsi).'),
         ('p', 'Excel Android: ⋮ → Cetak / Kongsi → PDF. Google Sheets: Fail → Muat turun → PDF (pilih "Helaian semasa").'),

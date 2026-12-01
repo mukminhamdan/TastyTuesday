@@ -67,6 +67,14 @@ dokumen, jumlah, baki, status dan amaran tempahan bertindih. Templat cetak invoi
 mengikut gaya Gita Gangsa, dan ada juga Papan Pemuka (dengan kalendar) serta Laporan. Fail dijana oleh
 `python3 excel/build_excel.py`.
 
+## Borang tempahan Google Form + Google Calendar (edisi Google Sheets)
+
+**`google/BorangTempahan.gs`** ialah skrip Google Apps Script untuk fail sistem yang dibuka di Google Sheets.
+Skrip ini mencipta Google Form tempahan, dan setiap jawapan masuk terus ke helaian Pelanggan dan Tempahan serta ke
+Google Calendar ("Tempahan Gita Gangsa"). E-mel makluman dihantar kepada pemilik dan pengesahan kepada pelanggan.
+Kalendar diselaraskan setiap jam mengikut status tempahan. Pautan borang diletakkan dalam mesej salam WhatsApp
+Business. Panduan: **[docs/PANDUAN-GOOGLE-FORM.md](docs/PANDUAN-GOOGLE-FORM.md)**.
+
 ## Modules
 
 | Module | Highlights |
