@@ -251,6 +251,11 @@ test('pure helpers', () => {
   assert.match(txt, /DEPOSIT \(50%\)/);
   assert.match(txt, /Maybank Gita Gangsa Enterprise \(562021651487\)/);
   assert.doesNotMatch(txt, /FPX/);
+  assert.doesNotMatch(txt, /DuitNow/);
+  const dn = g.teksBayaran_({ bank: 'Maybank', akaun: '562021651487', pemegang: 'Gita Gangsa Enterprise', telefon: '019 364 7782', duitnow: '019 364 7782', deposit: 0.5, pautan: '', qr: 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view' }, 'emel');
+  assert.match(dn, /• DuitNow: 019 364 7782 \(Gita Gangsa Enterprise\)/);
+  assert.match(dn, /DuitNow QR: imbas kod QR dalam lampiran e-mel ini/);
+  assert.ok(dn.indexOf('DuitNow:') < dn.indexOf('Pindahan bank'), 'DuitNow listed first');
 });
 
 test('form submission -> customer, booking, calendar event, emails', () => {

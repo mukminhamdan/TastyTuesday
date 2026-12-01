@@ -149,7 +149,7 @@ function aturBorang_(ss, form) {
       'dengan sebut harga dan pengesahan tarikh.\n\nTelefon / WhatsApp: ' +
       tetapan_(ss, 'Telefon', '')
   );
-  form.setConfirmationMessage('Terima kasih! Tempahan anda telah diterima.\n\n' + teksBayaran_(bacaTetapanBayaran_(ss)));
+  form.setConfirmationMessage('Terima kasih! Tempahan anda telah diterima.\n\n' + teksBayaran_(bacaTetapanBayaran_(ss), 'borang'));
   form.setCollectEmail(false);
   form.setAllowResponseEdits(false);
   form.setLimitOneResponsePerUser(false);
@@ -160,7 +160,7 @@ function aturBorang_(ss, form) {
   }
   // Maklumat bayaran + gambar QR DuitNow pada halaman terakhir borang
   var item = cariItem_(form, S.bayar);
-  if (item) item.setHelpText(teksBayaran_(bacaTetapanBayaran_(ss)));
+  if (item) item.setHelpText(teksBayaran_(bacaTetapanBayaran_(ss), 'borang'));
   var qr = tetapan_(ss, 'PautanQR', '');
   // Replace any previous QR picture so a changed link in Tetapan takes effect
   form.getItems(FormApp.ItemType.IMAGE).forEach(function (it) {
@@ -199,9 +199,8 @@ function kemaskiniPilihan_(ss, form) {
   if (!pilihan.length) pilihan = ['Perkhidmatan Gamelan'];
   cariItem_(form, S.pakej).asCheckboxItem().setChoiceValues(pilihan).showOtherOption(true);
 
-  var bayar = ['DuitNow QR', 'Pindahan bank'];
+  var bayar = ['DuitNow', 'Pindahan bank'];
   if (tetapan_(ss, 'PautanBayaran', '')) bayar.push('FPX / kad (pautan bayaran)');
-  bayar.push('Tunai');
   cariItem_(form, S.bayar).asMultipleChoiceItem().setChoiceValues(bayar);
 }
 
@@ -504,7 +503,7 @@ function emelPelanggan_(ss, j, no, bayaran, anggaran) {
     '',
     'Kami akan menghubungi anda melalui WhatsApp untuk mengesahkan tarikh dan menghantar sebut harga rasmi.',
     '',
-    teksBayaran_(bayaran),
+    teksBayaran_(bayaran, bayaran.qr ? 'emel' : 'borang'),
     '',
     'Yang benar,',
     nama,
@@ -513,7 +512,15 @@ function emelPelanggan_(ss, j, no, bayaran, anggaran) {
       return x !== null;
     })
     .join('\n');
-  MailApp.sendEmail(j.emel, 'Tempahan diterima: ' + no + ' - ' + nama, badan, { name: nama });
+  var pilihan = { name: nama };
+  if (bayaran.qr) {
+    try {
+      pilihan.attachments = [DriveApp.getFileById(idDrive_(bayaran.qr)).getBlob().setName('QR-DuitNow-' + nama.replace(/\s+/g, '-') + '.png')];
+    } catch (e) {
+      /* hantar tanpa lampiran */
+    }
+  }
+  MailApp.sendEmail(j.emel, 'Tempahan diterima: ' + no + ' - ' + nama, badan, pilihan);
 }
 
 // ------------------------------------------------------------------ fungsi tulen (diuji dalam tests/google-script.test.js)
@@ -523,18 +530,22 @@ function bacaTetapanBayaran_(ss) {
     akaun: String(tetapan_(ss, 'NoAkaun', '')),
     pemegang: tetapan_(ss, 'NamaAkaun', ''),
     telefon: String(tetapan_(ss, 'Telefon', '')),
+    duitnow: String(tetapan_(ss, 'IDDuitNow', '')),
     deposit: Number(tetapan_(ss, 'DepositPeratus', 0.5)) || 0.5,
     pautan: tetapan_(ss, 'PautanBayaran', ''),
     qr: tetapan_(ss, 'PautanQR', ''),
   };
 }
 
-function teksBayaran_(b) {
+/** konteks: 'borang' (QR shown on the form) or 'emel' (QR attached to the email). */
+function teksBayaran_(b, konteks) {
   var baris = ['MAKLUMAT BAYARAN DEPOSIT (' + Math.round(b.deposit * 100) + '%)'];
   baris.push('Deposit dibayar selepas anda menerima sebut harga daripada kami.');
+  if (b.duitnow) baris.push('• DuitNow: ' + b.duitnow + (b.pemegang ? ' (' + b.pemegang + ')' : ''));
+  if (b.qr) baris.push('• DuitNow QR: ' + (konteks === 'emel' ? 'imbas kod QR dalam lampiran e-mel ini' : 'imbas kod QR pada borang ini'));
   if (b.bank || b.akaun) baris.push('• Pindahan bank: ' + [b.bank, b.pemegang].filter(String).join(' ') + (b.akaun ? ' (' + b.akaun + ')' : ''));
-  if (b.qr) baris.push('• DuitNow QR: imbas kod QR pada borang ini');
   if (b.pautan) baris.push('• FPX / kad: ' + b.pautan);
+  baris.push('Sila nyatakan nama anda atau no. tempahan sebagai rujukan bayaran.');
   if (b.telefon) baris.push('Sila hantar bukti bayaran melalui WhatsApp ke ' + b.telefon + '.');
   baris.push('Tempahan hanya disahkan selepas deposit diterima.');
   return baris.join('\n');

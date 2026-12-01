@@ -445,6 +445,7 @@ def build(example=False):
         ('TermaSH1', 'Terma sebut harga baris 1', 'Sebut harga ini sah sehingga tarikh yang dinyatakan.'),
         ('TermaSH2', 'Terma sebut harga baris 2', 'Tempahan hanya disahkan selepas bayaran deposit 50% diterima.'),
         ('TermaSH3', 'Terma sebut harga baris 3', 'Deposit tidak akan dipulangkan sekiranya pihak tuan/puan membatalkan tempahan.'),
+        ('IDDuitNow', 'ID DuitNow (no. telefon / no. SSM)', ''),
         ('PautanBayaran', 'Pautan bayaran FPX / kad (pilihan)', ''),
         ('PautanQR', 'Pautan Google Drive gambar QR DuitNow (pilihan)', ''),
     ]
@@ -461,6 +462,10 @@ def build(example=False):
         tet[f'B{r}'].border = B_ALL
         if nm == 'DepositPeratus':
             tet[f'B{r}'].number_format = '0%'
+        if nm == 'IDDuitNow':
+            tet[f'C{r}'] = 'Dipaparkan pada invois, sebut harga & borang'
+            tet[f'C{r}'].font = F_NOTE
+            tet[f'B{r}'].number_format = TEXT
         if nm in ('PautanBayaran', 'PautanQR'):
             tet[f'C{r}'] = 'Untuk Google Form'
             tet[f'C{r}'].font = F_NOTE
@@ -820,7 +825,7 @@ def document_body(book, ws, kind, r, top, disc, caj, lab, tax, taxv):
         ws[f'A{row}'] = f'={t}&""'
         ws[f'A{row}'].font = Font(name=FONT, size=10)
         row += 1
-    ws[f'A{row}'] = '="Bayaran boleh dimasukkan ke "&NamaBank&" "&NamaAkaun&" ("&NoAkaun&")"'
+    ws[f'A{row}'] = '="Bayaran boleh dimasukkan ke "&NamaBank&" "&NamaAkaun&" ("&NoAkaun&")"&IF(IDDuitNow&""="","",", atau DuitNow ke "&IDDuitNow)'
     ws[f'A{row}'].font = Font(name=FONT, size=10, bold=True)
     row += 2
     signature(ws, row)

@@ -26,15 +26,21 @@ Selepas persediaan ini:
 > Jika anda sudah mempunyai data dalam fail Excel lama, salin dan tampal data dari helaian Pelanggan, Tempahan dan
 > lain-lain ke fail baharu ini (tampal di sel input sahaja).
 
-## Langkah 2 (pilihan): QR DuitNow dan pautan bayaran
+## Langkah 2: Maklumat bayaran (DuitNow & pindahan bank)
 
-Dalam helaian **Tetapan**:
-- **Pautan Google Drive gambar QR DuitNow**: muat naik gambar QR DuitNow perniagaan anda ke Google Drive, klik kanan →
-  **Kongsi → Salin pautan**, kemudian tampal pautan itu di sini. Gambar QR akan dipaparkan pada halaman terakhir borang.
-- **Pautan bayaran FPX / kad**: jika anda mempunyai akaun Billplz atau ToyyibPay, tampal pautan bayaran di sini.
-  Pilihan "FPX / kad" akan ditambah ke dalam borang.
+Dalam helaian **Tetapan**, isi:
+- **ID DuitNow**: no. telefon atau no. SSM yang didaftarkan sebagai DuitNow ID untuk akaun perniagaan anda
+  (contohnya `019 364 7782`). Pelanggan boleh bayar melalui DuitNow tanpa mengimbas kod QR. ID ini juga dipaparkan
+  pada invois dan sebut harga bercetak.
+- **Pautan Google Drive gambar QR DuitNow**: muat turun kod QR DuitNow perniagaan dari aplikasi bank anda (menu
+  DuitNow QR / QRPay), muat naik gambar itu ke Google Drive, klik kanan → **Kongsi → Salin pautan**, dan tampal di sini.
+  Gambar QR akan dipaparkan pada halaman terakhir borang **dan dilampirkan dalam e-mel pengesahan** kepada pelanggan.
+- Semak **Nama bank**, **No. akaun bank**, **Nama pemegang akaun**, **No. telefon** dan **Deposit (%)**.
 
-Semak juga **Nama bank**, **No. akaun**, **No. telefon** dan **Deposit (%)**. Maklumat ini dipaparkan kepada pelanggan.
+Pilihan bayaran dalam borang: **DuitNow** dan **Pindahan bank**. Biarkan "Pautan bayaran FPX / kad" kosong.
+
+> Selepas mengubah maklumat bayaran, jalankan menu **Gita Gangsa → 1. Sediakan borang tempahan & kalendar** semula
+> supaya borang dikemas kini.
 
 ## Langkah 3: Pasang skrip borang (sekali sahaja)
 
@@ -112,7 +118,7 @@ dan baki yang belum dibayar.
 
 ## Bayaran
 
-- **Borang tidak menerima bayaran.** Ia memaparkan cara bayaran: pindahan bank, QR DuitNow dan pautan FPX (jika ada).
+- **Borang tidak menerima bayaran.** Ia memaparkan cara bayaran: DuitNow (ID dan kod QR) serta pindahan bank.
 - Pelanggan membayar deposit **selepas menerima sebut harga** anda, dan menghantar bukti bayaran melalui **WhatsApp**.
 - Rekod bayaran di helaian **Bayaran**. Resit, baki dan status tempahan (Deposit Dibayar) dikemas kini secara automatik,
   begitu juga warna acara dalam Google Calendar.
