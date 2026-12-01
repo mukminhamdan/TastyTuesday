@@ -51,3 +51,6 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
   **tepung ubi**, lada hitam, minyak bijan; isi kulit wonton dalam acuan ais, bekukan, simpan dalam bekas.
   **Bahan tak perlu ditulis atas skrin** (kad recap langkah sahaja).
   **Jangan sebut cara masak** (tiada footage kukus). Lagu Kampung Malam, CTA "Follow saya!".
+- **Cara masak siew mai frozen** (`siew-mai-steam.ts`): **jangan buat shot fast forward** (semua shot kelajuan biasa,
+  potong bahagian panjang, sambung dengan potongan biasa supaya natural). Sebut **"steam" sahaja** (tiada mode/suhu/masa;
+  skrin Cooven dalam gambar di-zoom keluar). Rakaman live ada suara hos lain, tapi video tetap lagu + SFX. Lagu Kampung Malam.
