@@ -5,19 +5,20 @@ TikTok: guna 3–5 hashtag sahaja. IG: boleh tampal semua hashtag.
 
 ---
 
-## One pot creamy pasta (`CreamyPasta.mp4`)
+## Siew mai frozen (`SiewMai.mp4`)
 
 ```
-One pot creamy pasta, satu periuk je 🍝
+Siew mai frozen, buat sendiri & simpan dalam freezer 🥟
 
-Spageti, ayam, bawang putih, cendawan, sikit minyak, chicken stock, garam & air.
-Tutup, masak, gaul dengan cooking cream sampai creamy. Budak-budak licin pinggan!
+Inti: ayam, lobak merah, bawang putih, bawang merah, cendawan (kisar),
+telur, tepung ubi, lada hitam & minyak bijan.
+Isi dalam kulit wonton guna acuan ais, bekukan, simpan dalam bekas.
 
 Follow untuk resipi lain 🙌
 
-#creamypasta #onepotpasta #foodenginecooven #resepimudah #mukminmasak #fyp
+#siewmai #dimsum #frozenfood #mealprep #mukminmasak #fyp
 ```
 
 | | Instagram | TikTok | Threads |
 |---|---|---|---|
-| One pot creamy pasta | One pot creamy pasta, satu periuk je 🍝 Masak guna Food Engine Cooven. Follow untuk resipi lain! #creamypasta #onepotpasta #mukminmasak | One pot creamy pasta 🍝 satu periuk je! #creamypasta #mukminmasak #fyp | Masak one pot creamy pasta malam ni. Satu periuk, budak-budak terus serbu 🍝 |
+| Siew mai frozen | Siew mai frozen buat sendiri 🥟 Guna acuan ais, terus simpan dalam freezer. Follow untuk resipi lain! #siewmai #dimsum #mukminmasak | Siew mai frozen buat sendiri 🥟 #siewmai #mealprep #mukminmasak #fyp | Buat stok siew mai frozen hari ni. Acuan ais rupanya sesuai sangat untuk bentukkan siew mai 🥟 |
