@@ -94,8 +94,8 @@ export const rotiDohFrozen: Episode = {
   ...COMMON,
   id: 'RotiDohFrozen',
   name: 'Roti doh frozen',
-  music: MUSIC.kampungMalam2.file,
-  musicStart: 50,
+  music: MUSIC.kampungMalam.file,
+  musicStart: 50, // 50-86 s: clear of the dip at 90 s (the 2nd file's dip at 81 s gave a gap)
   shots: [
     cut('e201015.mp4', 0, 5.6, DRIFT, {
       overlays: [
