@@ -54,3 +54,7 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
 - **Cara masak siew mai frozen** (`siew-mai-steam.ts`): **jangan buat shot fast forward** (semua shot kelajuan biasa,
   potong bahagian panjang, sambung dengan potongan biasa supaya natural). Sebut **"steam" sahaja** (tiada mode/suhu/masa;
   skrin Cooven dalam gambar di-zoom keluar). Rakaman live ada suara hos lain, tapi video tetap lagu + SFX. Lagu Kampung Malam.
+- **Kek pisang / roti doh frozen / sundried tomato / soalan choc coin** (`kek-roti-tomato.ts`, 4 video, tanpa fast forward):
+  kek pisang **tanpa resipi**; tip **Mak Ida: buang tali pusat telur** (hilang bau hanyir); choc coin **tenggelam** = video soalan
+  ("Macam mana nak bagi timbul? Komen tips korang!"); roti dari **doh frozen buatan sendiri**, **sapu butter**; sundried:
+  **oregano, parsli, garam**, simpan dalam **olive oil**. Lagu Kampung Malam (bahagian berlainan setiap video).
