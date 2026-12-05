@@ -5,37 +5,56 @@ TikTok: guna 3–5 hashtag sahaja. IG: boleh tampal semua hashtag.
 
 ---
 
-## Siew mai frozen (`SiewMai.mp4`)
+## Kek pisang (`KekPisang.mp4`)
 
 ```
-Siew mai frozen, buat sendiri & simpan dalam freezer 🥟
+Kek pisang bakar guna Food Engine Cooven 🍌
 
-Inti: ayam, lobak merah, bawang putih, bawang merah, cendawan (kisar),
-telur, tepung ubi, lada hitam & minyak bijan.
-Isi dalam kulit wonton guna acuan ais, bekukan, simpan dalam bekas.
+Tip dari Mak Ida: buang tali pusat telur, hilang bau hanyir 👌
 
 Follow untuk resipi lain 🙌
 
-#siewmai #dimsum #frozenfood #mealprep #mukminmasak #fyp
+#kekpisang #bananacake #foodenginecooven #homebaking #mukminmasak #fyp
+```
+
+## Roti doh frozen (`RotiDohFrozen.mp4`)
+
+```
+Roti lembut dari doh frozen buatan sendiri 🍞
+
+Sapu butter dalam loyang, susun doh beku, tutup & biar proof sampai naik,
+bakar dalam Food Engine Cooven, sapu butter atas roti. Siap!
+
+Follow untuk resipi lain 🙌
+
+#roti #dohfrozen #homebaking #foodenginecooven #mukminmasak #fyp
+```
+
+## Sundried cherry tomato (`SundriedTomato.mp4`)
+
+```
+Sundried cherry tomato buat sendiri 🍅
+
+Belah dua, perasakan dengan oregano, parsli & garam,
+keringkan dalam Food Engine Cooven, simpan dalam olive oil.
+
+Follow untuk resipi lain 🙌
+
+#sundriedtomato #cherrytomato #foodenginecooven #homemade #mukminmasak #fyp
+```
+
+## Soalan choc coin (`ChocCoinSoalan.mp4`)
+
+```
+Choc coin saya tenggelam ke bawah 😅 Macam mana nak bagi dia timbul?
+Komen tips korang 👇
+
+#kekpisang #bakingfail #tipsbaking #mukminmasak #fyp
 ```
 
 | | Instagram | TikTok | Threads |
 |---|---|---|---|
-| Siew mai frozen | Siew mai frozen buat sendiri 🥟 Guna acuan ais, terus simpan dalam freezer. Follow untuk resipi lain! #siewmai #dimsum #mukminmasak | Siew mai frozen buat sendiri 🥟 #siewmai #mealprep #mukminmasak #fyp | Buat stok siew mai frozen hari ni. Acuan ais rupanya sesuai sangat untuk bentukkan siew mai 🥟 |
-
-## Cara masak siew mai frozen (`SiewMaiSteam.mp4`)
-
-```
-Cara masak siew mai frozen, tak payah thaw 🥟
-
-Panaskan Food Engine Cooven, susun siew mai beku terus,
-tutup & steam. Siap, terus hidang!
-
-Follow untuk resipi lain 🙌
-
-#siewmai #dimsum #frozenfood #foodenginecooven #mukminmasak #fyp
-```
-
-| | Instagram | TikTok | Threads |
-|---|---|---|---|
-| Cara masak siew mai frozen | Siew mai frozen terus steam, tak payah thaw 🥟 Guna Food Engine Cooven. Follow untuk resipi lain! #siewmai #dimsum #mukminmasak | Siew mai frozen terus steam 🥟 tak payah thaw! #siewmai #mukminmasak #fyp | Snek petang: siew mai frozen terus masuk steam, tak payah thaw. Sekejap je siap 🥟 |
+| Kek pisang | Kek pisang bakar guna Food Engine Cooven 🍌 Tip Mak Ida: buang tali pusat telur, hilang bau hanyir! #kekpisang #mukminmasak | Kek pisang + tip buang bau hanyir telur 🍌 #kekpisang #mukminmasak #fyp | Tip dari Mak Ida: buang tali pusat telur, terus hilang bau hanyir. Cuba masa buat kek pisang ni 🍌 |
+| Roti doh frozen | Roti lembut dari doh frozen buatan sendiri 🍞 Proof, bakar, sapu butter. Follow untuk resipi lain! #roti #dohfrozen #mukminmasak | Doh frozen jadi roti lembut 🍞 #roti #dohfrozen #mukminmasak #fyp | Stok doh dalam freezer memang berbaloi. Keluarkan, proof, bakar, sapu butter 🍞 |
+| Sundried tomato | Sundried cherry tomato buat sendiri 🍅 Oregano, parsli, garam & olive oil. #sundriedtomato #mukminmasak | Sundried tomato buat sendiri 🍅 #sundriedtomato #mukminmasak #fyp | Buat sundried cherry tomato sendiri, simpan dalam olive oil. Sedap letak dalam pasta 🍅 |
+| Soalan choc coin | Choc coin saya tenggelam ke bawah 😅 Ada tips nak bagi timbul? Komen! #bakingfail #mukminmasak | Choc coin tenggelam 😅 tolong! #bakingfail #mukminmasak #fyp | Choc coin saya tenggelam ke bawah kek. Ada sesiapa tahu macam mana nak bagi timbul? 😅 |
