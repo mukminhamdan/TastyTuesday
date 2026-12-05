@@ -14,7 +14,7 @@ import type {Episode, Overlay, Shot} from '../lib/types';
  *    1160-1183 roti keluar ke pinggan, 1296-1354 susun tomato dalam Cooven.
  * 4K shorts: e184757 (choc coin + bakar kek), e194958 (kek siap dalam periuk), e195044 (angkat kek),
  *    e195854 (kek dihiris/dicarik), e195211 (doh masuk Cooven + bakar), e201015 (roti siap),
- *    e224442 (tomato kering masuk bekas + olive oil), e224452 (sundried tomato dalam minyak).
+ *    e201724 (0-75 susun tomato dalam Cooven, 78-336 tutup & keringkan), e224442 (tomato kering masuk bekas + olive oil), e224452 (sundried tomato dalam minyak).
  */
 const L1 = 'e181854.mp4';
 const L2 = 'e195013.mp4';
@@ -31,7 +31,6 @@ const PLATE = {from: {s: 2.2, x: 0.4, y: 0.5}, to: {s: 2.3, x: 0.4, y: 0.5}};
 const TIN = {from: {s: 2.2, x: 0.2, y: 0.6}, to: {s: 2.3, x: 0.2, y: 0.6}};
 const TIN1 = {from: {s: 2.3, x: 0.1, y: 0.57}, to: {s: 2.4, x: 0.1, y: 0.57}}; // L1: round tin on the board
 const PROOF = {from: {s: 2.2, x: 0.12, y: 0.48}, to: {s: 2.3, x: 0.12, y: 0.48}}; // L2: covered tin / risen dough
-const COOVEN = {from: {s: 2.0, x: 0.4, y: 0.25}, to: {s: 2.06, x: 0.4, y: 0.25}};
 
 const cut = (src: string, from: number, to: number, zoom: Shot['zoom'], extra: Partial<Shot> = {}): Shot => ({
   src,
@@ -156,9 +155,10 @@ export const sundriedTomato: Episode = {
     }),
     cut(L1, 990, 996, CUT, {overlays: [step(1, 'Belah dua')]}),
     cut(L1, 1176, 1182, TOM_BOWL, {overlays: [step(2, 'Oregano, parsli & garam')]}),
-    cut(L2, 1312, 1318, COOVEN, {overlays: [step(3, 'Susun dalam Cooven')]}),
-    cut('e224442.mp4', 20, 26, DRIFT, {overlays: [step(4, 'Dah kering, masuk bekas')]}),
-    cut('e224442.mp4', 86, 92, DRIFT, {overlays: [step(5, 'Tuang olive oil')], sfx: [{src: 'pop-bubble', at: 1, vol: 0.3}]}),
+    cut('e201724.mp4', 40, 46, DRIFT, {overlays: [step(3, 'Susun dalam Cooven')]}),
+    cut('e201724.mp4', 100, 104, DRIFT, {overlays: [step(4, 'Tutup, keringkan')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut('e224442.mp4', 20, 26, DRIFT, {overlays: [step(5, 'Dah kering, masuk bekas')]}),
+    cut('e224442.mp4', 86, 92, DRIFT, {overlays: [step(6, 'Tuang olive oil')], sfx: [{src: 'pop-bubble', at: 1, vol: 0.3}]}),
     cut('e224452.mp4', 1.5, 5.5, DRIFT, {
       overlays: [
         {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'SUNDRIED TOMATO', size: 76}, {t: 'SIAP!', hl: true, size: 120}]},
