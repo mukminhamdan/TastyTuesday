@@ -9,7 +9,8 @@ import type {Episode, Overlay, Shot} from '../lib/types';
  *
  * L1 e181854 (37.7 min, 1080x1920, wide bench): 655-704 telur + buang tali pusat (mangkuk merah jambu),
  *    990-996 belah tomato ceri, 1174-1186 tabur oregano/parsli/garam, 1500-1506 tuang adunan, 1640-1650 choc coin.
- * L2 e195013 (28 min): 192-252 kek diterbalikkan atas pinggan (choc coin di bawah), 1113-1127 sapu butter atas roti,
+ * L1 also: 70-180 sapu butter dalam loyang bulat, 190-330 susun doh beku (6 biji).
+ * L2 e195013 (28 min): 0 loyang ditutup kain (proof), 78-96 doh dah naik, 192-252 kek diterbalikkan atas pinggan (choc coin di bawah), 1113-1127 sapu butter atas roti,
  *    1160-1183 roti keluar ke pinggan, 1296-1354 susun tomato dalam Cooven.
  * 4K shorts: e184757 (choc coin + bakar kek), e194958 (kek siap dalam periuk), e195044 (angkat kek),
  *    e195854 (kek dihiris/dicarik), e195211 (doh masuk Cooven + bakar), e201015 (roti siap),
@@ -28,6 +29,8 @@ const CUT = {from: {s: 2.0, x: 0.2, y: 0.62}, to: {s: 2.05, x: 0.2, y: 0.62}};
 const TOM_BOWL = {from: {s: 2.3, x: 0.05, y: 0.56}, to: {s: 2.4, x: 0.05, y: 0.56}};
 const PLATE = {from: {s: 2.2, x: 0.4, y: 0.5}, to: {s: 2.3, x: 0.4, y: 0.5}};
 const TIN = {from: {s: 2.2, x: 0.2, y: 0.6}, to: {s: 2.3, x: 0.2, y: 0.6}};
+const TIN1 = {from: {s: 2.3, x: 0.1, y: 0.57}, to: {s: 2.4, x: 0.1, y: 0.57}}; // L1: round tin on the board
+const PROOF = {from: {s: 2.2, x: 0.12, y: 0.48}, to: {s: 2.3, x: 0.12, y: 0.48}}; // L2: covered tin / risen dough
 const COOVEN = {from: {s: 2.0, x: 0.4, y: 0.25}, to: {s: 2.06, x: 0.4, y: 0.25}};
 
 const cut = (src: string, from: number, to: number, zoom: Shot['zoom'], extra: Partial<Shot> = {}): Shot => ({
@@ -95,7 +98,7 @@ export const rotiDohFrozen: Episode = {
   id: 'RotiDohFrozen',
   name: 'Roti doh frozen',
   music: MUSIC.kampungMalam.file,
-  musicStart: 50, // 50-86 s: clear of the dip at 90 s (the 2nd file's dip at 81 s gave a gap)
+  musicStart: 33, // 33-87 s: clear of the song's quiet dip at 90 s
   shots: [
     cut('e201015.mp4', 0, 5.6, DRIFT, {
       overlays: [
@@ -109,10 +112,17 @@ export const rotiDohFrozen: Episode = {
       ],
       sfx: HOOK_SFX,
     }),
-    cut('e195211.mp4', 2, 7, DRIFT, {overlays: [step(1, 'Doh masuk Cooven')]}),
-    cut('e195211.mp4', 9, 15, DRIFT, {overlays: [step(2, 'Bakar')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
-    cut(L2, 1118, 1124, TIN, {overlays: [step(3, 'Sapu butter')]}),
-    cut(L2, 1160, 1166, TIN, {overlays: [step(4, 'Keluarkan dari loyang')]}),
+    cut(L1, 150, 155, TIN1, {overlays: [step(1, 'Sapu butter dalam loyang')]}),
+    cut(L1, 256, 262, TIN1, {overlays: [step(2, 'Susun doh beku')]}),
+    cut(L2, 0, 4, PROOF, {overlays: [step(3, 'Tutup, biar proof')]}),
+    cut(L2, 82, 87, PROOF, {
+      overlays: [{type: 'label', text: 'dah naik!', x: 520, y: 470, rotate: -4, size: 76, at: 0.6}],
+      sfx: [{src: 'pop-bubble', at: 0.6, vol: 0.35}],
+    }),
+    cut('e195211.mp4', 2, 7, DRIFT, {overlays: [step(4, 'Masuk Cooven, bakar')]}),
+    cut('e195211.mp4', 9, 13, DRIFT, {overlays: [step(4, 'Masuk Cooven, bakar', -2)], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut(L2, 1118, 1124, TIN, {overlays: [step(5, 'Sapu butter atas roti')]}),
+    cut(L2, 1160, 1166, TIN, {overlays: [step(6, 'Keluarkan dari loyang')]}),
     cut('e201015.mp4', 1.8, 5.6, DRIFT, {
       overlays: [
         {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'ROTI', size: 90}, {t: 'SIAP!', hl: true, size: 120}]},
@@ -120,7 +130,7 @@ export const rotiDohFrozen: Episode = {
       ],
       sfx: [{src: 'boom', at: 0.3, vol: 0.4}, {src: 'ding-sparkle', at: 0.5, vol: 0.4}],
     }),
-    cut(L2, 1190, 1194, TIN, {overlays: [CTA_TITLE], sfx: [{src: 'sting-warm', at: 0.2, vol: 0.4}]}),
+    cut(L2, 1190, 1193, TIN, {overlays: [CTA_TITLE], sfx: [{src: 'sting-warm', at: 0.2, vol: 0.4}]}),
   ],
 };
 
