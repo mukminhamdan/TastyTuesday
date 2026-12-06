@@ -58,3 +58,7 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
   kek pisang **tanpa resipi**; tip **Mak Ida: buang tali pusat telur** (hilang bau hanyir); choc coin **tenggelam** = video soalan
   ("Macam mana nak bagi timbul? Komen tips korang!"); roti dari **doh frozen buatan sendiri**: sapu butter dalam loyang, susun doh beku, tutup & proof, bakar, **sapu butter** atas roti; sundried:
   **oregano, parsli, garam**, simpan dalam **olive oil**. Lagu Kampung Malam (bahagian berlainan setiap video).
+- **Cekodok pisang** (`cekodok.ts`, DRAF): bahan pisang, **tepung gandum, gula perang** (tiada lain); **tanpa resipi**; mesej: sekarang
+  **deep fry guna Cooven**. Footage goreng belum ada (pengguna akan muat naik). Video berasingan **`cooven-3-cara.ts`** (DRAF):
+  Cooven sebagai **oven** (kek, roti) → **dehydrate** (sundried tomato) → **deep fry** (cekodok); tutup dengan soalan
+  "Ada tak gadget lain boleh buat macam ni?". Jangan render sampai footage goreng masuk.
