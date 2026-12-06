@@ -6,11 +6,12 @@ import type {Episode, Overlay, Shot} from '../lib/types';
  * Not rendered yet (cook's request). Same style as kek-roti-tomato.ts: NO fast-forward, plain cuts, Kampung Malam,
  * CTA "Follow saya!", music + SFX only.
  *
- * L1 e181854 (wide bench, 1080x1920): 1844-1882 lenyek pisang (garpu, mangkuk besi), 1903-1909 tuang tepung,
- *    1912-1932 masuk bahan dari bekas tinggi + gaul, 1970-1976 tuang cecair dari jag, 1990-2016 gaul,
- *    2096-2116 gaul sampai jadi batter, 2118+ mangkuk dialih & ditutup kain.
- * TODO: bahan selain pisang & tepung belum disahkan (bekas tinggi 1912-1932, cecair dalam jag 1972) - tanya pengguna.
- * TODO: footage goreng cekodok (hook + payoff + kad akhir) bila dah dimuat naik.
+ * From the cook: pisang, tepung gandum, gula perang, nothing else. NO recipe on screen (like the kek pisang).
+ * Message: deep fry guna Food Engine Cooven (earlier videos: oven, then dehydrate; now deep fry).
+ *
+ * L1 e181854 (wide bench, 1080x1920): 1844-1882 lenyek pisang (garpu, mangkuk besi), 1903-1932 tepung gandum + gaul,
+ *    1971-1974 tuang gula perang (bekas plastik), 1990-2016 gaul, 2096-2116 gaul sampai jadi batter, 2118+ mangkuk ditutup kain.
+ * TODO: footage goreng cekodok (hook + deep fry + payoff) bila dah dimuat naik.
  */
 const L1 = 'e181854.mp4';
 const CTA_TITLE: Overlay = {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'Follow saya!', hl: true, size: 96}]};
@@ -49,16 +50,16 @@ export const cekodok: Episode = {
     }),
     cut(L1, 1848, 1853, {overlays: [step(1, 'Lenyek pisang')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
     cut(L1, 1864, 1868, {overlays: [step(1, 'Lenyek pisang', -5)]}),
-    cut(L1, 1903, 1909, {overlays: [step(2, 'Masuk tepung')], sfx: [{src: 'pop-bubble', at: 1.5, vol: 0.3}]}),
-    cut(L1, 1924, 1930, {overlays: [step(3, 'Masuk ...')]}), // TODO: bahan dari bekas tinggi
-    cut(L1, 1970, 1976, {overlays: [step(4, 'Tuang ...')]}), // TODO: cecair dalam jag
-    cut(L1, 1992, 1998, {overlays: [step(5, 'Gaul rata')]}),
-    cut(L1, 2098, 2104, {overlays: [step(5, 'Gaul rata', -6)]}),
+    cut(L1, 1903, 1909, {overlays: [step(2, 'Tepung gandum')], sfx: [{src: 'pop-bubble', at: 1.5, vol: 0.3}]}),
+    cut(L1, 1969, 1976, {overlays: [step(3, 'Gula perang')], sfx: [{src: 'pop-bubble', at: 2.5, vol: 0.3}]}),
+    cut(L1, 1992, 1998, {overlays: [step(4, 'Gaul rata')]}),
+    cut(L1, 2098, 2104, {overlays: [step(4, 'Gaul rata', -6)]}),
     cut(L1, 2108, 2114, {
       overlays: [{type: 'label', text: 'batter siap!', x: 520, y: 470, rotate: -4, size: 76, at: 1.5}],
       sfx: [{src: 'ding-sparkle', at: 1.5, vol: 0.35}],
     }),
-    // TODO: goreng cekodok (footage belum ada) -> payoff "CEKODOK SIAP!" -> CTA
+    // TODO (footage belum ada): step 5 'Deep fry guna Cooven' (+ title "Dulu oven, lepas tu dehydrate, sekarang DEEP FRY!")
+    //   -> payoff "CEKODOK SIAP!" -> CTA
     cut(L1, 2112, 2116, {overlays: [CTA_TITLE]}),
   ],
 };
