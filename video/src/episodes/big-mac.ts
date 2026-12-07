@@ -104,7 +104,7 @@ export const bigMacBakar: Episode = {
     }),
     cut(B, 61, 66, DRIFT, {overlays: [step(1, 'Toreh pangkah')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
     cut(B, 75, 80, DRIFT, {overlays: [step(2, 'Sapu eggwash')]}),
-    cut(B, 170, 175, DRIFT, {overlays: [step(3, 'Masuk Cooven')]}),
+    cut(B, 177, 181, DRIFT, {overlays: [step(3, 'Masuk Cooven')]}),
     cut(B, 186, 190, DRIFT, {overlays: [step(3, 'Masuk Cooven', -5)], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
     cut(B, 566, 571, DRIFT, {overlays: [step(4, 'Toreh lagi, sambung bakar')]}),
     cut(B, 586, 590, DRIFT, {overlays: [step(4, 'Toreh lagi, sambung bakar', -5)]}),
@@ -113,7 +113,7 @@ export const bigMacBakar: Episode = {
       sfx: [{src: 'ding-sparkle', at: 1, vol: 0.35}],
     }),
     cut(B, 856, 860, DRIFT, {overlays: [step(5, 'Angkat')]}),
-    cut(B, 880.5, 885, {from: {s: 1.03, x: 0.5, y: 0.5}, to: {s: 1.3, x: 0.5, y: 0.45}}, {
+    cut(B, 880.5, 885, {from: {s: 1.03, x: 0.5, y: 0.5}, to: {s: 1.12, x: 0.5, y: 0.45}}, {
       overlays: [
         {type: 'title', pos: 'bottom', at: 0.5, lines: [{t: 'BIG MAC PUFF', size: 84}, {t: 'SIAP!', hl: true, size: 120}]},
         {type: 'sparkles', x: 520, y: 760, at: 0.7, count: 12, spread: 320},

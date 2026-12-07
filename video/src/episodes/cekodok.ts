@@ -68,7 +68,7 @@ export const cekodok: Episode = {
       zoom: FRY,
       overlays: [
         step(5, 'Deep fry guna Cooven'),
-        {type: 'title', pos: 'bottom', at: 0.4, lines: [{t: 'Dulu oven, lepas tu dehydrate,', size: 50}, {t: 'sekarang DEEP FRY!', hl: true, size: 70}]},
+        {type: 'title', pos: 'top', at: 0.4, lines: [{t: 'Dulu oven, lepas tu dehydrate,', size: 50}, {t: 'sekarang DEEP FRY!', hl: true, size: 70}]},
       ],
       sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}],
     }),
