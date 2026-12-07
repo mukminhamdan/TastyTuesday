@@ -59,8 +59,7 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
   ("Macam mana nak bagi timbul? Komen tips korang!"); roti dari **doh frozen buatan sendiri**: sapu butter dalam loyang, susun doh beku, tutup & proof, bakar, **sapu butter** atas roti; sundried:
   **oregano, parsli, garam**, simpan dalam **olive oil**. Lagu Kampung Malam (bahagian berlainan setiap video).
 - **Cekodok pisang** (`cekodok.ts`): bahan pisang, **tepung gandum, gula perang** (tiada lain); **tanpa resipi**; mesej:
-  dulu oven, lepas tu dehydrate, **sekarang deep fry guna Cooven** (goreng = g181129, 7 Dis). Video berasingan **`cooven-3-cara.ts`**:
-  Cooven sebagai **oven** (kek, roti) → **dehydrate** (sundried tomato) → **deep fry** (cekodok); tutup dengan soalan
-  "Ada tak gadget lain boleh buat macam ni?".
+  dulu oven, lepas tu dehydrate, **sekarang deep fry guna Cooven** (goreng = g181129, 7 Dis). Video "1 gadget, 3 cara" (oven/dehydrate/deep fry)
+  dibuat tapi **pengguna tak mahu**: dibuang.
 - **Big Mac puff pastry** (7 Dis, fail g*): g164150 sos, g173954 + g174217 grill patty dalam Cooven, g173328/g173841 puff pastry
   dicairkan & dipotong, g174413 balut patty (ada muka orang pada 90/150/370/560 s: elak), g183457 sapu & bakar dalam Cooven.
