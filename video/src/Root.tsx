@@ -15,6 +15,7 @@ import {SIEW_MAI_STEAM} from './episodes/siew-mai-steam';
 import {KEK_ROTI_TOMATO} from './episodes/kek-roti-tomato';
 import {CEKODOK} from './episodes/cekodok';
 import {COOVEN_TIGA_CARA} from './episodes/cooven-3-cara';
+import {BIG_MAC} from './episodes/big-mac';
 import {pizzaEp1} from './episodes/pizza-ep1';
 import {pizzaEp2} from './episodes/pizza-ep2';
 import {meeGoreng} from './episodes/mee-goreng';
@@ -83,7 +84,7 @@ const E_THUMBS = [
   {id: 'Thumb-ChocCoinSoalan', props: {bg: 'thumbs/e-choc.jpg', kicker: 'Tolong!', title: 'CHOC COIN\nTENGGELAM?', titleSize: 112, sticker: 'KOMEN TIPS!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: IKAN_FILTER}},
 ];
 
-export const EPISODES = [pizzaEp1, pizzaEp2, meeGoreng, telurDadar, resepiDohPizza, ...ROTI_MANIS, ...AYAM_PERCIK, ...IKAN_BAWAL, ...PES_GULAI, ...IKAN_BAKAR, ...CREAMY_PASTA, ...SIEW_MAI, ...SIEW_MAI_STEAM, ...KEK_ROTI_TOMATO, ...CEKODOK, ...COOVEN_TIGA_CARA];
+export const EPISODES = [pizzaEp1, pizzaEp2, meeGoreng, telurDadar, resepiDohPizza, ...ROTI_MANIS, ...AYAM_PERCIK, ...IKAN_BAWAL, ...PES_GULAI, ...IKAN_BAKAR, ...CREAMY_PASTA, ...SIEW_MAI, ...SIEW_MAI_STEAM, ...KEK_ROTI_TOMATO, ...CEKODOK, ...COOVEN_TIGA_CARA, ...BIG_MAC];
 
 const PIZZA_SERIES = [pizzaEp1, pizzaEp2];
 

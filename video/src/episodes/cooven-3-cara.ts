@@ -5,7 +5,7 @@ import type {Episode, Overlay, Shot} from '../lib/types';
  * "1 gadget, 3 cara" (separate video, cook's idea): the same Food Engine Cooven used as an OVEN (kek pisang, roti),
  * then to DEHYDRATE (sundried tomato), and now to DEEP FRY (cekodok). Ends with the question
  * "Ada tak gadget lain boleh buat macam ni?". No mode / temperature / time on screen. No fast-forward, plain cuts.
- * Clips reused from kek-roti-tomato.ts and cekodok.ts.
+ * Clips reused from kek-roti-tomato.ts and cekodok.ts (e201724c = e201724 from 30 s).
  */
 const CTA_TITLE: Overlay = {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'Follow saya!', hl: true, size: 96}]};
 const FRY = {from: {s: 1.3, x: 0.5, y: 0.62}, to: {s: 1.38, x: 0.5, y: 0.62}};
@@ -53,8 +53,8 @@ export const coovenTigaCara: Episode = {
     cut('e195211.mp4', 2, 5.5, {overlays: [mode(1, 'Oven: roti')]}),
     cut('e201015.mp4', 1.8, 4.5, {overlays: [mode(1, 'Oven: roti', -3.5)]}),
     // 2. DEHYDRATE: sundried tomato
-    cut('e201724.mp4', 40, 44, {overlays: [mode(2, 'Dehydrate: tomato')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
-    cut('e201724.mp4', 100, 103, {overlays: [mode(2, 'Dehydrate: tomato', -4)]}),
+    cut('e201724c.mp4', 10, 14, {overlays: [mode(2, 'Dehydrate: tomato')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut('e201724c.mp4', 70, 73, {overlays: [mode(2, 'Dehydrate: tomato', -4)]}),
     cut('e224442.mp4', 22, 25, {overlays: [mode(2, 'Dehydrate: tomato', -7)]}),
     // 3. DEEP FRY: cekodok (g181129)
     cut('g181129.mp4', 3, 7, {zoom: FRY, overlays: [mode(3, 'Deep fry: cekodok')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),

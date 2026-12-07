@@ -13,7 +13,9 @@ import type {Episode, Overlay, Shot} from '../lib/types';
  * F  g181129 (11.9 min, 1080p, camera on the Cooven pot): 0-140 cekodok digoreng (pucat), 200-206 & 260-268 dibalikkan (penyepit),
  *    285-390 garing keemasan, 395-437 diangkat. 440+ = popia (bukan untuk video ini).
  */
-const L1 = 'e181854.mp4';
+/** e181854 cut to 1800-2130 s (e181854c) so the bundle stays small: times below are original - 1800 */
+const L1 = 'e181854c.mp4';
+const o = (t: number) => t - 1800;
 const CTA_TITLE: Overlay = {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'Follow saya!', hl: true, size: 96}]};
 
 /** steel bowl on the board, Cooven and the green bowl kept out of frame */
@@ -53,11 +55,11 @@ export const cekodok: Episode = {
       ],
       sfx: [{src: 'sting', at: 0, vol: 0.5}, {src: 'impact', at: 0.2, vol: 0.4}, {src: 'shimmer', at: 0.8, vol: 0.4}],
     }),
-    cut(L1, 1848, 1852, {overlays: [step(1, 'Lenyek pisang')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
-    cut(L1, 1903, 1907.5, {overlays: [step(2, 'Tepung gandum')], sfx: [{src: 'pop-bubble', at: 1.5, vol: 0.3}]}),
-    cut(L1, 1970, 1975, {overlays: [step(3, 'Gula perang')], sfx: [{src: 'pop-bubble', at: 2.5, vol: 0.3}]}),
-    cut(L1, 1992, 1996, {overlays: [step(4, 'Gaul rata')]}),
-    cut(L1, 2108, 2112, {
+    cut(L1, o(1848), o(1852), {overlays: [step(1, 'Lenyek pisang')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut(L1, o(1903), o(1907.5), {overlays: [step(2, 'Tepung gandum')], sfx: [{src: 'pop-bubble', at: 1.5, vol: 0.3}]}),
+    cut(L1, o(1970), o(1975), {overlays: [step(3, 'Gula perang')], sfx: [{src: 'pop-bubble', at: 2.5, vol: 0.3}]}),
+    cut(L1, o(1992), o(1996), {overlays: [step(4, 'Gaul rata')]}),
+    cut(L1, o(2108), o(2112), {
       overlays: [{type: 'label', text: 'batter siap!', x: 520, y: 470, rotate: -4, size: 76, at: 1}],
       sfx: [{src: 'ding-sparkle', at: 1, vol: 0.35}],
     }),
