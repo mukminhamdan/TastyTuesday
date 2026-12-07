@@ -83,6 +83,12 @@ const E_THUMBS = [
   {id: 'Thumb-ChocCoinSoalan', props: {bg: 'thumbs/e-choc.jpg', kicker: 'Tolong!', title: 'CHOC COIN\nTENGGELAM?', titleSize: 112, sticker: 'KOMEN TIPS!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: IKAN_FILTER}},
 ];
 
+const G_THUMBS = [
+  {id: 'Thumb-Cekodok', props: {bg: 'thumbs/c-cekodok.jpg', kicker: 'Guna Cooven', title: 'CEKODOK\nPISANG', sticker: 'DEEP FRY!', zoom: {s: 1.6, x: 0.38, y: 0.62}, titleTop: 380, filter: IKAN_FILTER}},
+  {id: 'Thumb-BigMacPrep', props: {bg: 'thumbs/c-bigmac-plate.jpg', kicker: 'Prep frozen', title: 'BIG MAC\nPUFF PASTRY', titleSize: 116, sticker: 'BOLEH FROZEN!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: IKAN_FILTER}},
+  {id: 'Thumb-BigMacBakar', props: {bg: 'thumbs/c-bigmac-tray.jpg', kicker: 'Guna Cooven', title: 'BIG MAC\nPUFF PASTRY', titleSize: 116, sticker: 'KEMBANG!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: IKAN_FILTER}},
+];
+
 export const EPISODES = [pizzaEp1, pizzaEp2, meeGoreng, telurDadar, resepiDohPizza, ...ROTI_MANIS, ...AYAM_PERCIK, ...IKAN_BAWAL, ...PES_GULAI, ...IKAN_BAKAR, ...CREAMY_PASTA, ...SIEW_MAI, ...SIEW_MAI_STEAM, ...KEK_ROTI_TOMATO, ...CEKODOK, ...BIG_MAC];
 
 const PIZZA_SERIES = [pizzaEp1, pizzaEp2];
@@ -112,7 +118,7 @@ export const RemotionRoot: React.FC = () => (
       />
     ))}
     {/* thumbnails / covers */}
-    {[...ROTI_THUMBS, ...AYAM_THUMBS, ...IKAN_THUMBS, ...GULAI_THUMBS, ...BAKAR_THUMBS, ...PASTA_THUMBS, ...SIEWMAI_THUMBS, ...SIEWSTEAM_THUMBS, ...E_THUMBS].map((t) => (
+    {[...ROTI_THUMBS, ...AYAM_THUMBS, ...IKAN_THUMBS, ...GULAI_THUMBS, ...BAKAR_THUMBS, ...PASTA_THUMBS, ...SIEWMAI_THUMBS, ...SIEWSTEAM_THUMBS, ...E_THUMBS, ...G_THUMBS].map((t) => (
       <Still key={t.id} id={t.id} component={Thumbnail} width={W} height={H} defaultProps={{...t.props, brand: BRAND}} />
     ))}
     <Still

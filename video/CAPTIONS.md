@@ -5,56 +5,45 @@ TikTok: guna 3–5 hashtag sahaja. IG: boleh tampal semua hashtag.
 
 ---
 
-## Kek pisang (`KekPisang.mp4`)
+## Cekodok pisang (`Cekodok.mp4`)
 
 ```
-Kek pisang bakar guna Food Engine Cooven 🍌
+Cekodok pisang, deep fry guna Food Engine Cooven 🍌
 
-Tip dari Mak Ida: buang tali pusat telur, hilang bau hanyir 👌
+Dulu guna oven, lepas tu dehydrate, sekarang deep fry pula. Pisang, tepung gandum & gula perang je!
 
 Follow untuk resipi lain 🙌
 
-#kekpisang #bananacake #foodenginecooven #homebaking #mukminmasak #fyp
+#cekodok #cekodokpisang #foodenginecooven #kuihmelayu #mukminmasak #fyp
 ```
 
-## Roti doh frozen (`RotiDohFrozen.mp4`)
+## Big Mac puff pastry: prep frozen (`BigMacPrep.mp4`)
 
 ```
-Roti lembut dari doh frozen buatan sendiri 🍞
+Big Mac puff pastry, prep siap simpan dalam freezer 🍔
 
-Sapu butter dalam loyang, susun doh beku, tutup & biar proof sampai naik,
-bakar dalam Food Engine Cooven, sapu butter atas roti. Siap!
+Sos: mayonis, mustard, jeruk timun, bawang & sos cili.
+Grill patty dalam Food Engine Cooven, balut dalam puff pastry dengan sos & keju, terus frozen.
+
+Follow untuk part bakar 🙌
+
+#bigmac #puffpastry #mealprep #frozenfood #foodenginecooven #mukminmasak #fyp
+```
+
+## Big Mac puff pastry: bakar (`BigMacBakar.mp4`)
+
+```
+Big Mac puff pastry, bakar guna Food Engine Cooven 🍔
+
+Toreh pangkah, sapu eggwash, bakar sampai kembang & keemasan.
 
 Follow untuk resipi lain 🙌
 
-#roti #dohfrozen #homebaking #foodenginecooven #mukminmasak #fyp
-```
-
-## Sundried cherry tomato (`SundriedTomato.mp4`)
-
-```
-Sundried cherry tomato buat sendiri 🍅
-
-Belah dua, perasakan dengan oregano, parsli & garam,
-keringkan dalam Food Engine Cooven, simpan dalam olive oil.
-
-Follow untuk resipi lain 🙌
-
-#sundriedtomato #cherrytomato #foodenginecooven #homemade #mukminmasak #fyp
-```
-
-## Soalan choc coin (`ChocCoinSoalan.mp4`)
-
-```
-Choc coin saya tenggelam ke bawah 😅 Macam mana nak bagi dia timbul?
-Komen tips korang 👇
-
-#kekpisang #bakingfail #tipsbaking #mukminmasak #fyp
+#bigmac #puffpastry #foodenginecooven #homebaking #mukminmasak #fyp
 ```
 
 | | Instagram | TikTok | Threads |
 |---|---|---|---|
-| Kek pisang | Kek pisang bakar guna Food Engine Cooven 🍌 Tip Mak Ida: buang tali pusat telur, hilang bau hanyir! #kekpisang #mukminmasak | Kek pisang + tip buang bau hanyir telur 🍌 #kekpisang #mukminmasak #fyp | Tip dari Mak Ida: buang tali pusat telur, terus hilang bau hanyir. Cuba masa buat kek pisang ni 🍌 |
-| Roti doh frozen | Roti lembut dari doh frozen buatan sendiri 🍞 Proof, bakar, sapu butter. Follow untuk resipi lain! #roti #dohfrozen #mukminmasak | Doh frozen jadi roti lembut 🍞 #roti #dohfrozen #mukminmasak #fyp | Stok doh dalam freezer memang berbaloi. Keluarkan, proof, bakar, sapu butter 🍞 |
-| Sundried tomato | Sundried cherry tomato buat sendiri 🍅 Oregano, parsli, garam & olive oil. #sundriedtomato #mukminmasak | Sundried tomato buat sendiri 🍅 #sundriedtomato #mukminmasak #fyp | Buat sundried cherry tomato sendiri, simpan dalam olive oil. Sedap letak dalam pasta 🍅 |
-| Soalan choc coin | Choc coin saya tenggelam ke bawah 😅 Ada tips nak bagi timbul? Komen! #bakingfail #mukminmasak | Choc coin tenggelam 😅 tolong! #bakingfail #mukminmasak #fyp | Choc coin saya tenggelam ke bawah kek. Ada sesiapa tahu macam mana nak bagi timbul? 😅 |
+| Cekodok | Cekodok pisang, deep fry guna Food Engine Cooven 🍌 Pisang, tepung gandum & gula perang je! #cekodok #mukminmasak | Cekodok pisang deep fry guna Cooven 🍌 #cekodok #mukminmasak #fyp | Dulu oven, lepas tu dehydrate, sekarang deep fry pula. Cekodok pisang guna Cooven 🍌 |
+| Big Mac prep | Big Mac puff pastry, prep siap simpan dalam freezer 🍔 Sos, patty & keju dalam puff pastry. #bigmac #puffpastry #mukminmasak | Big Mac puff pastry prep frozen 🍔 #bigmac #puffpastry #mukminmasak #fyp | Prep Big Mac puff pastry siap-siap, simpan dalam freezer. Nak makan, terus bakar 🍔 |
+| Big Mac bakar | Big Mac puff pastry, bakar guna Food Engine Cooven 🍔 Kembang & keemasan! #bigmac #puffpastry #mukminmasak | Big Mac puff pastry kembang 🍔 #bigmac #puffpastry #mukminmasak #fyp | Toreh pangkah, sapu eggwash, bakar dalam Cooven sampai kembang 🍔 |
