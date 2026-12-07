@@ -2,8 +2,7 @@ import {BRAND, MUSIC} from '../lib/theme';
 import type {Episode, Overlay, Shot} from '../lib/types';
 
 /**
- * Cekodok pisang (DRAFT, one video). Cook: the batter part first; the frying footage will be added to Drive later.
- * Not rendered yet (cook's request). Same style as kek-roti-tomato.ts: NO fast-forward, plain cuts, Kampung Malam,
+ * Cekodok pisang (one video). Batter from the 5 Dec session, frying from 7 Dec. Same style as kek-roti-tomato.ts: NO fast-forward, plain cuts, Kampung Malam,
  * CTA "Follow saya!", music + SFX only.
  *
  * From the cook: pisang, tepung gandum, gula perang, nothing else. NO recipe on screen (like the kek pisang).
@@ -11,12 +10,17 @@ import type {Episode, Overlay, Shot} from '../lib/types';
  *
  * L1 e181854 (wide bench, 1080x1920): 1844-1882 lenyek pisang (garpu, mangkuk besi), 1903-1932 tepung gandum + gaul,
  *    1971-1974 tuang gula perang (bekas plastik), 1990-2016 gaul, 2096-2116 gaul sampai jadi batter, 2118+ mangkuk ditutup kain.
- * TODO: footage goreng cekodok (hook + deep fry + payoff) bila dah dimuat naik.
+ * F  g181129 (11.9 min, 1080p, camera on the Cooven pot): 0-140 cekodok digoreng (pucat), 200-206 & 260-268 dibalikkan (penyepit),
+ *    285-390 garing keemasan, 395-437 diangkat. 440+ = popia (bukan untuk video ini).
  */
 const L1 = 'e181854.mp4';
 const CTA_TITLE: Overlay = {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'Follow saya!', hl: true, size: 96}]};
 
 /** steel bowl on the board, Cooven and the green bowl kept out of frame */
+/** frying pot, oil and cekodok fill the frame */
+const FRY = {from: {s: 1.3, x: 0.5, y: 0.62}, to: {s: 1.38, x: 0.5, y: 0.62}};
+const F = 'g181129.mp4';
+
 const BOWL = {from: {s: 2.7, x: 0, y: 0.6}, to: {s: 2.8, x: 0, y: 0.6}};
 
 const cut = (src: string, from: number, to: number, extra: Partial<Shot> = {}): Shot => ({
@@ -40,27 +44,49 @@ export const cekodok: Episode = {
   asmrDuck: 1,
   look: 'premium',
   shots: [
-    // HOOK (temporary: smooth batter; swap for the frying / cekodok siap footage)
-    cut(L1, 2108, 2114, {
+    // HOOK: golden cekodok sizzling in the Cooven
+    cut(F, 300, 304.5, {
+      zoom: FRY,
       overlays: [
-        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'CEKODOK', size: 110}, {t: 'PISANG', hl: true, size: 100}]},
+        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'CEKODOK PISANG', size: 92}, {t: 'DEEP FRY GUNA COOVEN', hl: true, size: 62}]},
         {type: 'sparkles', x: 520, y: 760, at: 0.8, count: 10, spread: 300},
       ],
       sfx: [{src: 'sting', at: 0, vol: 0.5}, {src: 'impact', at: 0.2, vol: 0.4}, {src: 'shimmer', at: 0.8, vol: 0.4}],
     }),
-    cut(L1, 1848, 1853, {overlays: [step(1, 'Lenyek pisang')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
-    cut(L1, 1864, 1868, {overlays: [step(1, 'Lenyek pisang', -5)]}),
-    cut(L1, 1903, 1909, {overlays: [step(2, 'Tepung gandum')], sfx: [{src: 'pop-bubble', at: 1.5, vol: 0.3}]}),
-    cut(L1, 1969, 1976, {overlays: [step(3, 'Gula perang')], sfx: [{src: 'pop-bubble', at: 2.5, vol: 0.3}]}),
-    cut(L1, 1992, 1998, {overlays: [step(4, 'Gaul rata')]}),
-    cut(L1, 2098, 2104, {overlays: [step(4, 'Gaul rata', -6)]}),
-    cut(L1, 2108, 2114, {
-      overlays: [{type: 'label', text: 'batter siap!', x: 520, y: 470, rotate: -4, size: 76, at: 1.5}],
-      sfx: [{src: 'ding-sparkle', at: 1.5, vol: 0.35}],
+    cut(L1, 1848, 1852, {overlays: [step(1, 'Lenyek pisang')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut(L1, 1903, 1907.5, {overlays: [step(2, 'Tepung gandum')], sfx: [{src: 'pop-bubble', at: 1.5, vol: 0.3}]}),
+    cut(L1, 1970, 1975, {overlays: [step(3, 'Gula perang')], sfx: [{src: 'pop-bubble', at: 2.5, vol: 0.3}]}),
+    cut(L1, 1992, 1996, {overlays: [step(4, 'Gaul rata')]}),
+    cut(L1, 2108, 2112, {
+      overlays: [{type: 'label', text: 'batter siap!', x: 520, y: 470, rotate: -4, size: 76, at: 1}],
+      sfx: [{src: 'ding-sparkle', at: 1, vol: 0.35}],
     }),
-    // TODO (footage belum ada): step 5 'Deep fry guna Cooven' (+ title "Dulu oven, lepas tu dehydrate, sekarang DEEP FRY!")
-    //   -> payoff "CEKODOK SIAP!" -> CTA
-    cut(L1, 2112, 2116, {overlays: [CTA_TITLE]}),
+    // DEEP FRY in the Cooven (the message: oven -> dehydrate -> now deep fry)
+    cut(F, 2, 7, {
+      zoom: FRY,
+      overlays: [
+        step(5, 'Deep fry guna Cooven'),
+        {type: 'title', pos: 'bottom', at: 0.4, lines: [{t: 'Dulu oven, lepas tu dehydrate,', size: 50}, {t: 'sekarang DEEP FRY!', hl: true, size: 70}]},
+      ],
+      sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}],
+    }),
+    cut(F, 200, 204, {zoom: FRY, overlays: [step(6, 'Balikkan')]}),
+    cut(F, 290, 294, {
+      zoom: FRY,
+      overlays: [{type: 'label', text: 'garing!', x: 520, y: 470, rotate: -4, size: 80, at: 1.2}],
+      sfx: [{src: 'ding-sparkle', at: 1.2, vol: 0.35}],
+    }),
+    cut(F, 395, 399, {zoom: FRY, overlays: [step(7, 'Angkat')]}),
+    // PAYOFF
+    cut(F, 330, 334.5, {
+      zoom: {from: {s: 1.3, x: 0.5, y: 0.62}, to: {s: 1.7, x: 0.5, y: 0.6}},
+      overlays: [
+        {type: 'title', pos: 'bottom', at: 0.5, lines: [{t: 'CEKODOK', size: 90}, {t: 'SIAP!', hl: true, size: 120}]},
+        {type: 'sparkles', x: 520, y: 760, at: 0.7, count: 12, spread: 320},
+      ],
+      sfx: [{src: 'boom', at: 0.5, vol: 0.4}, {src: 'ding-sparkle', at: 0.7, vol: 0.4}],
+    }),
+    cut(F, 380, 383.5, {zoom: FRY, overlays: [CTA_TITLE], sfx: [{src: 'sting-warm', at: 0.2, vol: 0.4}]}),
   ],
 };
 

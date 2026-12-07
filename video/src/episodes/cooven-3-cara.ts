@@ -2,12 +2,13 @@ import {BRAND, MUSIC} from '../lib/theme';
 import type {Episode, Overlay, Shot} from '../lib/types';
 
 /**
- * "1 gadget, 3 cara" (DRAFT, separate video, cook's idea): the same Food Engine Cooven used as an OVEN (kek pisang, roti),
+ * "1 gadget, 3 cara" (separate video, cook's idea): the same Food Engine Cooven used as an OVEN (kek pisang, roti),
  * then to DEHYDRATE (sundried tomato), and now to DEEP FRY (cekodok). Ends with the question
  * "Ada tak gadget lain boleh buat macam ni?". No mode / temperature / time on screen. No fast-forward, plain cuts.
- * Clips reused from kek-roti-tomato.ts; deep-fry footage still to come.
+ * Clips reused from kek-roti-tomato.ts and cekodok.ts.
  */
 const CTA_TITLE: Overlay = {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'Follow saya!', hl: true, size: 96}]};
+const FRY = {from: {s: 1.3, x: 0.5, y: 0.62}, to: {s: 1.38, x: 0.5, y: 0.62}};
 const DRIFT = {from: {s: 1.03, x: 0.5, y: 0.5}, to: {s: 1.08, x: 0.5, y: 0.5}};
 
 const cut = (src: string, from: number, to: number, extra: Partial<Shot> = {}): Shot => ({
@@ -26,8 +27,8 @@ export const coovenTigaCara: Episode = {
   id: 'CoovenTigaCara',
   series: BRAND,
   name: 'Cooven: oven, dehydrate, deep fry',
-  music: MUSIC.kampungMalam2.file,
-  musicStart: MUSIC.kampungMalam2.start, // part not used by the cekodok video
+  music: MUSIC.kampungMalam.file,
+  musicStart: 33, // cekodok uses 1-52; the song dips at ~90 s
   musicBed: 0.5,
   clipGain: 0,
   asmrDuck: 1,
@@ -55,7 +56,10 @@ export const coovenTigaCara: Episode = {
     cut('e201724.mp4', 40, 44, {overlays: [mode(2, 'Dehydrate: tomato')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
     cut('e201724.mp4', 100, 103, {overlays: [mode(2, 'Dehydrate: tomato', -4)]}),
     cut('e224442.mp4', 22, 25, {overlays: [mode(2, 'Dehydrate: tomato', -7)]}),
-    // 3. DEEP FRY: cekodok -- TODO footage belum ada (mode(3, 'Deep fry: cekodok'), 2-3 shots)
+    // 3. DEEP FRY: cekodok (g181129)
+    cut('g181129.mp4', 3, 7, {zoom: FRY, overlays: [mode(3, 'Deep fry: cekodok')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut('g181129.mp4', 262, 266, {zoom: FRY, overlays: [mode(3, 'Deep fry: cekodok', -4)]}),
+    cut('g181129.mp4', 300, 304, {zoom: FRY, overlays: [mode(3, 'Deep fry: cekodok', -8)]}),
     // END: the question
     cut('e224442.mp4', 100, 104.5, {
       overlays: [{type: 'quote', at: 0.3, lines: Q, by: '— MUKMIN MASAK'}],
