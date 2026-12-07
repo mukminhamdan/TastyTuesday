@@ -20,7 +20,7 @@ const CTA_TITLE: Overlay = {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: '
 
 /** steel bowl on the board, Cooven and the green bowl kept out of frame */
 /** frying pot, oil and cekodok fill the frame */
-const FRY = {from: {s: 1.3, x: 0.5, y: 0.62}, to: {s: 1.38, x: 0.5, y: 0.62}};
+const FRY = {from: {s: 1.3, x: 0.5, y: 0.75}, to: {s: 1.38, x: 0.5, y: 0.75}}; // top edge (hands) out of frame
 const F = 'g181129.mp4';
 
 const BOWL = {from: {s: 2.7, x: 0, y: 0.6}, to: {s: 2.8, x: 0, y: 0.6}};
@@ -72,16 +72,15 @@ export const cekodok: Episode = {
       ],
       sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}],
     }),
-    cut(F, 200, 204, {zoom: FRY, overlays: [step(6, 'Balikkan')]}),
+    cut(F, 140, 144, {zoom: FRY, overlays: [step(6, 'Goreng sampai keemasan')]}), // cook: no tong-poking shots
     cut(F, 290, 294, {
       zoom: FRY,
       overlays: [{type: 'label', text: 'garing!', x: 520, y: 470, rotate: -4, size: 80, at: 1.2}],
       sfx: [{src: 'ding-sparkle', at: 1.2, vol: 0.35}],
     }),
-    cut(F, 395, 399, {zoom: FRY, overlays: [step(7, 'Angkat')]}),
     // PAYOFF
     cut(F, 330, 334.5, {
-      zoom: {from: {s: 1.3, x: 0.5, y: 0.62}, to: {s: 1.7, x: 0.5, y: 0.6}},
+      zoom: {from: {s: 1.3, x: 0.5, y: 0.75}, to: {s: 1.7, x: 0.5, y: 0.65}},
       overlays: [
         {type: 'title', pos: 'bottom', at: 0.5, lines: [{t: 'CEKODOK', size: 90}, {t: 'SIAP!', hl: true, size: 120}]},
         {type: 'sparkles', x: 520, y: 760, at: 0.7, count: 12, spread: 320},
