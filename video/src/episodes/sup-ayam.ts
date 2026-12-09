@@ -56,12 +56,12 @@ const HOOK_SFX = [{src: 'sting', at: 0, vol: 0.5}, {src: 'impact', at: 0.2, vol:
 // framings (source fractions; visible region = [f - f/s, f + (1 - f)/s])
 const DRIFT = {from: {s: 1.03, x: 0.5, y: 0.5}, to: {s: 1.08, x: 0.5, y: 0.5}};
 /** wide bench: lower part only (face is at y < 0.4) */
-const prep = (x: number) => ({from: {s: 2.4, x, y: 1}, to: {s: 2.5, x, y: 1}});
+const prep = (x: number) => ({from: {s: 1.8, x, y: 1}, to: {s: 1.86, x, y: 1}}); // <= 1.8x keeps the 1080p clip sharp
 const PREP = prep(0.34);
 /** keli salai bowl, bottom-left of h162857 */
 const KELI = prep(0);
 /** Cooven pot on the bench in the wide shot (tumis, masuk ayam); face (x < 0.4, y < 0.38) out of frame */
-const POT = {from: {s: 2.6, x: 0.665, y: 0.65}, to: {s: 2.7, x: 0.665, y: 0.65}};
+const POT = {from: {s: 1.8, x: 0.75, y: 0.945}, to: {s: 1.86, x: 0.75, y: 0.945}};
 
 const cut = (src: string, from: number, to: number, zoom: Shot['zoom'], extra: Partial<Shot> = {}): Shot => ({
   src,
