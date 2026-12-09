@@ -154,4 +154,28 @@ export const povSantanHabis: Episode = {
   ],
 };
 
-export const SUP_AYAM = [supAyam, telurDadarCooven, povSantanHabis];
+/** 4. Quote video (cook: faces are OK here). Same calm format as the ikan bakar / pes gulai quotes, normal speed. */
+const WIDE = 'h191211.mp4'; // wide shot of the bench + Cooven during the telur dadar (19:12)
+const BY = '— MUKMIN MASAK';
+const QUOTE = [{t: 'Plan tak jadi pun tak apa.'}, {t: 'Masak apa yang ada,'}, {t: 'tetap sedap.', accent: true}];
+export const supAyamQuote: Episode = {
+  ...COMMON,
+  id: 'SupAyam-Quote',
+  name: 'Sup ayam quote',
+  music: MUSIC.kampungMalam2.file,
+  musicStart: MUSIC.kampungMalam2.start,
+  shots: [
+    cut(W, 600, 605, {from: {s: 1.2, x: 0.3, y: 0.7}, to: {s: 1.26, x: 0.3, y: 0.7}}, {
+      overlays: [{type: 'quote', at: 0.5, lines: QUOTE.slice(0, 1)}],
+      sfx: [{src: 'whoosh-soft', at: 0, vol: 0.35}],
+    }),
+    cut(WIDE, 50, 55, {from: {s: 1.2, x: 0.4, y: 0.6}, to: {s: 1.26, x: 0.4, y: 0.6}}, {
+      overlays: [{type: 'quote', at: 0.2, shown: 1, lines: QUOTE.slice(0, 2)}],
+    }),
+    cut(M, 360, 365, DRIFT, {overlays: [{type: 'quote', at: 0.2, shown: 2, lines: QUOTE}], sfx: [{src: 'shimmer', at: 1.0, vol: 0.3}]}),
+    cut(E, 0, 4, DRIFT, {overlays: [{type: 'quote', at: -1, shown: 3, lines: QUOTE}]}),
+    cut(H, 2, 7, DRIFT, {overlays: [{type: 'quote', at: -1, shown: 3, lines: QUOTE, by: BY}], sfx: [{src: 'sting-warm', at: 0.3, vol: 0.35}]}),
+  ],
+};
+
+export const SUP_AYAM = [supAyam, telurDadarCooven, povSantanHabis, supAyamQuote];
