@@ -25,6 +25,9 @@ CSS neutral dengan vignette lembut sahaja (`ProGrade` dalam `src/components/Shot
 7. **Upscale (`--upscale 2`)**: untuk klip **1080p yang episod zoom > 1.5x** (shot lebar yang di-crop ke meja/periuk).
    Lanczos 2x + `cas` 0.7 sebelum Remotion zoom, sebab scaling Chrome pada frame kecil nampak kabur.
    Pengguna perasan blur (9 Dis): **wajib** untuk semua shot zoom tinggi.
+8. **Had zoom**: upscale tak boleh cipta detail yang tiada. Klip **1080p: zoom maksimum ~1.8x** (2.4x nampak kabur
+   walaupun di-upscale); klip 4K boleh sampai ~3x. Untuk elak muka, pilih fokus `y` supaya tingkap bermula di bawah
+   muka (contoh `prep()` dan `POT` dalam `sup-ayam.ts`), jangan zoom lebih dalam.
 
 Preset: `pro` (lalai, bersih & kaya), `bright` (lebih cerah/airy), `moody` (lebih gelap, kontras). `--strength 0..1`
 untuk kurangkan semua pelarasan.
