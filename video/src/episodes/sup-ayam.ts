@@ -83,7 +83,7 @@ export const supAyam: Episode = {
   shots: [
     cut(H, 1, 5.5, DRIFT, {
       overlays: [
-        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'SUP AYAM', size: 120}, {t: 'simple & sedap', marker: true, size: 64}]},
+        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'SUP AYAM', size: 120}]},
         {type: 'sparkles', x: 520, y: 760, at: 0.8, count: 10, spread: 300},
       ],
       sfx: HOOK_SFX,
