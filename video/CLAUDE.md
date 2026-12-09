@@ -77,3 +77,6 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
   16:28 = **keli salai** disimpan dalam bekas: plan asal **masak lemak cili padi keli salai tapi santan habis** → video POV
   (pengguna minta POV dengan lagu "galau"; lagu trending berhak cipta tak boleh dimasukkan, jadi guna CC0 `MUSIC.galauGitar`;
   pengguna boleh tukar ke bunyi trending dalam TikTok). Telur = **telur dadar** dibakar dalam Cooven.
+  **VID_20261208_185048** (7.7 GB, 4K, kamera atas periuk) mula-mula tertinggal: ada **tumis bahan** dari dekat (minyak 545 s,
+  bahan kisar masuk 680 s, kacau 752+ s). Semak **semua** fail dalam folder (bandingkan senarai Drive dengan `proxy_x`) sebelum edit.
+  Fail besar: muat turun penuh boleh kena "Quota exceeded"; muat turun ikut julat (`curl -r`) dalam kepingan, dan moov di hujung fail boleh diambil dulu.

@@ -30,6 +30,9 @@ const D = 'h191353c.mp4'; // first 60 s of h191353
 const H = 'h191436.mp4';
 const T = 'h191755.mp4';
 const E = 'h191805.mp4';
+/** P  h185048 (20.8 min, 4K overhead close-up of the pot; Drive VID_20261208_185048, found 9 Dec): 0-540 periuk kosong,
+ *    545-552 tuang minyak, 680 masuk bahan kisar (wap), 690-750 desis, 752-810 kacau tumis (rest not downloaded yet). */
+const P = 'h185048s.mp4';
 
 /**
  * The long clips are cut down to only the ranges used (`*s.mp4`, segments joined in order) so they can be colour
@@ -48,6 +51,7 @@ const SEG: Record<string, (t: number) => number> = {
   'h190358s.mp4': segs([[0, 8], [39, 47], [298, 306], [358, 390]]),
   'h191211s.mp4': segs([[48, 57]]),
   'h162857s.mp4': segs([[54, 63]]),
+  'h185048s.mp4': segs([[545, 551], [679, 687], [700, 706], [755, 761], [799, 806]]),
 };
 
 const CTA_TITLE: Overlay = {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'Komen & follow!', hl: true, size: 92}]};
@@ -88,15 +92,17 @@ export const supAyam: Episode = {
       ],
       sfx: HOOK_SFX,
     }),
-    cut(W, 436, 440, PREP, {sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
-    cut(W, 855, 859, PREP),
+    cut(W, 436, 439.5, PREP, {sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut(W, 855, 858, PREP),
     cut(W, 988, 991.5, PREP, {sfx: [{src: 'pop-bubble', at: 1.5, vol: 0.3}]}),
-    cut(W, 993, 997, POT, {sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    // tumis, overhead close-up of the pot
+    cut(P, 546, 549, DRIFT),
+    cut(P, 679.5, 683.5, DRIFT, {sfx: [{src: 'whoosh-soft', at: 0.3, vol: 0.3}]}),
+    cut(P, 800, 804, DRIFT),
     cut(W, 1098, 1101.5, PREP),
     cut(W, 1166, 1170, prep(0.45)),
     cut(W, 1220, 1224, POT, {sfx: [{src: 'pop-bubble', at: 1.2, vol: 0.3}]}),
     cut(M, 41, 45, DRIFT, {sfx: [{src: 'pop-bubble', at: 1.2, vol: 0.3}]}),
-    cut(M, 300, 304, DRIFT),
     cut(D, 48, 52, DRIFT),
     cut(H, 5.5, 9.5, DRIFT, {sfx: [{src: 'shimmer', at: 0.8, vol: 0.3}]}),
     cut(H, 9.5, 14, {from: {s: 1.03, x: 0.5, y: 0.5}, to: {s: 1.25, x: 0.5, y: 0.5}}, {
