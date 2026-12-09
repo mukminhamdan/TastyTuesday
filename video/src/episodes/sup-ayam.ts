@@ -10,7 +10,8 @@ import type {Episode, Overlay, Shot} from '../lib/types';
  *
  * W  h182557 (37.5 min, wide bench; face top-left, framed out with PREP): 15-30 keli salai atas pinggan, 110-115 tutup
  *    bekas, 115-190 bekas atas papan, 365-620 kupas/potong bawang merah, halia dalam pengisar kecil, 729-790 buka balang,
- *    799-911 kisar, 980-1000 sudu bawang putih kisar, 1040-1105 paket perencah, 1145-1240 kupas & potong kentang,
+ *    799-911 kisar, 980-992 sudu bawang putih kisar, 993 tuang bahan kisar ke periuk, 995-1130 tumis (periuk Cooven),
+ *    1040-1105 paket perencah, 1145-1240 kupas & potong kentang, 1220-1226 masuk ayam, 1280 tutup,
  *    1468-1474 pukul telur, 1400-2100 masak dalam periuk Cooven (dalam periuk tak nampak dari sudut ini).
  * K  h162857 (3.5 min): 52-75 gaul keli salai dalam mangkuk hijau.
  * M  h190358 (7.2 min, 4K close-up of the pot): 0-36 ayam dalam kuah, 42 masuk kentang, 48-60 kacau, 66-126 tutup,
@@ -41,7 +42,7 @@ const segs = (ranges: [number, number][]) => (t: number) => {
   throw new Error(`${t}s is not in the cut-down clip`);
 };
 const SEG: Record<string, (t: number) => number> = {
-  'h182557s.mp4': segs([[15, 25], [108, 116], [158, 165], [434, 442], [598, 607], [853, 861], [986, 994], [1096, 1104], [1164, 1172], [1466, 1474]]),
+  'h182557s.mp4': segs([[15, 25], [108, 116], [158, 165], [434, 442], [598, 607], [853, 861], [986, 998], [1096, 1104], [1164, 1172], [1218, 1226], [1466, 1474]]),
   'h190358s.mp4': segs([[0, 8], [39, 47], [298, 306], [358, 390]]),
   'h191211s.mp4': segs([[48, 57]]),
   'h162857s.mp4': segs([[54, 63]]),
@@ -57,6 +58,8 @@ const prep = (x: number) => ({from: {s: 2.4, x, y: 1}, to: {s: 2.5, x, y: 1}});
 const PREP = prep(0.34);
 /** keli salai bowl, bottom-left of h162857 */
 const KELI = prep(0);
+/** Cooven pot on the bench in the wide shot (tumis, masuk ayam); face (x < 0.4, y < 0.38) out of frame */
+const POT = {from: {s: 2.6, x: 0.665, y: 0.65}, to: {s: 2.7, x: 0.665, y: 0.65}};
 
 const cut = (src: string, from: number, to: number, zoom: Shot['zoom'], extra: Partial<Shot> = {}): Shot => ({
   src,
@@ -87,14 +90,14 @@ export const supAyam: Episode = {
     cut(W, 436, 440, PREP, {overlays: [step(1, 'Bawang merah & halia')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
     cut(W, 855, 859, PREP, {overlays: [step(2, 'Kisar')]}),
     cut(W, 988, 991.5, PREP, {overlays: [step(3, 'Bawang putih kisar')], sfx: [{src: 'pop-bubble', at: 1.5, vol: 0.3}]}),
-    cut(W, 1098, 1101.5, PREP, {overlays: [step(4, 'Perencah sup')]}),
-    cut(W, 1166, 1170, prep(0.45), {overlays: [step(5, 'Kentang')]}),
-    cut(M, 2, 6, DRIFT, {overlays: [step(6, 'Masak ayam dalam Cooven')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
-    cut(M, 41, 45, DRIFT, {overlays: [step(7, 'Masuk kentang')], sfx: [{src: 'pop-bubble', at: 1.2, vol: 0.3}]}),
-    cut(M, 300, 304, DRIFT, {overlays: [step(8, 'Tutup, masak sampai empuk')]}),
-    cut(M, 384, 388, DRIFT, {overlays: [step(8, 'Tutup, masak sampai empuk', -4)]}),
-    cut(D, 48, 52, DRIFT, {overlays: [step(9, 'Cedok')]}),
-    cut(H, 5.5, 9.5, DRIFT, {overlays: [step(10, 'Tabur bawang putih goreng')], sfx: [{src: 'shimmer', at: 0.8, vol: 0.3}]}),
+    cut(W, 993, 997, POT, {overlays: [step(4, 'Tumis bahan kisar')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut(W, 1098, 1101.5, PREP, {overlays: [step(5, 'Perencah sup')]}),
+    cut(W, 1166, 1170, prep(0.45), {overlays: [step(6, 'Kentang')]}),
+    cut(W, 1220, 1224, POT, {overlays: [step(7, 'Masuk ayam')], sfx: [{src: 'pop-bubble', at: 1.2, vol: 0.3}]}),
+    cut(M, 41, 45, DRIFT, {overlays: [step(8, 'Masuk kentang')], sfx: [{src: 'pop-bubble', at: 1.2, vol: 0.3}]}),
+    cut(M, 300, 304, DRIFT, {overlays: [step(9, 'Tutup, masak sampai empuk')]}),
+    cut(D, 48, 52, DRIFT, {overlays: [step(10, 'Cedok')]}),
+    cut(H, 5.5, 9.5, DRIFT, {overlays: [step(11, 'Tabur bawang putih goreng')], sfx: [{src: 'shimmer', at: 0.8, vol: 0.3}]}),
     cut(H, 9.5, 14, {from: {s: 1.03, x: 0.5, y: 0.5}, to: {s: 1.25, x: 0.5, y: 0.5}}, {
       overlays: [
         {type: 'title', pos: 'bottom', at: 0.5, lines: [{t: 'SUP AYAM', size: 96}, {t: 'SIAP!', hl: true, size: 120}]},
