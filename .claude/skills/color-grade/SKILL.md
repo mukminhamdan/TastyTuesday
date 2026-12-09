@@ -21,7 +21,10 @@ CSS neutral dengan vignette lembut sahaja (`ProGrade` dalam `src/components/Shot
    Saturation dikurangkan sedikit (contrast menambah saturation).
 5. **Warna**: `vibrance` (naikkan warna pudar, lindungi kulit dan sos yang dah tepu) + split tone halus
    (bayang sejuk bersih, highlight hangat).
-6. **Detail**: `cas` (contrast-adaptive sharpen).
+6. **Detail**: `cas` (contrast-adaptive sharpen, 0.5).
+7. **Upscale (`--upscale 2`)**: untuk klip **1080p yang episod zoom > 1.5x** (shot lebar yang di-crop ke meja/periuk).
+   Lanczos 2x + `cas` 0.7 sebelum Remotion zoom, sebab scaling Chrome pada frame kecil nampak kabur.
+   Pengguna perasan blur (9 Dis): **wajib** untuk semua shot zoom tinggi.
 
 Preset: `pro` (lalai, bersih & kaya), `bright` (lebih cerah/airy), `moody` (lebih gelap, kontras). `--strength 0..1`
 untuk kurangkan semua pelarasan.
@@ -35,7 +38,8 @@ python3 -I scripts/grade.py --compare /tmp/cmp.jpg --at 3,40 ~/media/proxy_x/A.m
 #    -> Read imej. Semak: putih neutral (pinggan, meja putih), tak oren/merah jambu, kulit natural,
 #       hitam tak hancur, highlight tak terbakar, makanan nampak segar.
 # 2. Grade semua klip yang digunakan oleh episod (nama fail sama), termasuk frame thumbnail .jpg
-python3 -I scripts/grade.py ~/media/graded_x ~/media/proxy_x/A.mp4 ~/media/proxy_x/B.mp4   # ~1-2x masa nyata
+python3 -I scripts/grade.py ~/media/graded_x ~/media/proxy_x/A.mp4 ~/media/proxy_x/B.mp4   # ~0.3x masa nyata
+python3 -I scripts/grade.py ~/media/graded_x --upscale 2 ~/media/proxy_x/Wide_s.mp4          # klip lebar yang di-zoom
 python3 -I scripts/grade.py ~/media/thumbs_x/graded ~/media/thumbs_x/*.jpg
 # 3. Public ramping dari klip graded (hard link), episod guna look 'pro'
 bash scripts/make-public.sh public-x ~/media/graded_x/*.mp4

@@ -17,11 +17,15 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
   (tajuk, step, kapsyen dan hashtag tanpa Cooven). **Resipi tak perlu.** (Dulu: sebut "Food Engine Cooven", bukan "air fryer".)
 - **Siri vs video berasingan**: hanya letak "EP" dan kad "Bersambung" bila pengguna minta siri. Video jawapan
   komen / video tunggal berakhir dengan kad recap (contoh `resepi-doh-pizza.ts`).
-- **Gaya**: hook paling kuat dulu → langkah bernombor (`step`) dengan zoom → payoff dengan sparkle → kad akhir.
+- **Gaya (terkini, 9 Dis, untuk SEMUA video lepas ni)**: video "tengok cara saya masak": **tiada step / kapsyen setiap langkah**,
+  tiada label bahan, tiada resipi, tiada sub-tajuk tambahan (contoh "versi bakar" dibuang). Hanya: tajuk hidangan pada hook →
+  shot memasak (potongan biasa, tanpa fast forward) → payoff "SIAP!" → CTA **"Komen & follow!"**. Video POV / quote kekal teks ceritanya.
+  Gambar mesti **tajam**: klip 1080p yang di-zoom > 1.5x di-grade dengan `grade.py --upscale 2`; preview 720x1280; final `SHARPEN=1`.
+- Gaya lama: hook → langkah bernombor (`step`) → payoff → kad akhir.
   Teks/grafik mesti dalam `SAFE` (TikTok + IG). Jangan tutup muka (`faceLeft`, atau zoom ke meja).
 - **Audio**: tiada suara dalam footage setakat ini; muzik CC0 + SFX CC0, akhir -14 LUFS. Pengguna mahu **bunyi asal
   klip rendah** supaya tak ganggu lagu: guna `clipGain: 0.3` dan `asmrDuck: 0.85` pada episod baru (lihat `roti-manis.ts`).
-- **Aliran kerja**: transkrip dulu (Whisper), buat contact sheet, render **preview 540x960** dan tunggu kelulusan
+- **Aliran kerja**: transkrip dulu (Whisper), buat contact sheet, render **preview 720x1280** dan tunggu kelulusan
   sebelum `render-final.mjs`. Jangan teka bahan/sukatan; tanya pengguna dan tanda label yang belum pasti.
 - **Footage**: muat turun dari folder Drive pengguna, semak semua halaman hasil carian (`nextPageToken`).
 

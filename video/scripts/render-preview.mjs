@@ -1,4 +1,4 @@
-// Low-res PREVIEW render (540x960). Not the final export.
+// PREVIEW render (720x1280). Not the final export.
 // Usage: node scripts/render-preview.mjs [compId ...]
 import {bundle} from '@remotion/bundler';
 import {renderMedia, selectComposition} from '@remotion/renderer';
@@ -13,7 +13,7 @@ for (const id of ids) {
   const t0 = Date.now();
   await renderMedia({
     serveUrl, composition, codec: 'h264', outputLocation, browserExecutable,
-    scale: 0.5, crf: 26, jpegQuality: 75, concurrency: Number(process.env.CONCURRENCY || 4),
+    scale: 2 / 3, crf: 21, jpegQuality: 92, /* 720x1280: the cook judges sharpness on the preview */ concurrency: Number(process.env.CONCURRENCY || 4),
     audioBitrate: '128k', chromiumOptions: {gl: 'swangle'},
     onProgress: ({progress}) => { if (Math.round(progress * 100) % 10 === 0) process.stdout.write(`\r${id} ${Math.round(progress * 100)}%   `); },
   });

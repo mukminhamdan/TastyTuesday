@@ -10,6 +10,11 @@ istilah) dan nota resipi/setting yang dah disahkan. Komunikasi dengan pengguna d
 
 ## Prinsip (dari maklum balas pengguna)
 
+- **GAYA TERKINI (9 Dis, mengatasi panduan step/resipi di bawah)**: video "tengok cara saya masak". **Tiada `step`,
+  tiada label/kapsyen langkah, tiada kad resipi, tiada sebut Cooven.** Hook = tajuk hidangan sahaja → shot memasak
+  potongan biasa (tanpa fast forward) → payoff "SIAP!" → CTA **"Komen & follow!"**. Gambar mesti tajam (lihat skill
+  `color-grade`: `--upscale 2` untuk klip 1080p yang di-zoom). Contoh: `video/src/episodes/sup-ayam.ts`.
+
 - **Jangan teka** bahan, sukatan, suhu, masa atau apa yang disapu/dimasukkan. Guna label umum dan **tanya**;
   tanda label yang belum pasti dalam ringkasan. Jangan tambah "tip" yang pengguna tak sebut.
 - **Peralatan**: (terkini, 9 Dis) **jangan sebut Cooven** dalam video baru: video masak biasa, resipi tak perlu.
@@ -31,7 +36,7 @@ istilah) dan nota resipi/setting yang dah disahkan. Komunikasi dengan pengguna d
   yang boleh: cara penuh, before->after, dan video **suara** bila tukang masak menerangkan/menjawab soalan
   (`subs` + `vo`, contoh `ayam-percik.ts`). Video suara: `clipGain: 1`, `musicBed: 0.35`, `asmrDuck: 0.22`.
   Tetingkap peserta lain (picture-in-picture) mesti dikeluarkan dengan zoom.
-- **Preview dulu** (540x960), tunggu kelulusan, baru final. Hantar setiap fail dengan SendUserFile sebaik siap.
+- **Preview dulu** (720x1280), tunggu kelulusan, baru final. Hantar setiap fail dengan SendUserFile sebaik siap.
 
 ## Aliran kerja
 

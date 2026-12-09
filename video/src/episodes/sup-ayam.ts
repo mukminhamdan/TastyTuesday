@@ -6,7 +6,8 @@ import type {Episode, Overlay, Shot} from '../lib/types';
  * From the cook: SUP AYAM = perencah sup, bawang merah, halia, bawang putih (the jar = bawang putih kisar), kentang;
  * bawang putih goreng on top at the end (cook likes the smell). The green bowl at 16:28 = keli salai, stored in a box:
  * the plan was masak lemak cili padi keli salai but the santan ran out. TELUR DADAR baked in the Cooven.
- * Cook (9 Dec): from now on NO Cooven on screen, just a normal cooking video; recipe not needed.
+ * Cook (9 Dec): from now on NO Cooven on screen, just a normal cooking video; no recipe, NO step captions (people just
+ * watch how the cook cooks); CTA "Komen & follow!"; footage must look sharp (zoomed 1080p clips upscaled in grade.py).
  * Style: NO fast-forward, plain cuts, music + SFX only, CTA "Follow saya!", faces framed out, no Cooven mode/time.
  *
  * W  h182557 (37.5 min, wide bench; face top-left, framed out with PREP): 15-30 keli salai atas pinggan, 110-115 tutup
@@ -49,7 +50,7 @@ const SEG: Record<string, (t: number) => number> = {
   'h162857s.mp4': segs([[54, 63]]),
 };
 
-const CTA_TITLE: Overlay = {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'Follow saya!', hl: true, size: 96}]};
+const CTA_TITLE: Overlay = {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'Komen & follow!', hl: true, size: 92}]};
 const HOOK_SFX = [{src: 'sting', at: 0, vol: 0.5}, {src: 'impact', at: 0.2, vol: 0.4}, {src: 'shimmer', at: 0.8, vol: 0.4}];
 
 // framings (source fractions; visible region = [f - f/s, f + (1 - f)/s])
@@ -70,7 +71,6 @@ const cut = (src: string, from: number, to: number, zoom: Shot['zoom'], extra: P
   zoom,
   ...extra,
 });
-const step = (n: number, text: string, at?: number): Overlay => ({type: 'step', n, text, at});
 const COMMON = {series: BRAND, musicBed: 0.5, clipGain: 0, asmrDuck: 1, look: 'pro' as const}; // footage graded with scripts/grade.py
 
 /** 1. Sup ayam */
@@ -88,17 +88,17 @@ export const supAyam: Episode = {
       ],
       sfx: HOOK_SFX,
     }),
-    cut(W, 436, 440, PREP, {overlays: [step(1, 'Bawang merah & halia')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
-    cut(W, 855, 859, PREP, {overlays: [step(2, 'Kisar')]}),
-    cut(W, 988, 991.5, PREP, {overlays: [step(3, 'Bawang putih kisar')], sfx: [{src: 'pop-bubble', at: 1.5, vol: 0.3}]}),
-    cut(W, 993, 997, POT, {overlays: [step(4, 'Tumis bahan kisar')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
-    cut(W, 1098, 1101.5, PREP, {overlays: [step(5, 'Perencah sup')]}),
-    cut(W, 1166, 1170, prep(0.45), {overlays: [step(6, 'Kentang')]}),
-    cut(W, 1220, 1224, POT, {overlays: [step(7, 'Masuk ayam')], sfx: [{src: 'pop-bubble', at: 1.2, vol: 0.3}]}),
-    cut(M, 41, 45, DRIFT, {overlays: [step(8, 'Masuk kentang')], sfx: [{src: 'pop-bubble', at: 1.2, vol: 0.3}]}),
-    cut(M, 300, 304, DRIFT, {overlays: [step(9, 'Tutup, masak sampai empuk')]}),
-    cut(D, 48, 52, DRIFT, {overlays: [step(10, 'Cedok')]}),
-    cut(H, 5.5, 9.5, DRIFT, {overlays: [step(11, 'Tabur bawang putih goreng')], sfx: [{src: 'shimmer', at: 0.8, vol: 0.3}]}),
+    cut(W, 436, 440, PREP, {sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut(W, 855, 859, PREP),
+    cut(W, 988, 991.5, PREP, {sfx: [{src: 'pop-bubble', at: 1.5, vol: 0.3}]}),
+    cut(W, 993, 997, POT, {sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut(W, 1098, 1101.5, PREP),
+    cut(W, 1166, 1170, prep(0.45)),
+    cut(W, 1220, 1224, POT, {sfx: [{src: 'pop-bubble', at: 1.2, vol: 0.3}]}),
+    cut(M, 41, 45, DRIFT, {sfx: [{src: 'pop-bubble', at: 1.2, vol: 0.3}]}),
+    cut(M, 300, 304, DRIFT),
+    cut(D, 48, 52, DRIFT),
+    cut(H, 5.5, 9.5, DRIFT, {sfx: [{src: 'shimmer', at: 0.8, vol: 0.3}]}),
     cut(H, 9.5, 14, {from: {s: 1.03, x: 0.5, y: 0.5}, to: {s: 1.25, x: 0.5, y: 0.5}}, {
       overlays: [
         {type: 'title', pos: 'bottom', at: 0.5, lines: [{t: 'SUP AYAM', size: 96}, {t: 'SIAP!', hl: true, size: 120}]},
@@ -120,20 +120,17 @@ export const telurDadarBakar: Episode = {
   shots: [
     cut(E, 0, 4, DRIFT, {
       overlays: [
-        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'TELUR DADAR', size: 104}, {t: 'versi bakar', marker: true, size: 64}]},
+        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'TELUR DADAR', size: 110}]},
         {type: 'sparkles', x: 520, y: 760, at: 0.8, count: 10, spread: 300},
       ],
       sfx: HOOK_SFX,
     }),
-    cut(W, 1468, 1472, prep(0.5), {overlays: [step(1, 'Pukul telur')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
-    cut(T, 6, 10, DRIFT, {overlays: [step(2, 'Tuang dalam loyang')]}),
-    cut(T, 18, 22, DRIFT, {overlays: [step(3, 'Bakar')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
-    cut(T, 80, 84, DRIFT, {overlays: [step(3, 'Bakar', -4)]}),
-    cut(T, 96, 100, DRIFT, {
-      overlays: [{type: 'label', text: 'kembang!', x: 520, y: 470, rotate: -4, size: 80, at: 1}],
-      sfx: [{src: 'ding-sparkle', at: 1, vol: 0.35}],
-    }),
-    cut(T, 113, 117, DRIFT, {overlays: [step(4, 'Angkat')]}),
+    cut(W, 1468, 1472, prep(0.5), {sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut(T, 6, 10, DRIFT),
+    cut(T, 18, 22, DRIFT, {sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut(T, 80, 84, DRIFT),
+    cut(T, 96, 100, DRIFT, {sfx: [{src: 'ding-sparkle', at: 1, vol: 0.35}]}),
+    cut(T, 113, 117, DRIFT),
     cut(E, 1.2, 4.9, {from: {s: 1.03, x: 0.5, y: 0.5}, to: {s: 1.2, x: 0.5, y: 0.5}}, {
       overlays: [
         {type: 'title', pos: 'bottom', at: 0.4, lines: [{t: 'TELUR DADAR', size: 90}, {t: 'SIAP!', hl: true, size: 120}]},

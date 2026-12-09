@@ -4,6 +4,8 @@
     python3 -I scripts/grade.py <out_dir> <clip.mp4|frame.jpg> [...]  # graded copies, same file names
     python3 -I scripts/grade.py --compare <out.jpg> <clip.mp4> [...]   # before | after stills only (fast check)
     options: --preset pro|bright|moody   --strength 0..1 (default 1)   --at 12,40,95 (seconds for --compare)
+             --upscale 2   for 1080p clips the episode zooms > 1.5x: lanczos 2x + stronger sharpen, so the zoomed shot
+                           stays crisp (Chrome's own scaling of a small frame looks blurry)
 
 Per clip it measures the footage, then builds one ffmpeg chain:
   1. white balance  - grey-world on neutral mid-tone pixels, corrected ~70% towards a warm-neutral white
@@ -14,7 +16,7 @@ Per clip it measures the footage, then builds one ffmpeg chain:
   4. tone curve     - soft S-curve with a highlight roll-off (contrast without clipping whites / steam)
   5. colour         - vibrance (boosts dull colours, protects skin and already-saturated sauce), gentle split tone
                       (cool clean shadows, warm highlights)
-  6. detail         - contrast-adaptive sharpen
+  6. detail         - contrast-adaptive sharpen (0.5; 0.7 after --upscale)
 The look is applied in Remotion with `look: 'pro'` (neutral CSS + soft vignette), so graphics stay brand-exact.
 """
 import json, os, subprocess, sys
@@ -64,7 +66,7 @@ def measure(path, n=16):
                 med=float(np.median(y)))
 
 
-def chain(m, preset='pro', strength=1.0):
+def chain(m, preset='pro', strength=1.0, upscale=1):
     p = PRESETS[preset]
     k = strength
     # 1. white balance: gains that move the neutral mean ~70% towards the warm-neutral target
@@ -85,10 +87,11 @@ def chain(m, preset='pro', strength=1.0):
         f'colorlevels=rimin={lo:.3f}:gimin={lo:.3f}:bimin={lo:.3f}:rimax={hi:.3f}:gimax={hi:.3f}:bimax={hi:.3f}',
         f'eq=gamma={gamma:.3f}:saturation={1 - 0.07 * k:.3f}',  # contrast adds saturation; give some back
         'hqdn3d=1.2:1.2:4:4',
+        *([f'scale=iw*{upscale}:ih*{upscale}:flags=lanczos'] if upscale > 1 else []),
         f"curves=master='{p['curve']}'",
         f"vibrance=intensity={p['vib'] * k:.3f}",
         f'colorbalance=rs={sr:.3f}:bs={sb:.3f}:rh={hr:.3f}:bh={hb:.3f}',
-        'cas=strength=0.35',
+        f"cas=strength={0.7 if upscale > 1 else 0.5}",
         'format=yuv420p',
     ]
     return ','.join(f), dict(gains=[round(float(g), 3) for g in gains], lo=round(lo, 3), hi=round(hi, 3),
@@ -96,7 +99,7 @@ def chain(m, preset='pro', strength=1.0):
 
 
 def main(argv):
-    preset, strength, at, compare = 'pro', 1.0, None, None
+    preset, strength, at, compare, upscale = 'pro', 1.0, None, None, 1
     args = []
     it = iter(argv)
     for a in it:
@@ -104,19 +107,20 @@ def main(argv):
         elif a == '--strength': strength = float(next(it))
         elif a == '--at': at = [float(x) for x in next(it).split(',')]
         elif a == '--compare': compare = next(it)
+        elif a == '--upscale': upscale = int(next(it))
         else: args.append(a)
     if compare:
         clips, tiles = args, []
         tmp = os.path.splitext(compare)[0]
         for ci, clip in enumerate(clips):
             m = measure(clip)
-            vf, info = chain(m, preset, strength)
+            vf, info = chain(m, preset, strength, upscale)
             print(os.path.basename(clip), info)
             ts = at or [duration(clip) * x for x in (0.3, 0.7)]
             for ti, t in enumerate(ts):
                 out = f'{tmp}-{ci}-{ti}.jpg'
                 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{t:.2f}', '-i', clip, '-frames:v', '1',
-                                '-filter_complex', f'[0]scale=405:720,split[a][b];[b]{vf}[g];[a][g]hstack', out], check=True)
+                                '-filter_complex', f'[0]split[a][b];[a]scale=405:720[a2];[b]{vf},scale=405:720[g];[a2][g]hstack', out], check=True)
                 tiles.append(out)
         cmd = ['ffmpeg', '-nostdin', '-v', 'error', '-y']
         for t in tiles: cmd += ['-i', t]
@@ -129,7 +133,7 @@ def main(argv):
     os.makedirs(out_dir, exist_ok=True)
     for clip in clips:
         m = measure(clip)
-        vf, info = chain(m, preset, strength)
+        vf, info = chain(m, preset, strength, upscale)
         out = os.path.join(out_dir, os.path.basename(clip))
         if clip.lower().endswith(IMAGE):  # thumbnail frames: same grade, still image out
             subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', clip, '-vf', vf.replace(',format=yuv420p', ''),
