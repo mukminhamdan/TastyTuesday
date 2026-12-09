@@ -20,13 +20,32 @@ import type {Episode, Overlay, Shot} from '../lib/types';
  * T  h191755 (2.1 min, 4K): 7-10 tuang telur ke loyang, 17-52 bakar (lampu menyala), 55-70 buka, 72-92 bakar lagi,
  *    95-105 kembang, 112-118 angkat loyang dengan penyepit.  E h191805 (5 s, 4K): telur dadar atas pinggan (hero).
  */
-const W = 'h182557c.mp4'; // first 1476 s of h182557
-const K = 'h162857.mp4';
-const M = 'h190358.mp4';
+const W = 'h182557s.mp4';
+const K = 'h162857s.mp4';
+const M = 'h190358s.mp4';
 const D = 'h191353c.mp4'; // first 60 s of h191353
 const H = 'h191436.mp4';
 const T = 'h191755.mp4';
 const E = 'h191805.mp4';
+
+/**
+ * The long clips are cut down to only the ranges used (`*s.mp4`, segments joined in order) so they can be colour
+ * graded quickly (skill color-grade). Times in this file stay in ORIGINAL seconds; SEG maps them into the joined clip.
+ */
+const segs = (ranges: [number, number][]) => (t: number) => {
+  let off = 0;
+  for (const [a, b] of ranges) {
+    if (t >= a && t <= b) return off + (t - a);
+    off += b - a;
+  }
+  throw new Error(`${t}s is not in the cut-down clip`);
+};
+const SEG: Record<string, (t: number) => number> = {
+  'h182557s.mp4': segs([[15, 25], [108, 116], [158, 165], [434, 442], [598, 607], [853, 861], [986, 994], [1096, 1104], [1164, 1172], [1466, 1474]]),
+  'h190358s.mp4': segs([[0, 8], [39, 47], [298, 306], [358, 390]]),
+  'h191211s.mp4': segs([[48, 57]]),
+  'h162857s.mp4': segs([[54, 63]]),
+};
 
 const CTA_TITLE: Overlay = {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'Follow saya!', hl: true, size: 96}]};
 const HOOK_SFX = [{src: 'sting', at: 0, vol: 0.5}, {src: 'impact', at: 0.2, vol: 0.4}, {src: 'shimmer', at: 0.8, vol: 0.4}];
@@ -41,14 +60,14 @@ const KELI = prep(0);
 
 const cut = (src: string, from: number, to: number, zoom: Shot['zoom'], extra: Partial<Shot> = {}): Shot => ({
   src,
-  from,
-  to,
+  from: SEG[src] ? SEG[src](from) : from,
+  to: SEG[src] ? SEG[src](to) : to,
   enter: 'cut',
   zoom,
   ...extra,
 });
 const step = (n: number, text: string, at?: number): Overlay => ({type: 'step', n, text, at});
-const COMMON = {series: BRAND, musicBed: 0.5, clipGain: 0, asmrDuck: 1, look: 'premium' as const};
+const COMMON = {series: BRAND, musicBed: 0.5, clipGain: 0, asmrDuck: 1, look: 'pro' as const}; // footage graded with scripts/grade.py
 
 /** 1. Sup ayam */
 export const supAyam: Episode = {
@@ -155,7 +174,7 @@ export const povSantanHabis: Episode = {
 };
 
 /** 4. Quote video (cook: faces are OK here). Same calm format as the ikan bakar / pes gulai quotes, normal speed. */
-const WIDE = 'h191211.mp4'; // wide shot of the bench + Cooven during the telur dadar (19:12)
+const WIDE = 'h191211s.mp4'; // wide shot of the bench + Cooven during the telur dadar (19:12)
 const BY = '— MUKMIN MASAK';
 const QUOTE = [{t: 'Plan tak jadi pun tak apa.'}, {t: 'Masak apa yang ada,'}, {t: 'tetap sedap.', accent: true}];
 export const supAyamQuote: Episode = {

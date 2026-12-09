@@ -23,8 +23,8 @@ istilah) dan nota resipi/setting yang dah disahkan. Komunikasi dengan pengguna d
 - **Lagu**: bergilir `MUSIC` A `ukuleleCeria` -> D `ukuleleIklan` -> 3 `ukuleleRiang` -> 4 `ukuleleFolk` ->
   5 `ukuleleSiulTepuk` (video <=37s sahaja) -> 6 `ukuleleSiulan`. Guna `start` lagu itu dan pastikan
   `musicStart + durasi <= safeUntil` (lagu A ada break senyap 96-115s). Sampel lain boleh dicari dari dataset CC0 (`scripts/get-music.py`).
-- **Visual**: `look: 'cinematic'` (grade filem: kontras, bayang teal, hangat, vignette; pilihan terkini pengguna) atau
-  `look: 'warm'` untuk grade ringan; final dengan `SHARPEN=1`.
+- **Visual**: grade profesional ikut skill **`color-grade`** (pilihan terkini pengguna, 9 Dis): grade klip dengan
+  `scripts/grade.py`, episod guna `look: 'pro'`. Look lama `premium` / `cinematic` / `warm` hanya untuk video lama; final dengan `SHARPEN=1`.
 - **Durasi**: part ±30-50s; video resipi **bawah 1 minit** (resipi + langkah + hasil bakar).
 - **Satu rakaman panjang (contoh live)**: setiap video **bawah 1 minit** dan keluarkan **seberapa banyak video**
   yang boleh: cara penuh, before->after, dan video **suara** bila tukang masak menerangkan/menjawab soalan
@@ -69,9 +69,13 @@ python3 -I scripts/transcribe.py ~/media/transcripts ~/media/audio/*.wav   # pip
 - **Zoom**: `transform-origin` = fokus. Titik sumber `p` jatuh di skrin `fx + (p - fx) * s`. Untuk letak objek
   di skrin, selesaikan `fx`; fokus 0..1 (guna 0 atau 1 di tepi untuk elak jalur hitam). Zoom > 2x jadi lembut.
 
+### 3b. Color grade
+Ikut skill `color-grade`: `--compare` dulu, kemudian grade klip yang digunakan ke `~/media/graded_x` dan bina
+`public-x` dari folder graded.
+
 ### 4. Semak still (wajib sebelum render)
 ```bash
-./scripts/make-public.sh public-x ~/media/proxy/<klip-projek>*.mp4   # public ramping (hard link)
+./scripts/make-public.sh public-x ~/media/graded_x/<klip-projek>*.mp4   # public ramping (hard link), klip graded
 OUT=out/bundle PUBLIC_DIR=public-x node scripts/bundle.mjs
 export CHROME_PATH=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell BUNDLE=$PWD/out/bundle
 node scripts/stills.mjs <CompId> $(seq -f "%04g" 45 90 2000 | paste -sd,) safe   # ralat "highest frame" = abaikan

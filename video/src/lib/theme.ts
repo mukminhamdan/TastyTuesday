@@ -39,6 +39,9 @@ export const LOOKS = {
   cinematic: 'contrast(1.18) saturate(1.0) brightness(1.01)',
   /** premium food look (ikan stim): bright, clean whites, rich but natural colour; ShotView adds PremiumGrade on top */
   premium: 'contrast(1.12) saturate(1.14) brightness(1.06)',
+  /** professional grade: colour is done on the footage by scripts/grade.py (skill `color-grade`), so CSS stays neutral;
+   *  ShotView adds only a soft vignette. Use with graded clips (public-x footage linked from ~/media/graded_x). */
+  pro: 'none',
 } as const;
 export type Look = keyof typeof LOOKS;
 

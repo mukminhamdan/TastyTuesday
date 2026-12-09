@@ -41,6 +41,11 @@ const PremiumGrade: React.FC = () => (
   </AbsoluteFill>
 );
 
+/** 'pro' look: the grade lives in the footage (scripts/grade.py); only a soft, wide vignette to hold the eye on the food */
+const ProGrade: React.FC = () => (
+  <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse 85% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.32) 100%)'}} />
+);
+
 const isImage = (src: string) => /\.(jpe?g|png|webp)$/i.test(src);
 
 export const FramedVideo: React.FC<{
@@ -68,7 +73,7 @@ export const FramedVideo: React.FC<{
   return (
     <AbsoluteFill style={{overflow: 'hidden', ...style}}>
       {isImage(src) ? (
-        <Img src={staticFile(`footage/${src}`)} style={{...videoStyle, filter: `${LOOKS[look]} brightness(${light})`}} />
+        <Img src={staticFile(`footage/${src}`)} style={{...videoStyle, filter: `${look === 'pro' ? '' : LOOKS[look]} brightness(${light})`}} />
       ) : (
         <OffthreadVideo
           src={staticFile(`footage/${src}`)}
@@ -76,11 +81,12 @@ export const FramedVideo: React.FC<{
           playbackRate={rate}
           muted={volume <= 0}
           volume={volume}
-          style={{...videoStyle, filter: `${LOOKS[look]}${light !== 1 ? ` brightness(${light})` : ''}`}}
+          style={{...videoStyle, filter: `${look === 'pro' ? '' : LOOKS[look]}${light !== 1 ? ` brightness(${light})` : ''}`.trim() || undefined}}
         />
       )}
       {look === 'cinematic' ? <CinematicGrade /> : null}
       {look === 'premium' ? <PremiumGrade /> : null}
+      {look === 'pro' ? <ProGrade /> : null}
       {blurBox ? (
         <AbsoluteFill>
           <OffthreadVideo
@@ -92,7 +98,7 @@ export const FramedVideo: React.FC<{
               ...videoStyle,
               // clip in the element's own (pre-transform) space, so the box follows the zoom
               clipPath: `inset(${blurBox.y * 100}% ${(1 - blurBox.x - blurBox.w) * 100}% ${(1 - blurBox.y - blurBox.h) * 100}% ${blurBox.x * 100}% round 18px)`,
-              filter: `${LOOKS[look]} blur(28px) brightness(1.05)`,
+              filter: `${look === 'pro' ? '' : LOOKS[look]} blur(28px) brightness(1.05)`,
             }}
           />
         </AbsoluteFill>
