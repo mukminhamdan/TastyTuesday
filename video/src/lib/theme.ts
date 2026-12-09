@@ -27,6 +27,8 @@ export const MUSIC = {
   kampungMalam: {file: 'kampung-malam.wav', start: 1, safeUntil: 88},
   /** cook's second upload = the same song from 44 s (135 s long; dips at 46 s and 81 s). Used for the pes gulai quote from 50 s, ikan bakar quote from 84 s. */
   kampungMalam2: {file: 'kampung-malam-2.wav', start: 50, safeUntil: 80},
+  /** CC0 "galau": melancholic acoustic guitar + harmonica (344 s, steady from 1 s). For POV / sad-story videos. */
+  galauGitar: {file: 'galau-gitar.wav', start: 1, safeUntil: 340},
 } as const;
 
 /** Colour looks applied to footage (CSS filter). `warm` = food-friendly, a bit punchier and golden. */

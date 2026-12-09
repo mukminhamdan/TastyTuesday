@@ -15,6 +15,7 @@ import {SIEW_MAI_STEAM} from './episodes/siew-mai-steam';
 import {KEK_ROTI_TOMATO} from './episodes/kek-roti-tomato';
 import {CEKODOK} from './episodes/cekodok';
 import {BIG_MAC} from './episodes/big-mac';
+import {SUP_AYAM} from './episodes/sup-ayam';
 import {pizzaEp1} from './episodes/pizza-ep1';
 import {pizzaEp2} from './episodes/pizza-ep2';
 import {meeGoreng} from './episodes/mee-goreng';
@@ -89,7 +90,7 @@ const G_THUMBS = [
   {id: 'Thumb-BigMacBakar', props: {bg: 'thumbs/c-bigmac-tray.jpg', kicker: 'Guna Cooven', title: 'BIG MAC\nPUFF PASTRY', titleSize: 116, sticker: 'KEMBANG!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: IKAN_FILTER}},
 ];
 
-export const EPISODES = [pizzaEp1, pizzaEp2, meeGoreng, telurDadar, resepiDohPizza, ...ROTI_MANIS, ...AYAM_PERCIK, ...IKAN_BAWAL, ...PES_GULAI, ...IKAN_BAKAR, ...CREAMY_PASTA, ...SIEW_MAI, ...SIEW_MAI_STEAM, ...KEK_ROTI_TOMATO, ...CEKODOK, ...BIG_MAC];
+export const EPISODES = [pizzaEp1, pizzaEp2, meeGoreng, telurDadar, resepiDohPizza, ...ROTI_MANIS, ...AYAM_PERCIK, ...IKAN_BAWAL, ...PES_GULAI, ...IKAN_BAKAR, ...CREAMY_PASTA, ...SIEW_MAI, ...SIEW_MAI_STEAM, ...KEK_ROTI_TOMATO, ...CEKODOK, ...BIG_MAC, ...SUP_AYAM];
 
 const PIZZA_SERIES = [pizzaEp1, pizzaEp2];
 

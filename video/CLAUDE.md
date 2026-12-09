@@ -63,3 +63,8 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
   dibuat tapi **pengguna tak mahu**: dibuang.
 - **Big Mac puff pastry** (7 Dis, fail g*): g164150 sos, g173954 + g174217 grill patty dalam Cooven, g173328/g173841 puff pastry
   dicairkan & dipotong, g174413 balut patty (ada muka orang pada 90/150/370/560 s: elak), g183457 sapu & bakar dalam Cooven.
+- **Sup ayam + telur dadar + POV santan habis** (`sup-ayam.ts`, 8 Dis, fail h*): sup ayam = **perencah sup, bawang merah, halia,
+  bawang putih** (balang = bawang putih kisar), kentang; **bawang putih goreng** ditabur akhir (pengguna suka bau). Mangkuk hijau
+  16:28 = **keli salai** disimpan dalam bekas: plan asal **masak lemak cili padi keli salai tapi santan habis** → video POV
+  (pengguna minta POV dengan lagu "galau"; lagu trending berhak cipta tak boleh dimasukkan, jadi guna CC0 `MUSIC.galauGitar`;
+  pengguna boleh tukar ke bunyi trending dalam TikTok). Telur = **telur dadar** dibakar dalam Cooven.

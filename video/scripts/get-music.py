@@ -15,6 +15,7 @@ TRACKS = {
     (408, 1): "ukulele-folk",       # "A lively, instrumental folk piece featuring a ukulele and an acoustic guitar."
     (266, 3): "ukulele-siul-tepuk", # "A happy, uplifting instrumental track featuring ukulele, whistling, and claps."
     (31, 1): "ukulele-siulan",      # "Positive instrumental tune featuring ukulele, whistling, and percussion"
+    (1, 11): "galau-gitar",         # "A melancholic acoustic guitar piece with a harmonica solo over a quiet, ambient background."
 }
 fs = fsspec.filesystem("https", client_kwargs={"trust_env": True})
 for (shard, row), name in TRACKS.items():
