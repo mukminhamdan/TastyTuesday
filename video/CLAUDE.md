@@ -20,6 +20,8 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
 - **Gaya (terkini, 9 Dis, untuk SEMUA video lepas ni)**: video "tengok cara saya masak": **tiada step / kapsyen setiap langkah**,
   tiada label bahan, tiada resipi, tiada sub-tajuk tambahan (contoh "versi bakar" dibuang). Hanya: tajuk hidangan pada hook →
   shot memasak (potongan biasa, tanpa fast forward) → payoff "SIAP!" → CTA **"Komen & follow!"**. Video POV / quote kekal teks ceritanya.
+  Sebab (kata pengguna): resipi senang dicari di mana-mana; yang orang tak boleh cari ialah **cara dia sendiri masak**.
+  Jadi tonjolkan proses, tangan, bunyi/wap, hasil, bukan bahan & sukatan.
   Gambar mesti **tajam**: klip 1080p yang di-zoom > 1.5x di-grade dengan `grade.py --upscale 2`; preview 720x1280; final `SHARPEN=1`.
 - Gaya lama: hook → langkah bernombor (`step`) → payoff → kad akhir.
   Teks/grafik mesti dalam `SAFE` (TikTok + IG). Jangan tutup muka (`faceLeft`, atau zoom ke meja).
