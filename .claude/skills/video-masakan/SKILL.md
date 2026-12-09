@@ -12,7 +12,8 @@ istilah) dan nota resipi/setting yang dah disahkan. Komunikasi dengan pengguna d
 
 - **Jangan teka** bahan, sukatan, suhu, masa atau apa yang disapu/dimasukkan. Guna label umum dan **tanya**;
   tanda label yang belum pasti dalam ringkasan. Jangan tambah "tip" yang pengguna tak sebut.
-- **Peralatan**: sebut "Food Engine Cooven" (bukan air fryer). Penimbang pun jenama Cooven.
+- **Peralatan**: (terkini, 9 Dis) **jangan sebut Cooven** dalam video baru: video masak biasa, resipi tak perlu.
+  Video lama sebut "Food Engine Cooven" (bukan air fryer).
 - **Jenama** badge = `BRAND` ("MUKMIN MASAK"), hashtag `#mukminmasak`. Video lama jangan diubah.
 - **Siri** ("part by part") = chip `epLabel` + kad "Bersambung" + CTA. **Video tunggal / resipi** = tiada EP,
   tutup dengan kad recap. Video resipi diasingkan bila pengguna minta; part lain jangan ada resipi.

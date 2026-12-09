@@ -6,6 +6,7 @@ import type {Episode, Overlay, Shot} from '../lib/types';
  * From the cook: SUP AYAM = perencah sup, bawang merah, halia, bawang putih (the jar = bawang putih kisar), kentang;
  * bawang putih goreng on top at the end (cook likes the smell). The green bowl at 16:28 = keli salai, stored in a box:
  * the plan was masak lemak cili padi keli salai but the santan ran out. TELUR DADAR baked in the Cooven.
+ * Cook (9 Dec): from now on NO Cooven on screen, just a normal cooking video; recipe not needed.
  * Style: NO fast-forward, plain cuts, music + SFX only, CTA "Follow saya!", faces framed out, no Cooven mode/time.
  *
  * W  h182557 (37.5 min, wide bench; face top-left, framed out with PREP): 15-30 keli salai atas pinggan, 110-115 tutup
@@ -76,13 +77,13 @@ const COMMON = {series: BRAND, musicBed: 0.5, clipGain: 0, asmrDuck: 1, look: 'p
 export const supAyam: Episode = {
   ...COMMON,
   id: 'SupAyam',
-  name: 'Sup ayam guna Cooven',
+  name: 'Sup ayam',
   music: MUSIC.kampungMalam.file,
   musicStart: 1,
   shots: [
     cut(H, 1, 5.5, DRIFT, {
       overlays: [
-        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'SUP AYAM', size: 120}, {t: 'guna Cooven', marker: true, size: 64}]},
+        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'SUP AYAM', size: 120}, {t: 'simple & sedap', marker: true, size: 64}]},
         {type: 'sparkles', x: 520, y: 760, at: 0.8, count: 10, spread: 300},
       ],
       sfx: HOOK_SFX,
@@ -110,24 +111,24 @@ export const supAyam: Episode = {
 };
 
 /** 2. Telur dadar */
-export const telurDadarCooven: Episode = {
+export const telurDadarBakar: Episode = {
   ...COMMON,
-  id: 'TelurDadarCooven',
-  name: 'Telur dadar guna Cooven',
+  id: 'TelurDadarBakar',
+  name: 'Telur dadar',
   music: MUSIC.kampungMalam.file,
   musicStart: 45, // sup ayam uses 1-52
   shots: [
     cut(E, 0, 4, DRIFT, {
       overlays: [
-        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'TELUR DADAR', size: 104}, {t: 'guna Cooven', marker: true, size: 64}]},
+        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'TELUR DADAR', size: 104}, {t: 'versi bakar', marker: true, size: 64}]},
         {type: 'sparkles', x: 520, y: 760, at: 0.8, count: 10, spread: 300},
       ],
       sfx: HOOK_SFX,
     }),
     cut(W, 1468, 1472, prep(0.5), {overlays: [step(1, 'Pukul telur')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
     cut(T, 6, 10, DRIFT, {overlays: [step(2, 'Tuang dalam loyang')]}),
-    cut(T, 18, 22, DRIFT, {overlays: [step(3, 'Bakar dalam Cooven')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
-    cut(T, 80, 84, DRIFT, {overlays: [step(3, 'Bakar dalam Cooven', -4)]}),
+    cut(T, 18, 22, DRIFT, {overlays: [step(3, 'Bakar')], sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
+    cut(T, 80, 84, DRIFT, {overlays: [step(3, 'Bakar', -4)]}),
     cut(T, 96, 100, DRIFT, {
       overlays: [{type: 'label', text: 'kembang!', x: 520, y: 470, rotate: -4, size: 80, at: 1}],
       sfx: [{src: 'ding-sparkle', at: 1, vol: 0.35}],
@@ -200,4 +201,4 @@ export const supAyamQuote: Episode = {
   ],
 };
 
-export const SUP_AYAM = [supAyam, telurDadarCooven, povSantanHabis, supAyamQuote];
+export const SUP_AYAM = [supAyam, telurDadarBakar, povSantanHabis, supAyamQuote];

@@ -13,7 +13,8 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
   (`scripts/grade.py` pada klip + `look: 'pro'`). Untuk semua video baru.
 - Grade lama: `look: 'cinematic'` (kontras, bayang teal, sedikit neutral/sejuk supaya tak terlalu oren, vignette) bila pengguna
   mahu rupa lebih menarik/cinematic; `look: 'warm'` untuk grade ringan.
-- **Peralatan**: sebut **"Food Engine Cooven"**, bukan "air fryer".
+- **Peralatan (terkini, 9 Dis)**: **jangan letak / sebut Cooven lagi** dalam video baru: video masak biasa sahaja
+  (tajuk, step, kapsyen dan hashtag tanpa Cooven). **Resipi tak perlu.** (Dulu: sebut "Food Engine Cooven", bukan "air fryer".)
 - **Siri vs video berasingan**: hanya letak "EP" dan kad "Bersambung" bila pengguna minta siri. Video jawapan
   komen / video tunggal berakhir dengan kad recap (contoh `resepi-doh-pizza.ts`).
 - **Gaya**: hook paling kuat dulu → langkah bernombor (`step`) dengan zoom → payoff dengan sparkle → kad akhir.
