@@ -79,5 +79,5 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
   pengguna boleh tukar ke bunyi trending dalam TikTok). Telur = **telur dadar** dibakar dalam Cooven.
   **VID_20261208_185048** (7.7 GB, 4K, kamera atas periuk) mula-mula tertinggal: ada **tumis bahan** dari dekat (minyak 545 s,
   bahan kisar masuk 680 s, kacau 752+ s). Urutan (kata pengguna): **tumis → masuk rempah sup yang dah dibancuh dengan air → baru masuk ayam**
-  (dalam fail atas periuk ni dijangka sekitar 816-910 s; kamera jauh: ayam masuk 1220 s). Semak **semua** fail dalam folder (bandingkan senarai Drive dengan `proxy_x`) sebelum edit.
-  Fail besar: muat turun penuh boleh kena "Quota exceeded"; muat turun ikut julat (`curl -r`) dalam kepingan, dan moov di hujung fail boleh diambil dulu.
+  (dalam video trim pengguna `HnVideoEditor_2026_12_09_231714765` = `h2trims.mp4`: tuang rempah air 206-209 s, ayam masuk 317-321 s; dah dimasukkan 10 Dis). Semak **semua** fail dalam folder (bandingkan senarai Drive dengan `proxy_x`) sebelum edit.
+  Fail besar: muat turun penuh boleh kena "Quota exceeded"; muat turun ikut julat (`curl -r`) dalam kepingan, dan moov di hujung fail boleh diambil dulu. Sekatan "Quota exceeded" kena pada **semua** fail dari server ini (bukan satu fail), jadi salinan fail tak membantu; ia hilang sendiri selepas beberapa jam. Sementara Drive buka, terus ambil semua julat yang perlu.

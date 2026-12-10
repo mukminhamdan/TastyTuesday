@@ -33,6 +33,9 @@ const E = 'h191805.mp4';
 /** P  h185048 (20.8 min, 4K overhead close-up of the pot; Drive VID_20261208_185048, found 9 Dec): 0-540 periuk kosong,
  *    545-552 tuang minyak, 680 masuk bahan kisar (wap), 690-750 desis, 752-810 kacau tumis (rest not downloaded yet). */
 const P = 'h185048s.mp4';
+/** R  trimmed overhead clip (Drive HnVideoEditor_2026_12_09_231714765, 586 s, same camera as P; t0 ~ P 550 s):
+ *    200-205 tumis, 206.5-209 tuang rempah sup bancuh air (1), 219-222 tuang baki, 222-316 kuah, 317-321 masuk ayam. */
+const R = 'h2trims.mp4';
 
 /**
  * The long clips are cut down to only the ranges used (`*s.mp4`, segments joined in order) so they can be colour
@@ -52,6 +55,7 @@ const SEG: Record<string, (t: number) => number> = {
   'h191211s.mp4': segs([[48, 57]]),
   'h162857s.mp4': segs([[54, 63]]),
   'h185048s.mp4': segs([[545, 551], [679, 687], [700, 706], [755, 761], [799, 806]]),
+  'h2trims.mp4': segs([[206, 210], [218, 222], [317, 322]]),
 };
 
 const CTA_TITLE: Overlay = {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'Komen & follow!', hl: true, size: 92}]};
@@ -64,8 +68,6 @@ const prep = (x: number) => ({from: {s: 1.8, x, y: 1}, to: {s: 1.86, x, y: 1}});
 const PREP = prep(0.34);
 /** keli salai bowl, bottom-left of h162857 */
 const KELI = prep(0);
-/** Cooven pot on the bench in the wide shot (tumis, masuk ayam); face (x < 0.4, y < 0.38) out of frame */
-const POT = {from: {s: 1.8, x: 0.75, y: 0.945}, to: {s: 1.86, x: 0.75, y: 0.945}};
 
 const cut = (src: string, from: number, to: number, zoom: Shot['zoom'], extra: Partial<Shot> = {}): Shot => ({
   src,
@@ -94,14 +96,14 @@ export const supAyam: Episode = {
     }),
     cut(W, 436, 439.5, PREP, {sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
     cut(W, 855, 858, PREP),
+    cut(W, 1166, 1170, prep(0.45)),
     cut(W, 988, 991.5, PREP, {sfx: [{src: 'pop-bubble', at: 1.5, vol: 0.3}]}),
-    // tumis, overhead close-up of the pot
+    // tumis -> rempah sup bancuh air -> ayam (cook's order), overhead close-up of the pot
     cut(P, 546, 549, DRIFT),
     cut(P, 679.5, 683.5, DRIFT, {sfx: [{src: 'whoosh-soft', at: 0.3, vol: 0.3}]}),
     cut(P, 800, 804, DRIFT),
-    cut(W, 1098, 1101.5, PREP),
-    cut(W, 1166, 1170, prep(0.45)),
-    cut(W, 1220, 1224, POT, {sfx: [{src: 'pop-bubble', at: 1.2, vol: 0.3}]}),
+    cut(R, 206.3, 209.6, DRIFT, {sfx: [{src: 'whoosh-soft', at: 0.2, vol: 0.3}]}),
+    cut(R, 317.3, 321.5, DRIFT, {sfx: [{src: 'pop-bubble', at: 1.2, vol: 0.3}]}),
     cut(M, 41, 45, DRIFT, {sfx: [{src: 'pop-bubble', at: 1.2, vol: 0.3}]}),
     cut(D, 48, 52, DRIFT),
     cut(H, 5.5, 9.5, DRIFT, {sfx: [{src: 'shimmer', at: 0.8, vol: 0.3}]}),
