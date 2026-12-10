@@ -58,6 +58,17 @@ const SEG: Record<string, (t: number) => number> = {
   'h2trims.mp4': segs([[206, 210], [218, 222], [317, 322]]),
 };
 
+/** hook title in the same look as the IG grid covers (Thumbnail): yellow marker kicker, big white name, yellow sticker */
+const coverTitle = (kicker: string, name: string[], sticker: string): Overlay => ({
+  type: 'title',
+  pos: 'center',
+  at: 0.2,
+  lines: [
+    {t: kicker, marker: true, color: '#FFC93C', size: 110},
+    ...name.map((t) => ({t, size: 150})),
+    {t: sticker, hl: true, size: 80},
+  ],
+});
 const CTA_TITLE: Overlay = {type: 'title', pos: 'bottom', at: 0.3, lines: [{t: 'Komen & follow!', hl: true, size: 92}]};
 const HOOK_SFX = [{src: 'sting', at: 0, vol: 0.5}, {src: 'impact', at: 0.2, vol: 0.4}, {src: 'shimmer', at: 0.8, vol: 0.4}];
 
@@ -89,7 +100,7 @@ export const supAyam: Episode = {
   shots: [
     cut(H, 1, 5.5, DRIFT, {
       overlays: [
-        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'SUP AYAM', size: 120}]},
+        coverTitle('Jom buat', ['SUP', 'AYAM'], 'SIMPLE & SEDAP'),
         {type: 'sparkles', x: 520, y: 760, at: 0.8, count: 10, spread: 300},
       ],
       sfx: HOOK_SFX,
@@ -128,7 +139,7 @@ export const telurDadarBakar: Episode = {
   shots: [
     cut(E, 0, 4, DRIFT, {
       overlays: [
-        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'TELUR DADAR', size: 110}]},
+        coverTitle('Jom buat', ['TELUR', 'DADAR'], 'GEBU!'),
         {type: 'sparkles', x: 520, y: 760, at: 0.8, count: 10, spread: 300},
       ],
       sfx: HOOK_SFX,
@@ -158,9 +169,9 @@ export const povSantanHabis: Episode = {
   music: MUSIC.galauGitar.file,
   musicStart: MUSIC.galauGitar.start,
   shots: [
-    cut(K, 56, 61, KELI, {overlays: [{type: 'quote', at: 0.3, lines: [{t: 'POV: nak masak'}, {t: 'lemak cili padi keli salai'}]}]}),
+    cut(K, 56, 61, KELI, {overlays: [coverTitle('POV', ['SANTAN', 'HABIS...'], 'PLAN B!')]}),
     cut(W, 18, 22.5, PREP, {
-      overlays: [{type: 'quote', at: 0.3, shown: 2, lines: [{t: 'POV: nak masak'}, {t: 'lemak cili padi keli salai'}, {t: 'tapi santan habis...', accent: true}]}],
+      overlays: [{type: 'quote', at: 0.3, lines: [{t: 'POV: nak masak'}, {t: 'lemak cili padi keli salai'}, {t: 'tapi santan habis...', accent: true}]}],
     }),
     cut(W, 110, 114, PREP, {overlays: [{type: 'quote', at: 0.3, lines: [{t: 'Simpan dulu la keli salai'}]}]}),
     cut(W, 160, 163.5, PREP, {
