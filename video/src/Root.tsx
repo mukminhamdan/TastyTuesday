@@ -97,7 +97,7 @@ const H_THUMBS = [
   {id: 'Thumb-TelurDadarBakar', props: {bg: 'thumbs/h-telur.jpg', kicker: 'Cara saya masak', title: 'TELUR\nDADAR', sticker: 'GEBU!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
   {id: 'Thumb-PovSantanHabis', props: {bg: 'thumbs/h-sup2.jpg', kicker: 'POV', title: 'SANTAN\nHABIS...', sticker: 'PLAN B!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
   {id: 'Thumb-SupAyam-Quote', props: {bg: 'thumbs/h-sup2.jpg', kicker: 'Masak apa yang ada', title: 'TETAP\nSEDAP', sticker: 'SUP AYAM', zoom: {s: 1.15, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
-  {id: 'Thumb-TauhuGedik', props: {bg: 'thumbs/i-tauhu.jpg', kicker: 'Simple je', title: 'TAUHU\nGEDIK', sticker: 'KUAH ROJAK!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
+  {id: 'Thumb-TauhuGedik', props: {bg: 'thumbs/i-tauhu.jpg', kicker: 'Jom buat', title: 'TAUHU\nGEDIK', sticker: 'KUAH ROJAK!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
 ];
 
 export const EPISODES = [pizzaEp1, pizzaEp2, meeGoreng, telurDadar, resepiDohPizza, ...ROTI_MANIS, ...AYAM_PERCIK, ...IKAN_BAWAL, ...PES_GULAI, ...IKAN_BAKAR, ...CREAMY_PASTA, ...SIEW_MAI, ...SIEW_MAI_STEAM, ...KEK_ROTI_TOMATO, ...CEKODOK, ...BIG_MAC, ...SUP_AYAM, ...TAUHU_GEDIK];

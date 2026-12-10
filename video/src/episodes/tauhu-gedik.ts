@@ -64,7 +64,7 @@ export const tauhuGedik: Episode = {
       overlays: [
         {type: 'title', pos: 'center', at: 0.2, lines: [
           // same look as the IG grid covers (Thumbnail): marker kicker, big white title, yellow sticker
-          {t: 'Simple je', marker: true, color: '#FFC93C', size: 110},
+          {t: 'Jom buat', marker: true, color: '#FFC93C', size: 110},
           {t: 'TAUHU', size: 150},
           {t: 'GEDIK', size: 150},
           {t: 'KUAH ROJAK!', hl: true, size: 80},
