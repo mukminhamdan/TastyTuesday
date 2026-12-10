@@ -90,6 +90,14 @@ const G_THUMBS = [
   {id: 'Thumb-BigMacBakar', props: {bg: 'thumbs/c-bigmac-tray.jpg', kicker: 'Guna Cooven', title: 'BIG MAC\nPUFF PASTRY', titleSize: 116, sticker: 'KEMBANG!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: IKAN_FILTER}},
 ];
 
+/** 8 Dec batch (sup ayam): no Cooven on thumbnails (cook's rule, 9 Dec); backgrounds graded with grade.py */
+const H_THUMBS = [
+  {id: 'Thumb-SupAyam', props: {bg: 'thumbs/h-sup.jpg', kicker: 'Cara saya masak', title: 'SUP\nAYAM', sticker: 'SIMPLE & SEDAP', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
+  {id: 'Thumb-TelurDadarBakar', props: {bg: 'thumbs/h-telur.jpg', kicker: 'Cara saya masak', title: 'TELUR\nDADAR', sticker: 'GEBU!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
+  {id: 'Thumb-PovSantanHabis', props: {bg: 'thumbs/h-sup2.jpg', kicker: 'POV', title: 'SANTAN\nHABIS...', sticker: 'PLAN B!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
+  {id: 'Thumb-SupAyam-Quote', props: {bg: 'thumbs/h-sup2.jpg', kicker: 'Masak apa yang ada', title: 'TETAP\nSEDAP', sticker: 'SUP AYAM', zoom: {s: 1.15, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
+];
+
 export const EPISODES = [pizzaEp1, pizzaEp2, meeGoreng, telurDadar, resepiDohPizza, ...ROTI_MANIS, ...AYAM_PERCIK, ...IKAN_BAWAL, ...PES_GULAI, ...IKAN_BAKAR, ...CREAMY_PASTA, ...SIEW_MAI, ...SIEW_MAI_STEAM, ...KEK_ROTI_TOMATO, ...CEKODOK, ...BIG_MAC, ...SUP_AYAM];
 
 const PIZZA_SERIES = [pizzaEp1, pizzaEp2];
@@ -119,7 +127,7 @@ export const RemotionRoot: React.FC = () => (
       />
     ))}
     {/* thumbnails / covers */}
-    {[...ROTI_THUMBS, ...AYAM_THUMBS, ...IKAN_THUMBS, ...GULAI_THUMBS, ...BAKAR_THUMBS, ...PASTA_THUMBS, ...SIEWMAI_THUMBS, ...SIEWSTEAM_THUMBS, ...E_THUMBS, ...G_THUMBS].map((t) => (
+    {[...ROTI_THUMBS, ...AYAM_THUMBS, ...IKAN_THUMBS, ...GULAI_THUMBS, ...BAKAR_THUMBS, ...PASTA_THUMBS, ...SIEWMAI_THUMBS, ...SIEWSTEAM_THUMBS, ...E_THUMBS, ...G_THUMBS, ...H_THUMBS].map((t) => (
       <Still key={t.id} id={t.id} component={Thumbnail} width={W} height={H} defaultProps={{...t.props, brand: BRAND}} />
     ))}
     <Still
