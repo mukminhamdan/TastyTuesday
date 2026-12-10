@@ -17,7 +17,7 @@ const exitK = (f: number, end: number) =>
 /* ------------------------------------------------------------------ */
 export const KineticTitle: React.FC<{
   lines: TitleLine[];
-  pos?: 'top' | 'bottom';
+  pos?: 'top' | 'bottom' | 'center';
   at?: number;
   durFrames: number;
 }> = ({lines, pos = 'top', at = 0, durFrames}) => {
@@ -27,17 +27,20 @@ export const KineticTitle: React.FC<{
   let wordIndex = 0;
   const top = pos === 'top' ? SAFE.top + 90 : undefined;
   const bottom = pos === 'bottom' ? H - SAFE.bottom + 30 : undefined;
+  const center = pos === 'center';
   return (
     <div
       style={{
         position: 'absolute',
-        left: SAFE.left,
-        width: SAFE_W,
-        top,
+        left: center ? 0 : SAFE.left,
+        width: center ? W : SAFE_W,
+        top: center ? 0 : top,
+        height: center ? H : undefined,
         bottom,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
+        justifyContent: center ? 'center' : undefined,
         gap: 6,
         opacity: out,
         transform: `scale(${0.9 + 0.1 * out})`,

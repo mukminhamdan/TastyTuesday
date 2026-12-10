@@ -21,7 +21,8 @@ export type Overlay =
   | {
       type: 'title';
       lines: TitleLine[];
-      pos?: 'top' | 'bottom';
+      /** 'center' = middle of the full frame (both axes) */
+      pos?: 'top' | 'bottom' | 'center';
       at?: number;
       dur?: number;
     }

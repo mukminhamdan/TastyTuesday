@@ -62,7 +62,7 @@ export const tauhuGedik: Episode = {
   shots: [
     cut(F, 1, 5.5, DRIFT, {
       overlays: [
-        {type: 'title', pos: 'bottom', at: 0.2, lines: [{t: 'TAUHU GEDIK', size: 116}]},
+        {type: 'title', pos: 'center', at: 0.2, lines: [{t: 'TAUHU GEDIK', size: 116}]},
         {type: 'sparkles', x: 520, y: 760, at: 0.8, count: 10, spread: 300},
       ],
       sfx: HOOK_SFX,
