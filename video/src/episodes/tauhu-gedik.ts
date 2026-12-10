@@ -8,7 +8,7 @@ import type {Episode, Overlay, Shot} from '../lib/types';
  * -> SIAP! -> "Komen & follow!". Music + SFX only, no faces.
  *
  * O  i180504 (24.5 min, 4K overhead of the bench; cut-down clip is cropped to the board, 0.62 of the width):
- *    189-259 buka paket tauhu, 600-710 hiris sengkuang, 715-760 timun, 780-835 hiris halus, 840-880 cili hijau,
+ *    189-259 buka paket tauhu, 600-710 hiris sengkuang (614-625 jadi batang halus), 715-760 timun, 780-800 timun hiris halus, 840-900 cili (885-900 potong halus),
  *    1180-1235 tauhu ke pinggan, 1255-1300 tabur sengkuang & timun, 1305-1340 cili, 1340-1450 siram kuah & tabur (hidangan 2).
  * S  i174223 (19.5 min, steamer pot): 34 tuang air, 402-416 masuk tauhu (dalam bekas), 420-990 stim (berwap),
  *    980-990 buka tudung, 1073-1078 angkat tauhu.
@@ -31,7 +31,7 @@ const segs = (ranges: [number, number][]) => (t: number) => {
   throw new Error(`${t}s is not in the cut-down clip`);
 };
 const SEG: Record<string, (t: number) => number> = {
-  [O]: segs([[240, 245], [606, 611], [734, 739], [857, 862], [1199, 1204], [1259, 1264], [1304, 1309]]),
+  [O]: segs([[240, 245], [613, 617], [782, 787], [886, 891], [1199, 1204], [1259, 1264], [1304, 1309]]),
   [S]: segs([[33, 38], [408, 414], [980, 986], [1072, 1078]]),
   [C]: segs([[0, 5], [23, 28], [41, 48], [53, 58], [107, 113], [129, 136]]),
 };
@@ -74,9 +74,10 @@ export const tauhuGedik: Episode = {
       sfx: HOOK_SFX,
     }),
     cut(O, 240.5, 243.5, DRIFT, {sfx: [{src: 'whoosh-soft', at: 0, vol: 0.3}]}),
-    cut(O, 606.5, 609.5, DRIFT),
-    cut(O, 734.5, 737.5, DRIFT),
-    cut(O, 857.5, 860.5, DRIFT),
+    // hiris halus (cook asked for the fine-cutting moments): sengkuang, timun, cili
+    cut(O, 613.6, 616.9, DRIFT),
+    cut(O, 782.5, 785.8, DRIFT),
+    cut(O, 886.5, 889.8, DRIFT),
     cut(S, 409, 412.5, DRIFT, {sfx: [{src: 'pop-bubble', at: 1.0, vol: 0.3}]}),
     cut(S, 981, 985, DRIFT, {sfx: [{src: 'whoosh-soft', at: 0.3, vol: 0.3}]}),
     cut(S, 1074, 1077.9, DRIFT),
