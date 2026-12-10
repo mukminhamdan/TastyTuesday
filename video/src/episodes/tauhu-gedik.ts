@@ -62,7 +62,13 @@ export const tauhuGedik: Episode = {
   shots: [
     cut(F, 1, 5.5, DRIFT, {
       overlays: [
-        {type: 'title', pos: 'center', at: 0.2, lines: [{t: 'TAUHU GEDIK', size: 116}]},
+        {type: 'title', pos: 'center', at: 0.2, lines: [
+          // same look as the IG grid covers (Thumbnail): marker kicker, big white title, yellow sticker
+          {t: 'Simple je', marker: true, color: '#FFC93C', size: 110},
+          {t: 'TAUHU', size: 150},
+          {t: 'GEDIK', size: 150},
+          {t: 'KUAH ROJAK!', hl: true, size: 80},
+        ]},
         {type: 'sparkles', x: 520, y: 760, at: 0.8, count: 10, spread: 300},
       ],
       sfx: HOOK_SFX,
