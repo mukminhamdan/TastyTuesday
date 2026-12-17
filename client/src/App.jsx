@@ -16,6 +16,9 @@ import DocumentForm from './pages/DocumentForm.jsx';
 import Receipts, { ReceiptDetail } from './pages/Receipts.jsx';
 import Payments from './pages/Payments.jsx';
 import Reports from './pages/Reports.jsx';
+import Inventory, { ProductDetail } from './pages/Inventory.jsx';
+import Purchases from './pages/Purchases.jsx';
+import Sales from './pages/Sales.jsx';
 import SettingsPage from './pages/Settings.jsx';
 
 function Protected() {
@@ -43,6 +46,10 @@ function Protected() {
         <Route path="receipts" element={<Receipts />} />
         <Route path="receipts/:id" element={<ReceiptDetail />} />
         <Route path="payments" element={<Payments />} />
+        <Route path="sales" element={<Sales />} />
+        <Route path="inventory" element={<Inventory />} />
+        <Route path="inventory/:id" element={<ProductDetail />} />
+        <Route path="purchases" element={<Purchases />} />
         <Route path="reports" element={<Reports />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

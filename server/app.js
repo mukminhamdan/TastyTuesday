@@ -14,6 +14,7 @@ import paymentRoutes from './routes/payments.js';
 import dashboardRoutes from './routes/dashboard.js';
 import reportRoutes from './routes/reports.js';
 import publicRoutes from './routes/public.js';
+import { productRoutes, purchaseRoutes, saleRoutes, inventoryRoutes } from './routes/inventory.js';
 import { settingsRoutes, serviceRoutes, userRoutes, backupRoutes } from './routes/settings.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -50,6 +51,10 @@ export function createApp(db) {
   api.use('/payments', paymentRoutes(db));
   api.use('/dashboard', dashboardRoutes(db));
   api.use('/reports', reportRoutes(db));
+  api.use('/products', productRoutes(db));
+  api.use('/purchases', purchaseRoutes(db));
+  api.use('/sales', saleRoutes(db));
+  api.use('/inventory', inventoryRoutes(db));
   api.use('/settings', settingsRoutes(db));
   api.use('/services', serviceRoutes(db));
   api.use('/users', userRoutes(db));

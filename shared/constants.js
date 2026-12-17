@@ -21,7 +21,12 @@ export const PAYMENT_METHODS = ['Cash', 'Bank Transfer', 'DuitNow', 'QR Payment'
 
 export const PAYMENT_TYPES = ['Deposit', 'Partial', 'Balance', 'Full'];
 
-export const DOC_TYPES = ['customer', 'booking', 'quotation', 'invoice', 'receipt'];
+export const DOC_TYPES = ['customer', 'booking', 'quotation', 'invoice', 'receipt', 'product', 'purchase', 'sale'];
+
+/** Document types numbered without a year (one continuous sequence). */
+export const YEARLESS_TYPES = ['customer', 'product'];
+
+export const STOCK_MOVEMENT_TYPES = ['opening', 'purchase', 'sale', 'adjustment'];
 
 export const DEFAULT_PREFIXES = {
   customer: 'CUS',
@@ -29,6 +34,9 @@ export const DEFAULT_PREFIXES = {
   quotation: 'QT',
   invoice: 'INV',
   receipt: 'RC',
+  product: 'PRD',
+  purchase: 'PB',
+  sale: 'JL',
 };
 
 /** Rank used to auto-advance booking status (never moves backwards). */

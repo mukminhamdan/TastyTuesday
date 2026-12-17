@@ -24,6 +24,9 @@ status automation and numbering rules.
 | **Invoices** | From booking or approved quotation, deposit %, partial/full payments, outstanding balance, overdue detection, PDF/print/share, duplicate, cancel |
 | **Receipts** | Generated **automatically** for every payment (deposit, partial, balance), amount in words, linked to invoice and booking, PDF/print/share, void with reason |
 | **Payments** | Totals invoiced/collected/outstanding/overdue, deposits received, pending payments; outstanding and overdue invoice lists; payment history filtered by customer, date, method and status |
+| **Sales (Jualan)** | Record product sales (walk-in or named customer, payment method, discount); stock is checked and deducted automatically; each sale stores its cost of goods so **gross profit and margin** are exact; sales, profit, margin, average sale and purchases for any period; monthly sales / profit / purchases chart; best sellers; **sales by product**; void with reason (stock is returned); Excel export |
+| **Inventory (Inventori)** | Product catalogue with auto codes (PRD-0001), category, unit, cost and selling price, margin, reorder level, opening stock; stock value at cost and at selling price; **low-stock / out-of-stock alerts**; stock adjustments (add, remove, stock take) with a reason; per-product stock ledger with running balance; Excel stock list |
+| **Purchases (Belian)** | Record goods bought from suppliers (supplier invoice no., several items per purchase); stock goes up and the **weighted average cost** is updated; quick-add a new product while entering a purchase; void with reason (blocked if that stock has already been sold); Excel export |
 | **Reports** | Monthly & annual bookings, revenue, customers, outstanding (aging), payment collections, service performance, cancelled bookings, each with date range filters, charts, **PDF**, **Excel** and print |
 | **Settings** | Business info & logo, bank details, 4 document templates (Modern, Classic, Minimal, and **Traditional (boxed)**, which matches a classic printed Malaysian invoice: bordered table, JUMLAH BESAR, "Yang Benar" signatory) with accent colour, signatory name & position, numbering format (with/without year or prefix) and **next number** to continue an existing paper sequence, validity / payment terms / deposit %, tax defaults, terms & conditions, footer, numbering prefixes, service catalogue, option lists, users, backup & restore |
 
@@ -123,6 +126,7 @@ Browser walkthrough of the same workflow through the real UI (needs Playwright a
 ```bash
 DATA_DIR=/tmp/bms-e2e PORT=3100 npm start &
 BASE_URL=http://localhost:3100 npm run test:ui     # screenshots + PDFs/Excel saved in test-results/
+BASE_URL=http://localhost:3100 npm run test:ui:inventory   # inventory walkthrough (needs its own empty DATA_DIR)
 ```
 
 ## Project structure

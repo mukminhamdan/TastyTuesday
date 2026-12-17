@@ -17,6 +17,9 @@ import {
   Languages,
   KeyRound,
   Plus,
+  ShoppingBag,
+  Package,
+  ShoppingCart,
 } from 'lucide-react';
 import { useT } from '../lib/i18n.jsx';
 import { useAuth, useSettings, useToast } from '../lib/context.jsx';
@@ -32,7 +35,10 @@ export const NAV = [
   { to: '/invoices', key: 'nav.invoices', icon: FileSpreadsheet },
   { to: '/receipts', key: 'nav.receipts', icon: ReceiptText },
   { to: '/payments', key: 'nav.payments', icon: Wallet },
-  { to: '/reports', key: 'nav.reports', icon: BarChart3 },
+  { to: '/sales', key: 'nav.sales', icon: ShoppingBag, section: 'nav.sectionStock' },
+  { to: '/inventory', key: 'nav.inventory', icon: Package },
+  { to: '/purchases', key: 'nav.purchases', icon: ShoppingCart },
+  { to: '/reports', key: 'nav.reports', icon: BarChart3, section: 'nav.sectionOther' },
   { to: '/settings', key: 'nav.settings', icon: Settings },
 ];
 
@@ -69,7 +75,12 @@ function Sidebar({ onNavigate }) {
         </div>
       </div>
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-2 py-2">
-        {NAV.map((n) => (
+        {NAV.map((n) => [
+          n.section && (
+            <div key={n.section} className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+              {t(n.section)}
+            </div>
+          ),
           <NavLink
             key={n.to}
             to={n.to}
@@ -81,8 +92,8 @@ function Sidebar({ onNavigate }) {
           >
             <n.icon className="h-[18px] w-[18px] shrink-0" />
             {t(n.key)}
-          </NavLink>
-        ))}
+          </NavLink>,
+        ])}
       </nav>
       <div className="border-t border-slate-800 p-3">
         <div className="mb-2 flex items-center gap-2 px-1">
@@ -176,6 +187,9 @@ export default function Layout() {
     ['/quotations/new', 'quick.quotation'],
     ['/invoices/new', 'quick.invoice'],
     ['/payments?record=1', 'quick.payment'],
+    ['/sales?new=1', 'quick.sale'],
+    ['/purchases?new=1', 'quick.purchase'],
+    ['/inventory?new=1', 'quick.product'],
   ];
 
   return (

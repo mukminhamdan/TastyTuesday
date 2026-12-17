@@ -234,6 +234,106 @@ const MIGRATIONS = [
   );
   CREATE INDEX idx_activity_created ON activity_log(created_at);
   `,
+  // v2 - inventory: products, purchases (stock in), sales (stock out) and a stock ledger
+  `
+  CREATE TABLE products (
+    id INTEGER PRIMARY KEY,
+    sku TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    name TEXT NOT NULL,
+    category TEXT,
+    unit TEXT,
+    cost_price INTEGER NOT NULL DEFAULT 0,      -- weighted average cost (sen), kept by lib/stock.js
+    sell_price INTEGER NOT NULL DEFAULT 0,
+    stock_qty REAL NOT NULL DEFAULT 0,          -- sum of valid stock_movements, kept by lib/stock.js
+    reorder_level REAL NOT NULL DEFAULT 0,
+    notes TEXT,
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE purchases (
+    id INTEGER PRIMARY KEY,
+    purchase_no TEXT NOT NULL UNIQUE,
+    purchase_date TEXT NOT NULL,
+    supplier TEXT,
+    supplier_ref TEXT,
+    notes TEXT,
+    total INTEGER NOT NULL DEFAULT 0,
+    status TEXT NOT NULL DEFAULT 'Valid' CHECK (status IN ('Valid','Void')),
+    void_reason TEXT,
+    voided_at TEXT,
+    created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX idx_purchases_date ON purchases(purchase_date);
+
+  CREATE TABLE purchase_items (
+    id INTEGER PRIMARY KEY,
+    purchase_id INTEGER NOT NULL REFERENCES purchases(id) ON DELETE CASCADE,
+    product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE RESTRICT,
+    quantity REAL NOT NULL CHECK (quantity > 0),
+    unit_cost INTEGER NOT NULL DEFAULT 0,
+    amount INTEGER NOT NULL DEFAULT 0,
+    sort_order INTEGER NOT NULL DEFAULT 0
+  );
+  CREATE INDEX idx_purchase_items_product ON purchase_items(product_id);
+
+  CREATE TABLE sales (
+    id INTEGER PRIMARY KEY,
+    sale_no TEXT NOT NULL UNIQUE,
+    sale_date TEXT NOT NULL,
+    customer_id INTEGER REFERENCES customers(id) ON DELETE SET NULL,
+    customer_name TEXT,
+    payment_method TEXT,
+    reference TEXT,
+    subtotal INTEGER NOT NULL DEFAULT 0,
+    discount_amount INTEGER NOT NULL DEFAULT 0,
+    total INTEGER NOT NULL DEFAULT 0,
+    cost_total INTEGER NOT NULL DEFAULT 0,      -- cost of goods sold (sen)
+    profit INTEGER NOT NULL DEFAULT 0,
+    notes TEXT,
+    status TEXT NOT NULL DEFAULT 'Valid' CHECK (status IN ('Valid','Void')),
+    void_reason TEXT,
+    voided_at TEXT,
+    created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX idx_sales_date ON sales(sale_date);
+
+  CREATE TABLE sale_items (
+    id INTEGER PRIMARY KEY,
+    sale_id INTEGER NOT NULL REFERENCES sales(id) ON DELETE CASCADE,
+    product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE RESTRICT,
+    quantity REAL NOT NULL CHECK (quantity > 0),
+    unit_price INTEGER NOT NULL DEFAULT 0,
+    unit_cost INTEGER NOT NULL DEFAULT 0,       -- average cost snapshot at the time of sale
+    amount INTEGER NOT NULL DEFAULT 0,
+    cost_amount INTEGER NOT NULL DEFAULT 0,
+    sort_order INTEGER NOT NULL DEFAULT 0
+  );
+  CREATE INDEX idx_sale_items_product ON sale_items(product_id);
+
+  -- Stock ledger: every change of stock is one row (quantity is signed).
+  -- Rows are never deleted; voiding a purchase / sale marks its rows Void.
+  CREATE TABLE stock_movements (
+    id INTEGER PRIMARY KEY,
+    product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE RESTRICT,
+    movement_date TEXT NOT NULL,
+    type TEXT NOT NULL CHECK (type IN ('opening','purchase','sale','adjustment')),
+    quantity REAL NOT NULL,
+    unit_cost INTEGER NOT NULL DEFAULT 0,
+    ref_type TEXT,
+    ref_id INTEGER,
+    ref_no TEXT,
+    reason TEXT,
+    status TEXT NOT NULL DEFAULT 'Valid' CHECK (status IN ('Valid','Void')),
+    user_id INTEGER,
+    user_name TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX idx_movements_product ON stock_movements(product_id, movement_date);
+  `,
 ];
 
 // Default business profile (Gita Gangsa Enterprise). Everything can be changed in Settings.
@@ -276,6 +376,10 @@ export const DEFAULT_SETTINGS = {
   prefix_quotation: DEFAULT_PREFIXES.quotation,
   prefix_invoice: DEFAULT_PREFIXES.invoice,
   prefix_receipt: DEFAULT_PREFIXES.receipt,
+  prefix_product: DEFAULT_PREFIXES.product,
+  prefix_purchase: DEFAULT_PREFIXES.purchase,
+  prefix_sale: DEFAULT_PREFIXES.sale,
+  product_categories: ['Bahan Mentah', 'Minuman', 'Makanan', 'Pembungkusan', 'Peralatan', 'Lain-lain'],
   customer_categories: ['Korporat', 'Kerajaan', 'Individu', 'Sekolah / Universiti', 'NGO / Persatuan', 'Lain-lain'],
   event_types: ['Majlis Perkahwinan', 'Majlis Korporat', 'Majlis Rasmi Kerajaan', 'Persembahan Kebudayaan', 'Majlis Sekolah / Universiti', 'Festival / Karnival', 'Lain-lain'],
 };
@@ -360,4 +464,10 @@ export const TABLES = [
   'invoice_items',
   'payments',
   'activity_log',
+  'products',
+  'purchases',
+  'purchase_items',
+  'sales',
+  'sale_items',
+  'stock_movements',
 ];

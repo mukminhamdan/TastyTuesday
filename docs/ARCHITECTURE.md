@@ -60,6 +60,11 @@ customers 1───* bookings 1───* quotations 1───* quotation_item
     └──────────────────────────────────* payments (= receipts, 1 payment ⇒ 1 receipt_no)
 services (catalogue) ◄── service_id on line items
 counters (doc_type, year → last_number)   settings (key → JSON)   activity_log
+
+products 1───* stock_movements (ledger: opening / purchase / sale / adjustment, signed quantity)
+   ▲  ▲
+   │  └──* purchase_items *───1 purchases   (stock in)
+   └─────* sale_items     *───1 sales       (stock out) ──► customers (optional)
 ```
 
 | Table | Key columns | Relationships / rules |
@@ -75,6 +80,20 @@ counters (doc_type, year → last_number)   settings (key → JSON)   activity_l
 | `settings` | key → JSON value | Business info, logo, bank, templates, terms, prefixes, lists. |
 | `activity_log` | entity, ref_no, customer_id, action, description, user | Drives "recent activity" on the dashboard and customer profile. |
 | `users` | name, email, password_hash, role, active | `admin` or `staff`. |
+| `products` | `sku` (PRD-0001 or own code), name, category, unit, cost_price (weighted average), sell_price, stock_qty, reorder_level, active | `stock_qty` and `cost_price` are derived from `stock_movements` (see below). Cannot be deleted once it has stock history (deactivate instead). |
+| `purchases` / `purchase_items` | `purchase_no` (PB-2026-0001), purchase_date, supplier, supplier_ref, total, status (Valid/Void); items: product, quantity, unit_cost, amount | Never deleted, only voided. Voiding is refused if the stock has already been sold. |
+| `sales` / `sale_items` | `sale_no` (JL-2026-0001), sale_date, customer_name / customer_id, payment_method, subtotal, discount_amount, total, cost_total, profit, status; items: quantity, unit_price, **unit_cost snapshot**, amount, cost_amount | A sale cannot take stock below zero. Voiding returns the stock. |
+| `stock_movements` | product, movement_date, type, signed quantity, unit_cost, ref (purchase/sale + number), reason, status, user | The stock ledger. Rows are never deleted; voiding marks them Void. |
+
+### Stock and cost rules
+
+* Every change of stock is one `stock_movements` row. A product's stock is the sum of its valid rows, and
+  `lib/stock.js` rebuilds `stock_qty` and the **weighted average cost** by replaying them in date order after
+  every purchase, sale, adjustment or void.
+* A sale stores the product's average cost at the time of sale (`unit_cost`), so cost of goods sold and gross
+  profit for past periods never change when later purchases move the average.
+* Adjustments (add, remove, stock take) need a reason and use the current average cost, so they do not change it.
+* Quantities may have up to 2 decimal places (e.g. 1.5 kg).
 
 ## 4. Status automation
 
@@ -96,7 +115,7 @@ Booking status only moves forward automatically and never overrides *Completed* 
 
 ## 5. Document numbering
 
-`PREFIX-YYYY-NNNN`, for example BK-2026-0001, QT-2026-0001, INV-2026-0001, RC-2026-0001; customers use CUS-0001.
+`PREFIX-YYYY-NNNN`, for example BK-2026-0001, QT-2026-0001, INV-2026-0001, RC-2026-0001, PB-2026-0001 (purchase), JL-2026-0001 (sale); customers use CUS-0001 and products PRD-0001.
 The year comes from the document date and each year starts again at 0001. Prefixes are configurable in
 *Settings → Document numbering*. The year can be switched off for one continuous sequence, prefixes
 (other than the customer prefix) may be left empty for plain numbers such as `0211`, and the *next number*

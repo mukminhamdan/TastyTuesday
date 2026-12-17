@@ -1,5 +1,5 @@
 import { getSetting } from '../db.js';
-import { DEFAULT_PREFIXES } from '../../shared/constants.js';
+import { DEFAULT_PREFIXES, YEARLESS_TYPES } from '../../shared/constants.js';
 
 const TABLE_FOR = {
   customer: ['customers', 'customer_no'],
@@ -7,6 +7,9 @@ const TABLE_FOR = {
   quotation: ['quotations', 'quotation_no'],
   invoice: ['invoices', 'invoice_no'],
   receipt: ['payments', 'receipt_no'],
+  product: ['products', 'sku'],
+  purchase: ['purchases', 'purchase_no'],
+  sale: ['sales', 'sale_no'],
 };
 
 function cleanPrefix(p, fallback) {
@@ -17,7 +20,7 @@ function cleanPrefix(p, fallback) {
 
 /** Counter key (year) used for a document type. 0 = one continuous sequence. */
 export function counterYear(db, type, dateStr) {
-  if (type === 'customer' || getSetting(db, 'number_include_year') === false) return 0;
+  if (YEARLESS_TYPES.includes(type) || getSetting(db, 'number_include_year') === false) return 0;
   return Number(String(dateStr || '').slice(0, 4)) || new Date().getFullYear();
 }
 

@@ -10,10 +10,11 @@ import { validatePassword } from './auth.js';
 import { sweepStatuses } from '../lib/finance.js';
 import { peekNumbers, setNextNumber } from '../lib/numbering.js';
 import { today } from '../lib/http.js';
+import { DOC_TYPES, YEARLESS_TYPES } from '../../shared/constants.js';
 
 const NUMBER_KEYS = ['quotation_validity_days', 'payment_terms_days', 'deposit_percent', 'tax_rate_default'];
 const BOOL_KEYS = ['tax_enabled_default', 'number_include_year'];
-const LIST_KEYS = ['customer_categories', 'event_types'];
+const LIST_KEYS = ['customer_categories', 'event_types', 'product_categories'];
 const TEMPLATES = ['modern', 'classic', 'minimal', 'boxed'];
 
 export function settingsRoutes(db) {
@@ -24,7 +25,7 @@ export function settingsRoutes(db) {
   // Document sequences: see the next number, or move it forward (never backwards).
   r.get('/counters', (req, res) => res.json(peekNumbers(db, today())));
   r.put('/counters', requireAdmin, (req, res) => {
-    const types = ['customer', 'booking', 'quotation', 'invoice', 'receipt'];
+    const types = DOC_TYPES;
     const updates = Object.entries(req.body || {}).filter(([k]) => types.includes(k));
     db.transaction(() => {
       for (const [type, value] of updates) {
@@ -68,7 +69,7 @@ export function settingsRoutes(db) {
         v = v === 'en' ? 'en' : 'ms';
       } else if (key.startsWith('prefix_')) {
         v = String(v || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').replace(/^-+|-+$/g, '').slice(0, 10);
-        if (!v && key === 'prefix_customer') throw bad('Awalan nombor pelanggan tidak boleh kosong', 'Customer number prefix cannot be empty');
+        if (!v && YEARLESS_TYPES.includes(key.slice(7))) throw bad('Awalan nombor pelanggan / produk tidak boleh kosong', 'Customer / product number prefix cannot be empty');
       } else {
         v = str(v, 10000) ?? '';
       }

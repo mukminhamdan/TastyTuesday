@@ -7,6 +7,7 @@ import { PageHeader, Card, Field, Tabs, Modal, MoneyInput, Badge, Loading } from
 import DocumentPreview from '../components/DocumentPreview.jsx';
 import { buildDocModel } from '../lib/docModel.js';
 import { downloadBlob, fmtRM, fmtDateTime, todayISO, addDays } from '../lib/format.js';
+import { DOC_TYPES, YEARLESS_TYPES } from '@shared/constants.js';
 
 /** Resize an uploaded image to a PNG data URL (max 600px). */
 function imageToDataUrl(file) {
@@ -289,15 +290,15 @@ function SettingsForm({ tab, readOnly }) {
               <input type="checkbox" className="h-4 w-4 rounded border-slate-300" checked={f.number_include_year !== false} onChange={set('number_include_year')} /> {t('settings.includeYear')}
             </label>
             <p className="mb-4 pl-6 text-xs text-slate-500">{t('settings.includeYearHint')}</p>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {['customer', 'booking', 'quotation', 'invoice', 'receipt'].map((k) => (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {DOC_TYPES.map((k) => (
                 <Field
                   key={k}
                   label={t(`settings.prefix.${k}`)}
-                  hint={`${t('settings.example')}: ${[(f[`prefix_${k}`] || '').toUpperCase(), k !== 'customer' && f.number_include_year !== false ? todayISO().slice(0, 4) : null, '0001'].filter(Boolean).join('-')}`}
+                  hint={`${t('settings.example')}: ${[(f[`prefix_${k}`] || '').toUpperCase(), !YEARLESS_TYPES.includes(k) && f.number_include_year !== false ? todayISO().slice(0, 4) : null, '0001'].filter(Boolean).join('-')}`}
                 >
-                  <input className="input font-mono uppercase" maxLength={10} value={f[`prefix_${k}`] || ''} placeholder={k === 'customer' ? '' : t('settings.noPrefix')}
-                    title={k === 'customer' ? undefined : t('settings.emptyPrefixHint')} onChange={(e) => setF({ ...f, [`prefix_${k}`]: e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '') })} />
+                  <input className="input font-mono uppercase" maxLength={10} value={f[`prefix_${k}`] || ''} placeholder={YEARLESS_TYPES.includes(k) ? '' : t('settings.noPrefix')}
+                    title={YEARLESS_TYPES.includes(k) ? undefined : t('settings.emptyPrefixHint')} onChange={(e) => setF({ ...f, [`prefix_${k}`]: e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '') })} />
                 </Field>
               ))}
             </div>
@@ -313,6 +314,10 @@ function SettingsForm({ tab, readOnly }) {
             <Card title={t('settings.eventTypes')}>
               <p className="mb-2 text-xs text-slate-500">{t('settings.onePerLine')}</p>
               {list('event_types')}
+            </Card>
+            <Card title={t('settings.productCategories')}>
+              <p className="mb-2 text-xs text-slate-500">{t('settings.onePerLine')}</p>
+              {list('product_categories')}
             </Card>
           </div>
         )}
@@ -354,8 +359,8 @@ function NextNumbers({ readOnly }) {
   return (
     <Card title={t('settings.nextNumber')} className="mt-5">
       <p className="mb-4 text-sm text-slate-500">{t('settings.nextNumberHint')}</p>
-      <fieldset disabled={readOnly} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {['customer', 'booking', 'quotation', 'invoice', 'receipt'].map((k) => (
+      <fieldset disabled={readOnly} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {DOC_TYPES.filter((k) => data[k]).map((k) => (
           <Field key={k} label={t(`settings.prefix.${k}`).replace(/^Awalan /, 'No. ').replace(/ prefix$/, ' no.')} hint={`${t('settings.willBe')}: ${data[k].preview}`}>
             <input className="input num" type="number" min={data[k].next} value={f[k] ?? ''} onChange={(e) => setF({ ...f, [k]: e.target.value })} />
           </Field>

@@ -28,6 +28,17 @@ export default function dashboardRoutes(db) {
       payments_received: one("SELECT COALESCE(SUM(amount),0) AS s FROM payments WHERE status = 'Valid' AND payment_date BETWEEN @from AND @to").s,
     };
 
+    const inventory = {
+      ...one(
+        `SELECT COUNT(*) AS products,
+           COALESCE(SUM(CASE WHEN stock_qty <= 0 THEN 1 ELSE 0 END),0) AS out_of_stock,
+           COALESCE(SUM(CASE WHEN stock_qty > 0 AND reorder_level > 0 AND stock_qty <= reorder_level THEN 1 ELSE 0 END),0) AS low_stock
+         FROM products WHERE active = 1`,
+        {},
+      ),
+      ...one("SELECT COUNT(*) AS sales_count, COALESCE(SUM(total),0) AS sales_total, COALESCE(SUM(profit),0) AS sales_profit FROM sales WHERE status = 'Valid' AND sale_date BETWEEN @from AND @to"),
+    };
+
     const monthly = Array.from({ length: 12 }, (_, i) => ({ month: i + 1, invoiced: 0, collected: 0, bookings: 0 }));
     const y = String(year);
     for (const row of db
@@ -85,7 +96,7 @@ export default function dashboardRoutes(db) {
       .all()
       .map((r) => Number(r.y));
 
-    res.json({ from, to, year, today: t, stats, monthly, upcoming, reminders, expiring, activity, years });
+    res.json({ from, to, year, today: t, stats, inventory, monthly, upcoming, reminders, expiring, activity, years });
   });
 
   return r;

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ClipboardList, CalendarClock, FileClock, FileCheck2, FileSpreadsheet, AlertCircle, TrendingUp, Wallet, Clock, BellRing, Activity } from 'lucide-react';
+import { ClipboardList, CalendarClock, FileClock, FileCheck2, FileSpreadsheet, AlertCircle, TrendingUp, Wallet, Clock, BellRing, Activity, ShoppingBag, PiggyBank, PackageX } from 'lucide-react';
 import { useT } from '../lib/i18n.jsx';
 import { useFetch } from '../lib/context.jsx';
 import { qs } from '../lib/api.js';
@@ -55,6 +55,20 @@ export default function Dashboard() {
             <StatCard icon={TrendingUp} label={t('dash.totalRevenue')} value={fmtRM(s.total_revenue)} hint={t('dash.invoicedInPeriod')} onClick={() => nav('/reports')} />
             <StatCard icon={Wallet} tone="green" label={t('dash.paymentsReceived')} value={fmtRM(s.payments_received)} hint={t('dash.inPeriod')} onClick={() => nav('/receipts')} />
           </div>
+          {data.inventory?.products > 0 && (
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <StatCard icon={ShoppingBag} tone="green" label={t('dash.productSales')} value={fmtRM(data.inventory.sales_total)} hint={t('sale.nSales', { n: data.inventory.sales_count })} onClick={() => nav('/sales')} />
+              <StatCard icon={PiggyBank} tone="violet" label={t('sale.grossProfit')} value={fmtRM(data.inventory.sales_profit)} hint={t('dash.inPeriod')} onClick={() => nav('/sales')} />
+              <StatCard
+                icon={PackageX}
+                tone={data.inventory.low_stock + data.inventory.out_of_stock ? 'red' : 'slate'}
+                label={t('stock.alerts')}
+                value={data.inventory.low_stock + data.inventory.out_of_stock}
+                hint={`${t('stock.status.low')}: ${data.inventory.low_stock} · ${t('stock.status.out')}: ${data.inventory.out_of_stock}`}
+                onClick={() => nav('/inventory')}
+              />
+            </div>
+          )}
 
           <div className="mt-5 grid gap-5 xl:grid-cols-5">
             <Card title={`${t('dash.monthlyRevenue')} ${data.year}`} className="xl:col-span-3">
@@ -200,7 +214,7 @@ export default function Dashboard() {
 }
 
 function ActivityLink({ a }) {
-  const base = { customer: '/customers/', booking: '/bookings/', quotation: '/quotations/', invoice: '/invoices/', payment: '/receipts/' }[a.entity_type];
+  const base = { customer: '/customers/', booking: '/bookings/', quotation: '/quotations/', invoice: '/invoices/', payment: '/receipts/', product: '/inventory/', sale: '/sales?open=', purchase: '/purchases?open=' }[a.entity_type];
   if (!base || a.action === 'deleted') return <span className="font-medium">{a.ref_no}</span>;
   return (
     <Link to={base + a.entity_id} className="font-medium text-brand-700 hover:underline">
