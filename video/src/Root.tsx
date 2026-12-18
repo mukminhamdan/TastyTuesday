@@ -17,6 +17,7 @@ import {CEKODOK} from './episodes/cekodok';
 import {BIG_MAC} from './episodes/big-mac';
 import {SUP_AYAM} from './episodes/sup-ayam';
 import {TAUHU_GEDIK} from './episodes/tauhu-gedik';
+import {MASAK_LEMAK_KELI} from './episodes/masak-lemak-keli';
 import {pizzaEp1} from './episodes/pizza-ep1';
 import {pizzaEp2} from './episodes/pizza-ep2';
 import {meeGoreng} from './episodes/mee-goreng';
@@ -98,9 +99,10 @@ const H_THUMBS = [
   {id: 'Thumb-PovSantanHabis', props: {bg: 'thumbs/h-sup2.jpg', kicker: 'POV', title: 'SANTAN\nHABIS...', sticker: 'PLAN B!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
   {id: 'Thumb-SupAyam-Quote', props: {bg: 'thumbs/h-sup2.jpg', kicker: 'Masak apa yang ada', title: 'TETAP\nSEDAP', sticker: 'SUP AYAM', zoom: {s: 1.15, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
   {id: 'Thumb-TauhuGedik', props: {bg: 'thumbs/i-tauhu.jpg', kicker: 'Jom buat', title: 'TAUHU\nGEDIK', sticker: 'KUAH ROJAK!', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
+  {id: 'Thumb-MasakLemakKeli', props: {bg: 'thumbs/j-keli.jpg', kicker: 'Jom buat', title: 'MASAK LEMAK\nKELI SALAI', sticker: 'CILI PADI & DAUN SELOM', zoom: {s: 1.04, x: 0.5, y: 0.5}, titleTop: 380, filter: 'none'}},
 ];
 
-export const EPISODES = [pizzaEp1, pizzaEp2, meeGoreng, telurDadar, resepiDohPizza, ...ROTI_MANIS, ...AYAM_PERCIK, ...IKAN_BAWAL, ...PES_GULAI, ...IKAN_BAKAR, ...CREAMY_PASTA, ...SIEW_MAI, ...SIEW_MAI_STEAM, ...KEK_ROTI_TOMATO, ...CEKODOK, ...BIG_MAC, ...SUP_AYAM, ...TAUHU_GEDIK];
+export const EPISODES = [pizzaEp1, pizzaEp2, meeGoreng, telurDadar, resepiDohPizza, ...ROTI_MANIS, ...AYAM_PERCIK, ...IKAN_BAWAL, ...PES_GULAI, ...IKAN_BAKAR, ...CREAMY_PASTA, ...SIEW_MAI, ...SIEW_MAI_STEAM, ...KEK_ROTI_TOMATO, ...CEKODOK, ...BIG_MAC, ...SUP_AYAM, ...TAUHU_GEDIK, ...MASAK_LEMAK_KELI];
 
 const PIZZA_SERIES = [pizzaEp1, pizzaEp2];
 

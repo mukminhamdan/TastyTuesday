@@ -85,3 +85,8 @@ Aliran kerja penuh: skill **`video-masakan`** (`.claude/skills/video-masakan/SKI
   tabur **kacang & bawang goreng**. Shot tauhu dalam 2 bekas bungkus boleh dimasukkan. Fail besar (`VID_20261209_180504` 9.2 GB,
   `video_20261209_174223` 2 GB) diambil ikut julat sahaja (`stss` untuk keyframe, `scratchpad/keys.py`); klip atas meja 4K dipotong
   (crop) ke papan pemotong supaya tajam. Satu gambar (IMG_20261209_180717) ada mesin Cooven di belakang: jangan guna tanpa crop.
+- **Masak lemak cili padi keli salai & daun selom** (`masak-lemak-keli.ts`, 18 Dis, fail `video_20261218_181404` = j181404, 4.7 GB, 15 min 4K,
+  satu kamera statik depan periuk): klip di-crop dari 4K (periuk / papan / mangkuk akhir). Muka pada 8:10, 9:40, 12:50: elak.
+  Bahan untuk caption: tanya pengguna (cili padi + ? dikisar, daun disimpul, santan kotak + Kara, keli salai, garam, daun selom).
+  Lagu Kampung Malam dimuat naik semula 18 Dis (bekas baru): `public/music/kampung-malam.wav` (179 s) dan `kampung-malam-2.wav` (135 s);
+  fail lagu tak ada dalam repo, jadi minta pengguna hantar semula jika bekas ditukar.
