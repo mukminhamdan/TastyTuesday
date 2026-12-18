@@ -134,4 +134,25 @@ Threads:
 Tauhu stim siram kuah rojak, tabur kacang & bawang goreng. Nama dia tauhu gedik 🤤 Korang pernah makan?
 ```
 
+## Masak lemak cili padi keli salai & daun selom (`MasakLemakKeli.mp4`)
+
+IG:
+```
+Jom buat masak lemak cili padi keli salai & daun selom 🔥
+
+Hari tu santan habis, plan tak jadi. Hari ni santan ada, akhirnya dapat juga masak 😆 Pedas cili padi, lemak santan, wangi keli salai. Makan dengan nasi panas memang kena!
+
+Korang suka keli salai masak apa? Komen & follow 🙌
+
+#masaklemakcilipadi #kelisalai #daunselom #masakanrumah #mukminmasak
+```
+TikTok:
+```
+Santan dah ada, akhirnya! Masak lemak cili padi keli salai & daun selom 🔥 #masaklemakcilipadi #kelisalai #mukminmasak #fyp
+```
+Threads:
+```
+Hari tu santan habis, hari ni baru dapat masak: masak lemak cili padi keli salai dengan daun selom 🔥 Korang suka keli salai masak apa?
+```
+
 Komen pin (semua): `Video mana korang nak saya buat lepas ni? Komen kat bawah 👇`
