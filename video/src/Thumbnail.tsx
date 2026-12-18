@@ -119,7 +119,7 @@ export const Thumbnail: React.FC<ThumbProps> = ({bg, kicker, title, sticker, bra
           transform: 'rotate(-3deg)',
           fontFamily: FONT_BOLD,
           fontWeight: 900,
-          fontSize: 84,
+          fontSize: sticker.length > 16 ? 60 : 84, // long stickers (e.g. CILI PADI & DAUN SELOM) stay inside the frame
           color: C.ink,
           whiteSpace: 'nowrap',
         }}
