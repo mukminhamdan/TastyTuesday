@@ -70,6 +70,14 @@ def build(cfg, bed, outdir):
       tl.fromTo("#{cid}-label", {{opacity:0, x:-24}}, {{opacity:1, x:0, duration:1.2, ease:"power2.out"}}, {t + 0.3});
       tl.to("#{cid}-in", {{opacity:0, x:20, duration:0.5, ease:"power2.in"}}, {t + 2.8});''')
 
+    wmc = cfg.get("watermark", {})
+    WM_W = wmc.get("width", 150)
+    if wmc.get("logo"):
+        ext = Path(wmc["logo"]).suffix
+        shutil.copy(Path(__file__).resolve().parent / wmc["logo"], out / "assets" / f"logo{ext}")
+        watermark = f'<div id="wm" data-layout-ignore><img id="wm-img" src="assets/logo{ext}" alt="Gita Gangsa" /></div>'
+    else:
+        watermark = f'<div id="wm" data-layout-ignore><div class="wm-text">{esc(wmc.get("text", "GITA GANGSA"))}</div></div>'
     n_title = len(cfg["names"])
     n_end = len(cfg["end_names"])
     doc = f'''<!doctype html>
@@ -108,6 +116,10 @@ def build(cfg, bed, outdir):
       .ch-rule {{ width:120px; height:2px; background:{GOLD}; margin:14px 0 16px; transform-origin:0% 50%; }}
       .ch-label {{ font-family:'Montserrat'; font-weight:500; font-size:30px; letter-spacing:0.38em; color:#fff;
                   text-shadow:0 2px 14px rgba(0,0,0,0.8); white-space:nowrap; }}
+      #wm {{ position:absolute; right:52px; top:52px; z-index:30; opacity:0.8; }}
+      #wm img {{ width:{WM_W}px; height:auto; display:block; filter:drop-shadow(0 1px 6px rgba(0,0,0,0.55)); }}
+      #wm .wm-text {{ font-family:'Cormorant Garamond'; font-weight:600; font-size:26px; letter-spacing:0.32em;
+                     color:#fff; text-shadow:0 1px 8px rgba(0,0,0,0.6); }}
       #end-dim {{ position:absolute; inset:0; background:#000; opacity:0; }}
     </style>
   </head>
@@ -133,12 +145,13 @@ def build(cfg, bed, outdir):
         <div class="stack" id="end-stack">
           {name_lines(cfg["end_names"], "end")}
           <div class="rule" id="end-rule"></div>
-          <div class="session" id="end-line">{esc(cfg["end_line"])}</div>
+          {f'<div class="session" id="end-line">{esc(cfg["end_line"])}</div>' if cfg.get("end_line") else ""}
           <div class="date" id="end-date" style="margin-top:26px">{esc(cfg["date"])}</div>
         </div>
       </div>
 
       <div id="bar-top" class="bar"></div>
+      {watermark}
       <div id="bar-bot" class="bar"></div>
     </div>
     <script>
@@ -162,7 +175,7 @@ def build(cfg, bed, outdir):
       tl.fromTo("#end-dim", {{opacity:0}}, {{opacity:0.68, duration:1.6, ease:"power1.inOut"}}, {e0});
       tl.fromTo(".end-ln", {{opacity:0, y:30, filter:"blur(10px)"}}, {{opacity:1, y:0, filter:"blur(0px)", duration:1.3, ease:"power3.out", stagger:0.25}}, {e0 + 0.6});
       tl.fromTo("#end-rule", {{scaleX:0}}, {{scaleX:1, duration:1.0, ease:"power2.inOut"}}, {e0 + 0.7 + 0.25 * n_end});
-      tl.fromTo("#end-line", {{opacity:0}}, {{opacity:1, duration:1.0}}, {e0 + 0.9 + 0.25 * n_end});
+      {f'tl.fromTo("#end-line", {{opacity:0}}, {{opacity:1, duration:1.0}}, {e0 + 0.9 + 0.25 * n_end});' if cfg.get("end_line") else ""}
       tl.fromTo("#end-date", {{opacity:0}}, {{opacity:1, duration:1.0}}, {e0 + 1.1 + 0.25 * n_end});
       tl.to("#end-dim", {{opacity:1, duration:0.8, ease:"power1.in"}}, {D - 0.8});
       tl.to("#end-stack", {{opacity:0, duration:0.5}}, {D - 0.6});

@@ -56,5 +56,9 @@
    "script"
   ]
  ],
- "end_line": "SELAMAT PENGANTIN BARU"
+ "end_line": "",
+ "watermark": {
+  "logo": "assets/gitagangsa_wm.png",
+  "width": 124
+ }
 }

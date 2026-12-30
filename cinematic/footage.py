@@ -87,6 +87,13 @@ def shot_filter(s, sw, sh, lut, trf):
             f"[bg][a]overlay=0:{(H-ph)//2}[out]")
 
 
+def blur_mask(w, h, path, feather=24):
+    from PIL import Image, ImageFilter
+    m = Image.new("L", (w, h), 0)
+    m.paste(255, (feather, feather, w - feather, h - feather))
+    m.filter(ImageFilter.GaussianBlur(feather / 2)).save(path)
+
+
 def render_shot(i, s, lut, work):
     src = s["src"]
     sw, sh = probe_wh(src)
@@ -98,8 +105,22 @@ def render_shot(i, s, lut, work):
         stab_detect(src, s["t"], span, trf)
     out = work / f"s{i:02d}.mp4"
     fc = shot_filter(s, sw, sh, lut, trf)
+    extra = []
+    if s.get("blur"):
+        # [0:v] -> blurred boxes -> [bv]; the shot chain then reads [bv]
+        pre, k = ["[0:v]split=" + str(len(s["blur"]) + 1) + "[base]" + "".join(f"[r{j}]" for j in range(len(s["blur"])))], 1
+        cur = "base"
+        for j, (bx, by, bw, bh) in enumerate(s["blur"]):
+            mp = work / f"s{i:02d}_m{j}.png"
+            blur_mask(bw, bh, mp)
+            extra += ["-loop", "1", "-i", str(mp)]
+            pre.append(f"[r{j}]crop={bw}:{bh}:{bx}:{by},gblur=sigma=16,format=yuva420p[bl{j}];"
+                       f"[{k}:v]format=gray[mk{j}];[bl{j}][mk{j}]alphamerge[am{j}];"
+                       f"[{cur}][am{j}]overlay={bx}:{by}:shortest=1[o{j}]")
+            cur, k = f"o{j}", k + 1
+        fc = ";".join(pre) + f";[{cur}]null[bv];" + fc.replace("[0:v]", "[bv]", 1)
     n = round(s["dur"] * FPS)
-    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['t']}", "-t", f"{span}", "-i", src,
+    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['t']}", "-t", f"{span}", "-i", src, *extra,
          "-filter_complex", fc, "-map", "[out]", "-frames:v", str(n), "-an",
          "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-pix_fmt", "yuv420p",
          "-r", str(FPS), str(out)])
