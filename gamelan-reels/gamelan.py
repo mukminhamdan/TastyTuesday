@@ -35,8 +35,8 @@ def run(cmd):
     return r
 
 
-def load():
-    cfg = json.loads((HERE / "edit.json").read_text())
+def load(name="edit.json"):
+    cfg = json.loads((HERE / name).read_text())
     cfg["lut_path"] = str((HERE / cfg["lut"]).resolve())
     return cfg
 
@@ -73,7 +73,12 @@ def timeline(v, src, fps):
             t1 = q(final)
             shots.append(dict(s, t0=t0, t1=t1, nb=round((t1 - t0) / np.median(np.diff(bt)), 1)))
             continue
-        i += s["beats"]
+        if "sec" in s:  # duration in seconds, landing on the nearest beat
+            i = max(i + 1, int(np.argmin(abs(bt - (bt[i] + s["sec"])))))
+        else:
+            i += s["beats"]
+        if bt[i] > final - 0.8:
+            raise SystemExit(f"shot list overruns the final hit at shot {len(shots)}")
         shots.append(dict(s, t0=t0, t1=q(bt[i])))
     for a, b in zip(shots, shots[1:]):
         b["t0"] = a["t1"] = b["t0"]  # contiguous
@@ -145,14 +150,21 @@ def push(z, n, fps):
             f"zoompan=z='1+{z-1}*on/{n}':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':s={W}x{H}:fps={fps}"]
 
 
-def live_graph(cfg, crop, n, zoom, fade_in, fade_out, dur, speed=1.0):
+def stab_detect(src, ss, t, fps, trf):
+    """vidstab pass 1 on the full frame (virtual tripod: locked to the segment's first frame)."""
+    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ss:.4f}", "-t", f"{t:.3f}", "-i", str(src), "-vf",
+         f"fps={fps},vidstabdetect=shakiness=6:accuracy=15:tripod=1:result='{trf}'", "-f", "null", "-"])
+
+
+def live_graph(cfg, crop, n, zoom, fade_in, fade_out, dur, speed=1.0, trf=None):
     fps = cfg["fps"]
+    st = f"vidstabtransform=input='{trf}':tripod=1:optzoom=0:zoom=3:interpol=bicubic," if trf else ""
     slow = ""
     if speed < 0.999:  # motion-interpolated slow motion
         slow = (f",setpts=PTS/{speed},minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:"
                 f"me_mode=bidir:vsbmc=1")
     if crop.get("framed"):
-        g = (f"[0:v]fps={fps},{DENOISE},setsar=1,split[a][b];"
+        g = (f"[0:v]fps={fps},{st}{DENOISE},setsar=1,split[a][b];"
              f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=30,"
              f"eq=brightness=-0.10:saturation=0.8[bg];[b]scale={W-80}:-2:flags=lanczos[fg];"
              f"[bg][fg]overlay=(W-w)/2:(H-h)/2")
@@ -160,7 +172,7 @@ def live_graph(cfg, crop, n, zoom, fade_in, fade_out, dur, speed=1.0):
         h = crop["h"]
         w = round(h * 9 / 16 / 2) * 2
         x = int(max(0, min(1920 - w, crop["cx"] - w / 2)))
-        g = f"[0:v]fps={fps},crop={w}:{h}:{x}:{crop['y']},{DENOISE}{slow},setsar=1"
+        g = f"[0:v]fps={fps},{st}crop={w}:{h}:{x}:{crop['y']},{DENOISE}{slow},setsar=1"
         if not zoom:
             g += f",scale={W}:{H}:flags=lanczos"
     if zoom:
@@ -206,7 +218,7 @@ def cmd_sheet(cfg, a):
     for name, v in cfg["videos"].items():
         src = Path(a.src) / v["src"]
         with tempfile.TemporaryDirectory() as td:
-            img = grab(src, v["start"] + 5, Path(td) / "f.png")
+            img = grab(src, v.get("sheet_t", v["start"] + 5), Path(td) / "f.png")
         tiles = []
         for cname, c in v["crops"].items():
             if c.get("framed"):
@@ -219,7 +231,7 @@ def cmd_sheet(cfg, a):
             t = t.resize((270, 480))
             ImageDraw.Draw(t).text((6, 6), cname, fill=(255, 255, 0))
             tiles.append(t)
-        for sname, s in v["snaps"].items():
+        for sname, s in v.get("snaps", {}).items():
             t = snap_card(Image.open(frame_path(cfg, v, a.frames, s["frame"])).convert("RGB"), s["box"], 0)
             t = t.resize((270, 480))
             ImageDraw.Draw(t).text((6, 6), sname, fill=(255, 255, 0))
@@ -240,7 +252,8 @@ def cmd_render(cfg, a):
         if a.only and name not in a.only:
             continue
         src = Path(a.src) / v["src"]
-        start, end, shots = timeline(v, src, fps)
+        asrc = Path(a.src) / v.get("audio_src", v["src"])  # soundtrack source (default: same file)
+        start, end, shots = timeline(v, asrc, fps)
         print(f"== {name}: {start:.2f} -> {end:.2f}  ({end - start:.1f}s, {len(shots)} shots)")
         work = out / f"_work_{name}"
         work.mkdir(exist_ok=True)
@@ -253,15 +266,19 @@ def cmd_render(cfg, a):
             seg = work / f"s{i:02d}.mp4"
             label = s.get("live") or s.get("snap") or "slow:" + s.get("slow", "")
             print(f"  {i:2d} {label:10s} {s['t0'] - start:6.2f}s  {dur:5.2f}s" + (f"  (fill {s['nb']} beats)" if s.get("fill") else ""))
+            trf = str((work / f"s{i:02d}.trf").resolve()) if v.get("stab") and "snap" not in s else None
             if "slow" in s:
                 # slow motion around the player's best candid moment (from anywhere in the
                 # performance); the music keeps running underneath, as in a multi-cam edit
-                sn = v["snaps"][s["slow"]]
                 sp = s.get("speed", 0.5)
-                t_mid = frame_time(v, sn["frame"])
-                g = live_graph(cfg, v["crops"][s["slow"].split("_")[0]], n, s.get("zoom"), None, None, dur, sp)
-                cmd = ["ffmpeg", "-v", "error", "-y", "-ss", f"{t_mid - dur * sp / 2:.4f}", "-t",
-                       f"{dur * sp + 0.6:.3f}", "-i", str(src), "-filter_complex", g, "-map", "[v]"]
+                t_mid = s["t"] if "t" in s else frame_time(v, v["snaps"][s["slow"]]["frame"])
+                ss, tt = t_mid - dur * sp / 2, dur * sp + 0.6
+                if trf:
+                    stab_detect(src, ss, tt, fps, trf)
+                crop = v["crops"][s.get("crop", s["slow"].split("_")[0])]
+                g = live_graph(cfg, crop, n, s.get("zoom"), s.get("fade_in"), s.get("fade_out"), dur, sp, trf)
+                cmd = ["ffmpeg", "-v", "error", "-y", "-ss", f"{ss:.4f}", "-t",
+                       f"{tt:.3f}", "-i", str(src), "-filter_complex", g, "-map", "[v]"]
             elif "snap" in s:
                 sn = v["snaps"][s["snap"]]
                 png = work / f"snap_{s['snap']}.png"
@@ -270,8 +287,14 @@ def cmd_render(cfg, a):
                 cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(fps), "-t", f"{dur + 0.5:.3f}",
                        "-i", str(png), "-filter_complex", snap_graph(cfg, n), "-map", "[v]"]
             else:
-                g = live_graph(cfg, v["crops"][s["live"]], n, s.get("zoom"), s.get("fade_in"), s.get("fade_out"), dur)
-                cmd = ["ffmpeg", "-v", "error", "-y", "-ss", f"{start + f0 / fps:.4f}", "-t", f"{dur + 0.5:.3f}",
+                # synced: same moment as the audio; or an explicit source time "t" when the
+                # soundtrack comes from another recording
+                ss = s["t"] if "t" in s else start + f0 / fps
+                if trf:
+                    stab_detect(src, ss, dur + 0.5, fps, trf)
+                g = live_graph(cfg, v["crops"][s["live"]], n, s.get("zoom"), s.get("fade_in"), s.get("fade_out"), dur,
+                               trf=trf)
+                cmd = ["ffmpeg", "-v", "error", "-y", "-ss", f"{ss:.4f}", "-t", f"{dur + 0.5:.3f}",
                        "-i", str(src), "-filter_complex", g, "-map", "[v]"]
             run(cmd + ENC + ["-r", str(fps), "-an", str(seg)])
             segs.append(seg)
@@ -282,14 +305,14 @@ def cmd_render(cfg, a):
         total = sum(round((s["t1"] - start) * fps) - round((s["t0"] - start) * fps) for s in shots) / fps
         # soundtrack: the performance itself, same window, two-pass loudnorm to -14 LUFS
         af = f"afade=t=in:d=0.5,afade=t=out:st={total - 2.2:.3f}:d=2.2"
-        r = run(["ffmpeg", "-v", "info", "-y", "-ss", f"{start:.4f}", "-t", f"{total:.4f}", "-i", str(src), "-vn",
+        r = run(["ffmpeg", "-v", "info", "-y", "-ss", f"{start:.4f}", "-t", f"{total:.4f}", "-i", str(asrc), "-vn",
                  "-af", af + ",loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"])
         st = r.stderr
         m = json.loads(st[st.rindex("{"):st.rindex("}") + 1])
         ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
               f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
         final = out / f"{name}.mp4"
-        run(["ffmpeg", "-v", "error", "-y", "-i", str(vid), "-ss", f"{start:.4f}", "-t", f"{total:.4f}", "-i", str(src),
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(vid), "-ss", f"{start:.4f}", "-t", f"{total:.4f}", "-i", str(asrc),
              "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", af + "," + ln + ",aresample=48000",
              "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", "-shortest", str(final)])
         print(f"  -> {final}  ({total:.2f}s)")
@@ -302,8 +325,9 @@ def main():
     p.add_argument("--frames", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--only", nargs="*")
+    p.add_argument("--config", default="edit.json")
     a = p.parse_args()
-    cfg = load()
+    cfg = load(a.config)
     {"candids": cmd_candids, "sheet": cmd_sheet, "render": cmd_render}[a.cmd](cfg, a)
 
 

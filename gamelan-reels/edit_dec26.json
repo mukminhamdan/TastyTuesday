@@ -1,0 +1,768 @@
+{
+ "fps": 26,
+ "lut": "premium_gold.cube",
+ "videos": {
+  "gamelan_01_pentas_pagi": {
+   "src": "video_20261226_092258.mp4",
+   "start": 3131.1,
+   "final_hit": 3181.13,
+   "tail": 3.0,
+   "crops": {
+    "wide": {
+     "framed": true
+    },
+    "group": {
+     "cx": 760,
+     "y": 150,
+     "h": 930
+    },
+    "saron": {
+     "cx": 430,
+     "y": 340,
+     "h": 600
+    },
+    "gambang": {
+     "cx": 940,
+     "y": 290,
+     "h": 720
+    },
+    "bonang": {
+     "cx": 770,
+     "y": 340,
+     "h": 440
+    },
+    "drum": {
+     "cx": 1290,
+     "y": 380,
+     "h": 500
+    },
+    "hands": {
+     "cx": 860,
+     "y": 560,
+     "h": 460
+    }
+   },
+   "shots": [
+    {
+     "live": "hands",
+     "sec": 2.4,
+     "zoom": 1.05,
+     "fade_in": 0.6
+    },
+    {
+     "live": "saron",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "live": "gambang",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "live": "wide",
+     "sec": 3.2
+    },
+    {
+     "live": "drum",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "slow": "saron",
+     "crop": "saron",
+     "t": 2702,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "bonang",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "slow": "gambang",
+     "crop": "gambang",
+     "t": 2974,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "drum",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "slow": "bonang",
+     "crop": "bonang",
+     "t": 2906,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "saron",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "slow": "drum",
+     "crop": "drum",
+     "t": 3008,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "group",
+     "sec": 2.4,
+     "zoom": 1.04
+    },
+    {
+     "slow": "hands",
+     "crop": "hands",
+     "t": 2702,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "gambang",
+     "sec": 1.2
+    },
+    {
+     "live": "drum",
+     "sec": 1.2
+    },
+    {
+     "live": "saron",
+     "sec": 1.2
+    },
+    {
+     "live": "bonang",
+     "sec": 1.2
+    },
+    {
+     "live": "gambang",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "live": "group",
+     "fill": true,
+     "zoom": 1.04
+    },
+    {
+     "live": "wide",
+     "final": true,
+     "fade_out": 1.6
+    }
+   ]
+  },
+  "gamelan_02_latihan": {
+   "src": "video_20261226_184115.mp4",
+   "start": 98.5,
+   "final_hit": 148.46,
+   "tail": 3.0,
+   "stab": true,
+   "crops": {
+    "wide": {
+     "framed": true
+    },
+    "group": {
+     "cx": 960,
+     "y": 0,
+     "h": 1080
+    },
+    "bonang": {
+     "cx": 1010,
+     "y": 180,
+     "h": 850
+    },
+    "gong": {
+     "cx": 1690,
+     "y": 180,
+     "h": 720
+    },
+    "gambang": {
+     "cx": 590,
+     "y": 130,
+     "h": 600
+    },
+    "drum": {
+     "cx": 1640,
+     "y": 480,
+     "h": 560
+    },
+    "hands": {
+     "cx": 900,
+     "y": 380,
+     "h": 520
+    }
+   },
+   "shots": [
+    {
+     "live": "hands",
+     "sec": 2.4,
+     "zoom": 1.05,
+     "fade_in": 0.6
+    },
+    {
+     "live": "bonang",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "live": "gong",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "live": "wide",
+     "sec": 3.2
+    },
+    {
+     "live": "gambang",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "slow": "gong",
+     "crop": "gong",
+     "t": 437,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "drum",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "slow": "bonang",
+     "crop": "bonang",
+     "t": 434,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "gambang",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "slow": "hands",
+     "crop": "hands",
+     "t": 446,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "gong",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "slow": "gambang",
+     "crop": "gambang",
+     "t": 458,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "group",
+     "sec": 2.4,
+     "zoom": 1.04
+    },
+    {
+     "slow": "drum",
+     "crop": "drum",
+     "t": 446,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "hands",
+     "sec": 1.2
+    },
+    {
+     "live": "gong",
+     "sec": 1.2
+    },
+    {
+     "live": "bonang",
+     "sec": 1.2
+    },
+    {
+     "live": "drum",
+     "sec": 1.2
+    },
+    {
+     "live": "bonang",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "live": "gong",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "live": "gambang",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "live": "group",
+     "fill": true,
+     "zoom": 1.04
+    },
+    {
+     "live": "wide",
+     "final": true,
+     "fade_out": 1.6
+    }
+   ]
+  },
+  "gamelan_03_belakang_tabir": {
+   "src": "video_20261226_195710.mp4",
+   "audio_src": "video_20261226_204912.mp4",
+   "start": 1308.0,
+   "final_hit": 1340.55,
+   "tail": 3.0,
+   "stab": true,
+   "sheet_t": 60,
+   "crops": {
+    "wide": {
+     "framed": true
+    },
+    "group": {
+     "cx": 960,
+     "y": 100,
+     "h": 980
+    },
+    "left": {
+     "cx": 200,
+     "y": 200,
+     "h": 620
+    },
+    "centre": {
+     "cx": 1300,
+     "y": 180,
+     "h": 660
+    },
+    "woman": {
+     "cx": 1610,
+     "y": 260,
+     "h": 620
+    },
+    "back": {
+     "cx": 740,
+     "y": 150,
+     "h": 520
+    },
+    "drum": {
+     "cx": 1480,
+     "y": 560,
+     "h": 520
+    }
+   },
+   "shots": [
+    {
+     "live": "wide",
+     "t": 40,
+     "sec": 3.2,
+     "fade_in": 0.6
+    },
+    {
+     "live": "left",
+     "sec": 2.4,
+     "zoom": 1.05,
+     "t": 60
+    },
+    {
+     "live": "woman",
+     "sec": 2.4,
+     "zoom": 1.05,
+     "t": 45
+    },
+    {
+     "slow": "centre",
+     "crop": "centre",
+     "t": 90,
+     "sec": 3.2,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "group",
+     "sec": 2.8,
+     "zoom": 1.04,
+     "t": 70
+    },
+    {
+     "slow": "left",
+     "crop": "left",
+     "t": 77,
+     "sec": 3.2,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "back",
+     "sec": 2.4,
+     "zoom": 1.05,
+     "t": 52
+    },
+    {
+     "live": "drum",
+     "sec": 2.0,
+     "zoom": 1.05,
+     "t": 40
+    },
+    {
+     "slow": "left",
+     "crop": "left",
+     "t": 225,
+     "sec": 3.2,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "woman",
+     "sec": 2.4,
+     "zoom": 1.05,
+     "t": 80
+    },
+    {
+     "live": "group",
+     "fill": true,
+     "zoom": 1.04,
+     "t": 62
+    },
+    {
+     "live": "wide",
+     "final": true,
+     "fade_out": 1.6,
+     "t": 86
+    }
+   ]
+  },
+  "gamelan_04_menanti_giliran": {
+   "src": "video_20261226_204005.mp4",
+   "audio_src": "video_20261226_204912.mp4",
+   "start": 908.5,
+   "final_hit": 941.51,
+   "tail": 3.0,
+   "stab": true,
+   "sheet_t": 60,
+   "crops": {
+    "wide": {
+     "framed": true
+    },
+    "group": {
+     "cx": 960,
+     "y": 0,
+     "h": 1080
+    },
+    "silat": {
+     "cx": 1100,
+     "y": 80,
+     "h": 520
+    },
+    "leftm": {
+     "cx": 340,
+     "y": 300,
+     "h": 600
+    },
+    "centre": {
+     "cx": 1000,
+     "y": 330,
+     "h": 600
+    },
+    "drum": {
+     "cx": 1540,
+     "y": 620,
+     "h": 460
+    },
+    "gongw": {
+     "cx": 1500,
+     "y": 280,
+     "h": 520
+    }
+   },
+   "shots": [
+    {
+     "live": "wide",
+     "t": 30,
+     "sec": 3.2,
+     "fade_in": 0.6
+    },
+    {
+     "live": "silat",
+     "sec": 2.8,
+     "zoom": 1.05,
+     "t": 40
+    },
+    {
+     "live": "leftm",
+     "sec": 2.4,
+     "zoom": 1.05,
+     "t": 60
+    },
+    {
+     "slow": "silat",
+     "crop": "silat",
+     "t": 150,
+     "sec": 3.2,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "centre",
+     "sec": 2.4,
+     "zoom": 1.05,
+     "t": 50
+    },
+    {
+     "live": "drum",
+     "sec": 2.4,
+     "zoom": 1.05,
+     "t": 100
+    },
+    {
+     "slow": "leftm",
+     "crop": "leftm",
+     "t": 85,
+     "sec": 3.2,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "silat",
+     "sec": 2.4,
+     "zoom": 1.05,
+     "t": 170
+    },
+    {
+     "slow": "gongw",
+     "crop": "gongw",
+     "t": 326,
+     "sec": 3.2,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "group",
+     "sec": 2.4,
+     "zoom": 1.04,
+     "t": 120
+    },
+    {
+     "live": "group",
+     "fill": true,
+     "zoom": 1.04,
+     "t": 200
+    },
+    {
+     "live": "wide",
+     "final": true,
+     "fade_out": 1.6,
+     "t": 400
+    }
+   ]
+  },
+  "gamelan_05_pentas_malam": {
+   "src": "video_20261226_204912.mp4",
+   "start": 1606.8,
+   "final_hit": 1656.81,
+   "tail": 3.0,
+   "stab": true,
+   "crops": {
+    "wide": {
+     "framed": true
+    },
+    "group": {
+     "cx": 1000,
+     "y": 150,
+     "h": 930
+    },
+    "bonang": {
+     "cx": 1010,
+     "y": 250,
+     "h": 680
+    },
+    "gongw": {
+     "cx": 1560,
+     "y": 260,
+     "h": 560
+    },
+    "xylo": {
+     "cx": 700,
+     "y": 250,
+     "h": 440
+    },
+    "front": {
+     "cx": 720,
+     "y": 560,
+     "h": 520
+    },
+    "drum": {
+     "cx": 1400,
+     "y": 640,
+     "h": 440
+    },
+    "gongw_s": {
+     "cx": 1480,
+     "y": 270,
+     "h": 560
+    },
+    "bonang_s": {
+     "cx": 980,
+     "y": 260,
+     "h": 680
+    },
+    "front_s": {
+     "cx": 690,
+     "y": 500,
+     "h": 580
+    },
+    "drum_s": {
+     "cx": 1440,
+     "y": 620,
+     "h": 460
+    },
+    "xylo_s": {
+     "cx": 650,
+     "y": 230,
+     "h": 420
+    }
+   },
+   "shots": [
+    {
+     "live": "group",
+     "sec": 2.4,
+     "zoom": 1.05,
+     "fade_in": 0.6
+    },
+    {
+     "live": "bonang",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "live": "gongw",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "live": "wide",
+     "sec": 3.2
+    },
+    {
+     "live": "drum",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "slow": "gongw",
+     "crop": "gongw_s",
+     "t": 1500,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "front",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "slow": "bonang",
+     "crop": "bonang_s",
+     "t": 1395,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "front",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "slow": "drum",
+     "crop": "drum_s",
+     "t": 1440,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "gongw",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "slow": "front",
+     "crop": "front_s",
+     "t": 1425,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "group",
+     "sec": 2.4,
+     "zoom": 1.04
+    },
+    {
+     "slow": "xylo",
+     "crop": "xylo_s",
+     "t": 1470,
+     "sec": 2.8,
+     "speed": 0.5,
+     "zoom": 1.04
+    },
+    {
+     "live": "front",
+     "sec": 1.2
+    },
+    {
+     "live": "drum",
+     "sec": 1.2
+    },
+    {
+     "live": "bonang",
+     "sec": 1.2
+    },
+    {
+     "live": "gongw",
+     "sec": 1.2
+    },
+    {
+     "live": "bonang",
+     "sec": 2.4,
+     "zoom": 1.05
+    },
+    {
+     "live": "group",
+     "fill": true,
+     "zoom": 1.04
+    },
+    {
+     "live": "wide",
+     "final": true,
+     "fade_out": 1.6
+    }
+   ]
+  }
+ }
+}

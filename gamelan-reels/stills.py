@@ -67,11 +67,14 @@ def main():
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--picks", help="JSON list of [name, source, moment, box, face] (default: PICKS above)")
+    ap.add_argument("--prefix", default="gamelan_")
     a = ap.parse_args()
+    picks = json.loads((HERE / a.picks).read_text()) if a.picks else PICKS
     lut = (HERE / json.loads((HERE / "edit.json").read_text())["lut"]).resolve()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    for name, srcname, t, box, face in PICKS:
+    for name, srcname, t, box, face in picks:
         if a.only and name not in a.only:
             continue
         tt, frame, score, nfr = sharpest(Path(a.src) / srcname, t, face)
@@ -86,7 +89,7 @@ def main():
         vf = (f"{dn},scale={ow}:{oh}:flags=lanczos,cas=0.7,{fine},"
               f"unsharp=lx=13:ly=13:la=0.25:cx=5:cy=5:ca=0,"
               f"lut3d=file='{lut}':interp=tetrahedral,vignette=angle=PI/8:mode=forward")
-        dst = out / f"gamelan_{name}.jpg"
+        dst = out / f"{a.prefix}{name}.jpg"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
                         "-i", "-", "-vf", vf, "-q:v", "1", "-pix_fmt", "yuvj444p", str(dst)],
                        input=crop.tobytes(), check=True)
