@@ -1,0 +1,60 @@
+{
+ "kicker": "WALIMATUL URUS",
+ "names": [
+  [
+   "Adleen",
+   170,
+   "script"
+  ],
+  [
+   "&",
+   90,
+   "serif"
+  ],
+  [
+   "Nazmie",
+   170,
+   "script"
+  ]
+ ],
+ "date": "26 · 12 · 2026",
+ "session": "",
+ "duration": 57.5,
+ "title": [
+  0.4,
+  6.4
+ ],
+ "chapters": [
+  {
+   "t": 6.6,
+   "num": "01",
+   "label": "KETIBAAN PENGANTIN"
+  },
+  {
+   "t": 10.2,
+   "num": "02",
+   "label": "PALUAN KOMPANG"
+  },
+  {
+   "t": 23.7,
+   "num": "03",
+   "label": "SENI SILAT"
+  },
+  {
+   "t": 37.7,
+   "num": "04",
+   "label": "ALUNAN GAMELAN"
+  }
+ ],
+ "end": [
+  52.6
+ ],
+ "end_names": [
+  [
+   "Adleen & Nazmie",
+   108,
+   "script"
+  ]
+ ],
+ "end_line": "SELAMAT PENGANTIN BARU"
+}
