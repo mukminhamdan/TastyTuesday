@@ -10,7 +10,8 @@ Shot kinds (coordinates are in the auto-rotated source frame):
   wide  : 16:9 crop  {"x", "y", "w"}              -> widescreen panel over
                                                      a blurred copy of itself
 Common keys: src, t (source start), dur (output seconds), speed (0.5 = half
-speed, frame-interpolated), stab (vidstab virtual tripod), zoom (end scale
+speed, frame-interpolated), stab (true: vidstab virtual tripod; a number:
+smooth a handheld path over +-N frames, with stab_zoom percent crop), zoom (end scale
 for a slow push-in, e.g. 1.06).
 """
 import argparse, json, os, subprocess, sys, tempfile
@@ -40,9 +41,10 @@ def probe_wh(src):
     return (h, w) if abs(rot) == 90 else (w, h)
 
 
-def stab_detect(src, ss, t, trf):
+def stab_detect(src, ss, t, trf, tripod=True):
+    mode = "shakiness=6:accuracy=15:tripod=1" if tripod else "shakiness=10:accuracy=15:stepsize=4"
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ss}", "-t", f"{t}", "-i", src,
-         "-vf", f"fps={FPS},scale=-2:1080,vidstabdetect=shakiness=6:accuracy=15:tripod=1:result={trf}",
+         "-vf", f"fps={FPS},scale=-2:1080,vidstabdetect={mode}:result={trf}",
          "-f", "null", "-"])
 
 
@@ -52,7 +54,13 @@ def shot_filter(s, sw, sh, lut, trf):
     if trf:
         # detection ran on a 1080p proxy; work at that scale
         k = 1080 / sh
-        pre.append(f"scale=-2:1080,vidstabtransform=input={trf}:tripod=1:optzoom=0:zoom=3:interpol=bicubic")
+        if s["stab"] is True:
+            pre.append(f"scale=-2:1080,vidstabtransform=input={trf}:tripod=1:optzoom=0:zoom=3:interpol=bicubic")
+        else:
+            # handheld camera that also pans: smooth the path over +-stab frames,
+            # zoom in enough that the correction never shows a border
+            pre.append(f"scale=-2:1080,vidstabtransform=input={trf}:smoothing={int(s['stab'])}:optzoom=0:"
+                       f"zoom={s.get('stab_zoom', 10)}:maxshift=48:maxangle=0.04:interpol=bicubic")
     else:
         k = 1.0
     if s["kind"] == "fill":
@@ -102,7 +110,7 @@ def render_shot(i, s, lut, work):
     trf = None
     if s.get("stab"):
         trf = str(work / f"s{i:02d}.trf")
-        stab_detect(src, s["t"], span, trf)
+        stab_detect(src, s["t"], span, trf, tripod=s["stab"] is True)
     out = work / f"s{i:02d}.mp4"
     fc = shot_filter(s, sw, sh, lut, trf)
     extra = []
@@ -164,6 +172,8 @@ def main():
     ap.add_argument("--only", type=int, nargs="*", help="re-render only these shot indices")
     a = ap.parse_args()
     spec = json.load(open(a.spec))
+    global FPS
+    FPS = spec.get("fps", FPS)
     lut = str((HERE.parent / "gamelan-reels" / spec.get("lut", "premium_gold.cube")).resolve())
     work = Path(a.work or tempfile.mkdtemp(prefix="cine_"))
     work.mkdir(parents=True, exist_ok=True)
