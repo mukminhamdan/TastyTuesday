@@ -515,7 +515,7 @@
      "live": "leftm",
      "sec": 2.4,
      "zoom": 1.05,
-     "t": 60
+     "t": 27
     },
     {
      "slow": "silat",
@@ -566,10 +566,10 @@
      "t": 120
     },
     {
-     "live": "group",
+     "live": "centre",
      "fill": true,
      "zoom": 1.04,
-     "t": 200
+     "t": 30
     },
     {
      "live": "wide",
